@@ -19,14 +19,14 @@
   * Should support typecasting syntax: `/user/int:id` (+0 / -1)
 * Route / View Names
   * Should be optional 
-    * Single view (+1 / -0)
-    * If nested view, unnamed route uses unnamed view at the same nesting level (+0 / -1)
+     * Single view (+1 / -0)
+     * If nested view, unnamed route uses unnamed view at the same nesting level (+0 / -1)
   * Names circumvent nesting level
 * Loading Controllers
   * All descendant controllers are reloaded (+0 / -1)
   * `$routeUpdated` event is `$broadcast` instead of reloading controller
-    * Always use event (+0 / -1)
-    * Provide optional to opt-in, otherwise reload controller (+1 / -0)
+     * Always use event (+0 / -1)
+     * Provide optional to opt-in, otherwise reload controller (+1 / -0)
   * If child route no longer matches
-    * controller is unloaded (+0 / -1)
-    * related view is emptied (+0 / -1)
+     * controller is unloaded (+0 / -1)
+     * related view is emptied (+0 / -1)
