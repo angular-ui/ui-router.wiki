@@ -12,24 +12,24 @@
 # Router Specifications
 
 1. Defining routes
-  1. Should be a recursively nested object (+2 / -0)
+  1. Should be a recursively nested object (+3 / -0)
   2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -2)
 2. Parameters
-  1. Should support an optional syntax: `/user/:id[/:tab]` (+2 / -0)
-  2. Should support typecasting syntax: `/user/int:id` (+2 / -0)
+  1. Should support an optional syntax: `/user/:id[/:tab]` (+3 / -0)
+  2. Should support typecasting syntax: `/user/int:id` (+3 / -0)
 3. Route / View Names
   1. Should be optional 
-     1. Single view (+2 / -0)
-     2. If nested view, unnamed route uses unnamed view at the same nesting level (+1 / -1)
-  2. Names circumvent nesting level
+     1. Single view (+3 / -0)
+     2. If nested view, unnamed route uses unnamed view at the same nesting level (+2 / -1)
+  2. Names circumvent nesting level (+1 / 0)
 4. Loading Controllers
-  1. All descendant controllers are reloaded (+1 / -1)
+  1. All descendant controllers are reloaded (+2 / -1)
   2. `$routeUpdated` event is `$broadcast` instead of reloading controller
-     1. Always use event (+0 / -1)
-     2. Provide optional to opt-in, otherwise reload controller (+2 / -0)
+     1. Always use event (+0 / -2)
+     2. Provide optional to opt-in, otherwise reload controller (+3 / -0)
   3. If child route no longer matches
      1. controller is unloaded (+1 / -1)
      2. related view is emptied (+1 / -1)
-     3. controller is unloaded by default but the developer can change the behavior (+1 / -0)
-     4. related view is emptied by default but the developer can change the behavior (+1 / -0)
-  4. All descendant controllers should have an access to the scope content of ascendant controllers (+2 / -0)
+     3. controller is unloaded by default but the developer can change the behavior (+2 / -0)
+     4. related view is emptied by default but the developer can change the behavior (+2 / -0)
+  4. All descendant controllers should have an access to the scope content of ascendant controllers (+3 / -0)
