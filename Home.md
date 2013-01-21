@@ -20,9 +20,9 @@
   2. Should support typecasting syntax: `/user/int:id` (+3 / -1)
 3. Route / View Names
   1. Should be optional 
-     1. Single view (+3 / -0)
+     1. Single view (+4 / -0)
      2. If nested view, unnamed route uses unnamed view at the same nesting level (+2 / -1)
-  2. Names circumvent nesting level (+1 / 0)
+  2. Names circumvent nesting level (+2 / 0)
 4. Loading Controllers
   1. All descendant controllers are reloaded (+2 / -1)
   2. `$routeUpdated` event is `$broadcast` instead of reloading controller
