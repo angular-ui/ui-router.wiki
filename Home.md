@@ -7,7 +7,7 @@
   * Keep bullets **concise**
 * Vote count will decide priority
   * You can vote on any bullet once
-* Avoid 'discussing' bullets here. If you disagree, down-vote and discuss in #1
+* Avoid 'discussing' bullets here. If you disagree, down-vote and discuss in [#1](https://github.com/angular-ui/router/issues/1)
 
 # Router Specifications
 
