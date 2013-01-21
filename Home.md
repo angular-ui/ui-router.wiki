@@ -12,8 +12,9 @@
 # Router Specifications
 
 1. Defining routes
-  1. Should be a recursively nested object (+3 / -0)
+  1. Should be a recursively nested object (+4 / -0)
   2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -2)
+  3. Can define an 'otherwise' clause for nested routes (identical to `otherwise()`) (+1 / -0)
 2. Parameters
   1. Should support an optional syntax: `/user/:id[/:searchTerm]` (+3 / -2)
   2. Should support typecasting syntax: `/user/int:id` (+3 / -1)
