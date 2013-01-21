@@ -15,7 +15,7 @@
   * Should be a recursively nested object (+1 / -0)
   * Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -1)
 * Parameters
-  * Should support an optional syntax: `/user/:id[/:tab]` (+0 / -1)
+  * Should support an optional syntax: `/user/:id[/:tab]` (+1 / -0)
   * Should support typecasting syntax: `/user/int:id` (+1 / -0)
 * Route / View Names
   * Should be optional 
