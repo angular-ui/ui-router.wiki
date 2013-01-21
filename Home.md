@@ -31,5 +31,5 @@
      1. controller is unloaded (+1 / -1)
      2. related view is emptied (+1 / -1)
      3. controller is unloaded by default but the developer can change the behavior (+1 / -0)
-     4. related view is emptied by default but the developer can change the behavior (+1 / -1)
+     4. related view is emptied by default but the developer can change the behavior (+1 / -0)
   4. All descendant controllers should have an access to the scope content of ascendant controllers (+2 / -0)
