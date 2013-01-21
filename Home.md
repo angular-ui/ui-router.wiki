@@ -30,3 +30,4 @@
   * If child route no longer matches
      * controller is unloaded (+0 / -1)
      * related view is emptied (+0 / -1)
+  * All descendant controllers should have an access to the scope content of ascendant controllers (+1 / -0)
