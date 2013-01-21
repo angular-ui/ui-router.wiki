@@ -1,12 +1,13 @@
 ### Vote on specifications so we can reach a conclusion
-Reserve 'discussion' to the issue tracker and #1. This is for conclusions only.
 
 * Add a **+** on a feature or design point you concur
 * Add a **-** on a feature or design point you do not like
 * Create a new bullet for new feature/design points
   * Nest bullets if they are related or subfeatures/points
+  * Keep bullets **concise**
 * Vote count will decide priority
   * You can vote on any bullet once
+* Avoid 'discussing' bullets here. If you disagree, down-vote and discuss in #1
 
 # Router Specifications
 
