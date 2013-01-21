@@ -28,9 +28,10 @@
   2. `$routeUpdated` event is `$broadcast` instead of reloading controller
      1. Always use event (+0 / -2)
      2. Provide optional to opt-in, otherwise reload controller (+3 / -0)
+     3. Provide option to opt-in recursively (instead of this controller only) (+0 / -1)
   3. If child route no longer matches
      1. controller is unloaded (+1 / -1)
+       1. option to disable unloading (+3 / -0)
      2. related view is emptied (+1 / -1)
-     3. controller is unloaded by default but the developer can change the behavior (+2 / -0)
-     4. related view is emptied by default but the developer can change the behavior (+2 / -0)
-  4. All descendant controllers should have an access to the scope content of ascendant controllers (+3 / -0)
+       1. option to disable unloading (+2 / -1)
+  4. Descendant controllers should have access to scope content of ancestors (+3 / -0)
