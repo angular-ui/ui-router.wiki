@@ -35,3 +35,8 @@
      2. related view is emptied (+1 / -1)
        1. option to disable unloading (+2 / -1)
   4. Descendant controllers should have access to scope content of ancestors (+3 / -0)
+5. Utilities
+  1. Publicly providers a route checking  (+1 / -0)
+    1. Simplistic REGEX function: `uiRouter.is('/some/*')` (+1 / -0)
+    2. Developers can place onto scope: `$rootScope.isRoute = uiRouter.is` (+0 / -0)
+    3. Directive to toggle an active class (+0 / -0)
