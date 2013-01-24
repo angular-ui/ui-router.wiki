@@ -12,19 +12,19 @@
 # Router Specifications
 
 1. Defining routes
-  1. Should be a recursively nested object (+4 / -0)
-  2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -2)
+  1. Should be a recursively nested object (+4 / -1)
+  2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -3)
   3. Can define an 'otherwise' clause for nested routes (identical to `otherwise()`) (+1 / -0)
 2. Parameters
-  1. Should support an optional syntax: `/user/:id[/:searchTerm]` (+3 / -2)
-  2. Should support typecasting syntax: `/user/int:id` (+3 / -1)
+  1. Should support an optional syntax: `/user/:id[/:searchTerm]` (+3 / -3)
+  2. Should support typecasting syntax: `/user/int:id` (+3 / -2)
 3. Route / View Names
   1. Should be optional 
      1. Single view (+4 / -0)
      2. If nested view, unnamed route uses unnamed view at the same nesting level (+2 / -1)
-  2. Names circumvent nesting level (+2 / 0)
+  2. Names circumvent nesting level (+2 / -1)
 4. Loading Controllers
-  1. All descendant controllers are reloaded (+2 / -1)
+  1. All descendant controllers are reloaded (+3 / -1)
   2. `$routeUpdated` event is `$broadcast` instead of reloading controller
      1. Always use event (+0 / -2)
      2. Provide optional to opt-in, otherwise reload controller (+3 / -0)
@@ -32,9 +32,9 @@
   3. If child route no longer matches
      1. controller is unloaded (+1 / -1)
        1. option to disable unloading (+3 / -0)
-     2. related view is emptied (+1 / -1)
+     2. related view is emptied (+2 / -1)
        1. option to disable unloading (+2 / -1)
-  4. Descendant controllers should have access to scope content of ancestors (+3 / -0)
+  4. Descendant controllers should have access to scope content of ancestors (+3 / -1)
 5. Utilities
   1. Publicly providers a route checking  (+1 / -0)
     1. Simplistic REGEX function: `uiRouter.is('/some/*')` (+1 / -0)
