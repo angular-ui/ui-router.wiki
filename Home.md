@@ -11,6 +11,7 @@
 
 # Router Specifications
 
+0. API should be backwards-compatible with current router (+0 / -0)
 1. Defining routes
   1. Should be a recursively nested object (+4 / -1)
   2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -3)
