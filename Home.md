@@ -13,13 +13,15 @@
 
 0. API should be backwards-compatible with current router (+0 / -0)
 1. Defining routes
-  1. Should be a recursively nested object (+5 / -1)
-  2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+0 / -3)
+  1. Should be a recursively nested object (+5 / -2)
+  2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+1 / -3)
   3. Can define an 'otherwise' clause for nested routes (identical to `otherwise()`) (+1 / -0)
   4. Routes can specify subroutes AND multiple views. Views are the "leafs" in the tree. (+1 / 0)
+  5. Routes should have an identifier other than their URL pattern (+1 / 0)
 2. Parameters
   1. Should support an optional syntax: `/user/:id[/:searchTerm]` (+3 / -3)
   2. Should support typecasting syntax: `/user/int:id` (+3 / -2)
+  3. Parameter parsing should be handled by a separate service: (+1 / 0)
 3. Route / View Names
   1. Should be optional 
      1. Single view (+4 / -0)
@@ -43,4 +45,4 @@
   1. Publicly providers a route checking  (+1 / -0)
     1. Simplistic REGEX function: `uiRouter.is('/some/*')` (+1 / -0)
     2. Developers can place onto scope: `$rootScope.isRoute = uiRouter.is` (+0 / -0)
-    3. Directive to toggle an active class (+0 / -0)
+    3. Directive to toggle an active class (+1 / -0)
