@@ -1,48 +1,233 @@
-### Vote on specifications so we can reach a conclusion
+## **Main Goal**
+To evolve the concept of an Angular "Route" into a more general concept of a "State" for managing coarse application UI states.
 
-* Add a **+** on a feature or design point you concur
-* Add a **-** on a feature or design point you do not like
-* Create a new bullet for new feature/design points
-  * Nest bullets if they are related or subfeatures/points
-  * Keep bullets **concise**
-* Vote count will decide priority
-  * You can vote on any bullet once
-* Avoid 'discussing' bullets here. If you disagree, down-vote and discuss in [#1](https://github.com/angular-ui/router/issues/1)
+## **Main Features:**
+1. A state manager `$stateProvider` and `$state`, keeps state logic separate from routing logic.
+2. Nested states (parent/child relationships).
+3. Can set multiple views via named views. `ui-view` directive.
+4. URL Routing
+5. Backwards compatible with Angular v1 router
+6. Various other nuggets of goodness
 
-# Router Specifications
+## State Manager
 
-0. API should be backwards-compatible with current router (+0 / -0)
-1. Defining routes
-  1. Should be a recursively nested object (+5 / -2)
-  2. Can append more children later in separate method call: `andWhen('/parent/route', '/child')` (+1 / -3)
-  3. Can define an 'otherwise' clause for nested routes (identical to `otherwise()`) (+2 / -0)
-  4. Routes can specify subroutes AND multiple views. Views are the "leafs" in the tree. (+2 / 0)
-  5. Routes should have an identifier other than their URL pattern (+1 / 0)
-2. Parameters
-  1. Should support an optional syntax: `/user/:id[/:searchTerm]` (+3 / -4)
-  2. Should support typecasting syntax: `/user/int:id` (+3 / -3)
-  3. Parameter parsing should be handled by a separate service: (+1 / 0)
-3. Route / View Names
-  1. Should be optional 
-     1. Single view (+4 / -0)
-     2. If nested view, unnamed route uses unnamed view at the same nesting level (+2 / -1)
-  2. Names circumvent nesting level (+2 / -1)
-4. Loading Controllers
-  1. All descendant controllers are reloaded (+3 / -1)
-  2. `$routeUpdated` event is `$broadcast` instead of reloading controller
-     1. Always use event (+0 / -2)
-     2. Provide optional to opt-in, otherwise reload controller (+3 / -0)
-     3. Provide option to opt-in recursively (instead of this controller only) (+0 / -1)
-  3. If child route no longer matches
-     1. controller is unloaded (+1 / -1)
-       1. option to disable unloading (+3 / -0)
-     2. related view is emptied (+2 / -1)
-       1. option to disable unloading (+2 / -1)
-  4. Descendant controllers should have access to scope content of ancestors (+4 / -1)
-  5. Routes can specify a single controller for each view (named views). (+1 / 0)
-     1. Additionally a model can be passed to set the content of the controller (+1 / 0)
-5. Utilities
-  1. Publicly providers a route checking  (+1 / -0)
-    1. Simplistic REGEX function: `uiRouter.is('/some/*')` (+1 / -0)
-    2. Developers can place onto scope: `$rootScope.isRoute = uiRouter.is` (+0 / -0)
-    3. Directive to toggle an active class (+1 / -0)
+The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
+* A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
+* A state describes (via the controller / template / view properties) what the UI looks like and does at that place. 
+* States often have things in common, and the primary way of factoring out these commonalities in this model is via the state hierarchy, i.e. parent/child states aka nested states. 
+
+### The simplest form of state
+A state in its simplest form can be added like this (typically within module.config):
+```html
+<!-- in index.html -->
+<body ng-controller="MainCtrl">
+<section ui-view></section>
+</body>
+```
+```javascript
+// in app-states.js (or whatever you want to name it)
+$stateProvider.state('contacts', {
+  template: '<h1>My Contacts</h1>'
+}
+
+// main-controller.js
+function MainCtrl($state){
+  $state.transitionTo('contacts');
+}
+
+```
+The template is automatically placed into the lone `ui-view` when the state is transitioned to.
+
+#### Alternative ways to set the Template
+Instead of writing the template inline you can load a partial. **This is probably how you'll set templates most of the time.**
+```javascript
+$stateProvider.state('contacts', {
+  templateUrl: 'contacts.html'
+}
+```
+Or you can use a template provider function which can be injected and has access to locals, like this:
+```javascript
+$stateProvider.state('contacts', {
+  templateProvider: function ($timeout) {
+    return $timeout(function () { return '<h1>My Contacts</h1>' }, 100);
+  }
+}
+```
+### Controllers
+You can pair a template with a controller like this:
+```javascript
+$stateProvider.state('contacts', {
+  template: '<h1>{{title}}</h1>',
+  controller: function($scope){
+    $scope.title = 'My Contacts';
+  }
+}
+```
+#### Resolve
+You can use resolve to provide your controller with content or data custom to the state. This allows you to reuse controllers for similar objects that needs different data.
+```javascript
+$stateProvider.state('contacts', {
+  template: '<h1>{{title}}</h1>',
+  resolve: { title: 'My Contacts' },
+  controller: function($scope, title){
+    $scope.title = title;
+  }
+}
+```
+### onEnter and onExit callbacks
+There are also optional 'onEnter' and 'onExit' callbacks that get called when a state becomes active and inactive respectively. The callbacks also have access to all the resolved dependencies.
+```javascript
+$stateProvider.state("contacts", {
+  template: '<h1>{{title}}</h1>',
+  controller: function($scope, title){
+    $scope.title = 'My Contacts';
+  },
+  onEnter: function(..what to inject?...){
+    ... need simple useful example here ...
+  },
+  onExit: function(..what to inject?...){
+    ... need simple useful example here ...
+  }
+}
+```
+## Nested states
+States can be nested within each other. You can specify nesting in several ways:
+
+You can use dot syntax to infer your heirarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
+```javascript
+$stateProvider
+  .state('contacts', {});
+  .state('contacts.list', {});
+```
+
+Alternately, you can use specify the parent of a state via the `parent` property. **IS THIS RIGHT?**
+```javascript
+$stateProvider
+  .state('contacts', {});
+  .state('list', {
+    parent: 'contacts'
+  });
+```
+
+Finally, if you aren't fond of using string-based states, you can also use object-based states, like this:
+```
+var states = {};
+states.contacts = { 
+    name: 'contacts',
+    templateUrl: 'contacts.html'    
+}
+states.contacts.list = { 
+    name: 'list',
+    parent: states.contacts, //parent is required in this method
+    templateUrl: 'contacts.list.html'
+}
+
+$stateProvider
+  .state(states.contacts);
+  .state(states.contacts.list)
+```
+If you use object-based states, you can usually reference the object directly when using other methods and property comparisons:
+```
+$state.transitionTo(states.contacts);
+$state.self === states.contacts;
+$state.includes(states.contacts)
+```
+
+### Nested views
+Child states will load their templates into their parent's `ui-view`.
+```javascript
+$stateProvider
+  .state('contacts', {
+    templateUrl: 'contacts.html'
+    controller: function($scope){
+      $scope.contacts = [{ name: 'Alice' }, { name: 'Bob' }];
+    }
+  });
+  .state('contacts.list', {
+    templateUrl: 'contacts.list.html';
+  });
+
+function MainCtrl($state){
+  $state.transitionTo('contacts.list');
+}
+```
+```html
+<!-- index.html -->
+<body ng-controller="MainCtrl">
+  <div ui-view></div>
+</body>
+```
+```html
+<!-- contacts.html -->
+<h1>My Contacts</h1>
+<div ui-view></div>
+```
+```html
+<!-- contacts.list.html -->
+<ul>
+  <li ng-repeat="contact in contacts">
+    <a>{{contact.name}}</a>
+  </li>
+</ul>
+```
+
+### Inheritance from parent states
+When the application is in a particular State (aka when a state is "active"), all it's ancestor states are implicitly active as well. In the sample, when "contacts.list" state is active, the "contacts" state is implicitly active as well. Child states inherit views (templates/controllers) and resolved dependencies from parent state(s), which they can override.
+
+Here `contacts.list` is inheriting its controller from `contacts`:
+```javascript
+$stateProvider
+  .state('contacts', {
+    template: '<h1>My Contacts</h1>'
+    controller: function($scope){
+      $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
+    }
+  });
+  .state('contacts.list', {
+    template: '<ul><li ng-repeat="contact in contacts">' +
+                 '<a>{{contact.name}}</a>' +
+              '</li></ul>';
+  });
+```
+## Multiple Named Views
+You can name your views so that you can have more than one `ui-view` per state. When setting multiple views you need to use the `views` property on state. `views` is an object. The property keys on `views` should match your view names, like so:
+```html
+<!-- somereportthing.html -->
+<body>
+  <div ui-view="filters"></div>
+  <div ui-view="tabledata"></div>
+  <div ui-view="graph"></div>
+</body>
+```
+```javascript
+$stateProvider
+  .state('report', {
+    views: {
+      'filters': { ... templates, controllers, resolve, etc ... },
+      'tabledata': {},
+      'graph': {},
+    }
+  })
+```
+Then each view in `views` is can set up its own templates, controllers, and resolve data.
+```javascript
+$stateProvider
+  .state('report',{
+    views: {
+      'filters': {
+        templateUrl: 'report-filters.html',
+        controller: function($scope){ ... controller stuff just for filters view ... }
+      },
+      'tabledata': {
+        templateUrl: 'report-table.html',
+        controller: function($scope){ ... controller stuff just for tabledata view ... }
+      },
+      'graph': {
+        templateUrl: 'report-graph.html',
+        controller: function($scope){ ... controller stuff just for graph view ... }
+      },
+    }
+  })
+```
+## URL Routing
+### Parameter Options 
