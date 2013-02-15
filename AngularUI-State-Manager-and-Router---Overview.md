@@ -11,7 +11,7 @@ To evolve the concept of an Angular "Route" into a more general concept of a "St
 
 ## State Manager
 
-The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
+The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. We'll get into how it can be used with URL routing later, for now we'll just about states by themselves.
 * A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
 * A state describes (via the controller / template / view properties) what the UI looks like and does at that place. 
 * States often have things in common, and the primary way of factoring out these commonalities in this model is via the state hierarchy, i.e. parent/child states aka nested states. 
@@ -99,17 +99,7 @@ $stateProvider
   .state('contacts', {});
   .state('contacts.list', {});
 ```
-
-Alternately, you can use specify the parent of a state via the `parent` property. **IS THIS RIGHT?**
-```javascript
-$stateProvider
-  .state('contacts', {});
-  .state('list', {
-    parent: 'contacts'
-  });
-```
-
-Finally, if you aren't fond of using string-based states, you can also use object-based states, like this:
+Alternately, if you aren't fond of using string-based states, you can also use object-based states, like this:
 ```
 var states = {};
 states.contacts = { 
