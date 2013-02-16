@@ -64,7 +64,7 @@ $stateProvider.state('contacts', {
 }
 ```
 #### Resolve
-You can use resolve to provide your controller with content or data custom to the state. This allows you to reuse controllers for similar objects that needs different data.
+You can use resolve to provide your controller with content or data that is custom to the state. This allows you to reuse controllers for similar objects that needs different dependencies.
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{title}}</h1>',
