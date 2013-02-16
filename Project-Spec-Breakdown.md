@@ -69,3 +69,13 @@ $stateProvider
 ```
 #### 3) Utilities and Goodies
 Finally, to provide utility directives around this core concept that make it easy to implement navigation between places, highlighting the current place in the UI, and other app navigation-related tasks.
+* `ui-view` directive. Use to plugin your views. 
+* `ui-state-ref` directive. Allow navigation without urls. 
+```html
+<a ui-state-ref="contacts">Go to Contacts Page</a>
+```
+* `ui-active-highlight` directive. Adds `active` class when state is active.
+```html
+<li ui-active-highlight="contacts"><a href="/contacts">Go to Contacts Page</a></li>
+```
+* Others in the works
