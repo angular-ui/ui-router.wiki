@@ -1,6 +1,3 @@
-#### OK how about the following to deliver to Google Core team as our short breakdown??
-------
-
 To evolve the concept of an Angular "Route" into a more general concept of a "State" for managing coarse application UI state.
 
 * With $route, the 'truth' is in $location, we want to move it into the state abstraction, and map bi-directionally to $location (State -> $location can be lossy though depending on how the app is designed). We do this by having $state and $urlRouter as separate concepts. You can define a state with or without a route.
