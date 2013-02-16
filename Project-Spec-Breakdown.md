@@ -1,7 +1,14 @@
 To evolve the concept of an Angular "Route" into a more general concept of a "State" for managing coarse application UI state.
 
-* With $route, the 'truth' is in $location, we want to move it into the state abstraction, and map bi-directionally to $location (State -> $location can be lossy though depending on how the app is designed). We do this by having $state and $urlRouter as separate concepts. You can define a state with or without a route.
+### 1) States
+With $route, the 'truth' is in $location, we want to move it into the state abstraction, and map bi-directionally to $location (State -> $location can be lossy though depending on how the app is designed). We do this by having $state and $urlRouter as separate concepts. You can define a state with or without a route.
 
+```html
+<!-- in index.html -->
+<body ng-controller="MainCtrl">
+    <section ui-view></section>
+</body>
+```
 ```javascript
 // in app-states.js (or whatever you want to name it)
 $stateProvider.state('contacts', {
@@ -10,19 +17,12 @@ $stateProvider.state('contacts', {
 
 // main-controller.js
 function MainCtrl($state){
-  $state.transitionTo('contacts');
+  //can manually transitionTo a state without using urls
+  $state.transitionTo('contacts'); 
 }
 ```
 
-```html
-<!-- in index.html -->
-<body ng-controller="MainCtrl">
-    <section ui-view></section>
-</body>
-```
-
-
-Of course, most states will have transitions so we've integrated it will with $state, but its not integral to the $state.
+Of course, most states will have urls associated with them so we've integrated it well with $state, but its not integral to the $state.
 ```javascript
 // in app-states.js
 $stateProvider.state('contacts', {
@@ -31,7 +31,10 @@ $stateProvider.state('contacts', {
 }
 ```
 
-* Unlike $routes, states can be nested (aka form a parent/child relationship). We want to do this with well-defined semantics based on Hierarchical State Machines.
+### 2) Nested and Concurrent States/Views
+
+#### Nested
+Unlike $routes, states can be nested (aka form a parent/child relationship). We want to do this with well-defined semantics based on Hierarchical State Machines.
 ```javascript
 $stateProvider
   .state('contacts', {
@@ -44,7 +47,8 @@ $stateProvider
   }    
 ```
 
-* Places support multiple named views with well-defined semantics.
+#### Concurrent
+States support multiple named views with well-defined semantics.
 ```html
 <!-- somereportthing.html -->
 <body>
@@ -63,4 +67,5 @@ $stateProvider
       }
     })
 ```
-* Finally, to provide utility directives around this core concept that make it easy to implement navigation between places, highlighting the current place in the UI, and other app navigation-related tasks.
+#### 3) Utilities and Goodies
+Finally, to provide utility directives around this core concept that make it easy to implement navigation between places, highlighting the current place in the UI, and other app navigation-related tasks.
