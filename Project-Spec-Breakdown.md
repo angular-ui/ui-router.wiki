@@ -79,3 +79,5 @@ Finally, to provide utility directives around this core concept that make it eas
 <li ui-active-highlight="contacts"><a href="/contacts">Go to Contacts Page</a></li>
 ```
 * Others in the works
+
+Want More? [See the In-Depth Overview](https://github.com/angular-ui/router/wiki)
