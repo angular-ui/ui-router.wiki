@@ -80,4 +80,4 @@ Finally, to provide utility directives around this core concept that make it eas
 ```
 * Others in the works
 
-Want More? [See the In-Depth Overview](https://github.com/angular-ui/router/wiki)
+#### Want More? [See the In-Depth Overview](https://github.com/angular-ui/router/wiki)
