@@ -229,5 +229,19 @@ $stateProvider
     }
   })
 ```
+#### Abstract States
+An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. Technically these states don't need a URL pattern, but it's convenient to have one anyway if it is to be used to define the parameters of the state.
+```javacript
+$stateProvider
+    .state('contacts', {
+        url: '/contacts',
+        abstract: true,
+        templateUrl: 'contacts.html',
+        controller: function($scope){
+            $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
+        }
+```
+
 ## URL Routing
+Most states in your application will probably have a url associated with them. You can set a url for a state... still working on this...
 ### Parameter Options 
