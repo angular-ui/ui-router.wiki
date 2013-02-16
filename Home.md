@@ -142,7 +142,7 @@ $stateProvider
     controller: function($scope){
       $scope.contacts = [{ name: 'Alice' }, { name: 'Bob' }];
     }
-  });
+  })
   .state('contacts.list', {
     templateUrl: 'contacts.list.html';
   });
@@ -174,23 +174,30 @@ function MainCtrl($state){
 ### Inheritance from parent states
 When the application is in a particular State (aka when a state is "active"), all it's ancestor states are implicitly active as well. In the sample, when "contacts.list" state is active, the "contacts" state is implicitly active as well. Child states inherit views (templates/controllers) and resolved dependencies from parent state(s), which they can override.
 
-Here `contacts.list` is inheriting its controller from `contacts`:
+Here `contacts.list` and `contacts.detail` are both inheriting the controller from `contacts`:
 ```javascript
 $stateProvider
   .state('contacts', {
     template: '<h1>My Contacts</h1>'
     controller: function($scope){
-      $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
+      $scope.contacts = [{ name: "Alice", favpet: "Mouse" }, 
+                         { name: "Bob", favpet: "Python" }];
     }
-  });
+  })
   .state('contacts.list', {
     template: '<ul><li ng-repeat="contact in contacts">' +
-                 '<a>{{contact.name}}</a>' +
+                 '<a ui-state-ref="contacts.detail">{{contact.name}}</a>' +
               '</li></ul>';
+  })
+  .state('contacts.detail', {
+    template: "{contact.name}}'s favorite pet is {{contact.favpet}}";
   });
 ```
 ## Multiple Named Views
-You can name your views so that you can have more than one `ui-view` per state. When setting multiple views you need to use the `views` property on state. `views` is an object. The property keys on `views` should match your view names, like so:
+You can name your views so that you can have more than one `ui-view` per state. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
+![Multiple Named Views Mockup](MultipleNamedViewsExample.png)
+
+When setting multiple views you need to use the `views` property on state. `views` is an object. The property keys on `views` should match your view names, like so:
 ```html
 <!-- somereportthing.html -->
 <body>
@@ -230,18 +237,39 @@ $stateProvider
   })
 ```
 #### Abstract States
-An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. Technically these states don't need a URL pattern, but it's convenient to have one anyway if it is to be used to define the parameters of the state.
+An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. 
+
+Here is an example where the 'contacts' state is abstract. It's main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views for interpolation. 
 ```javacript
 $stateProvider
     .state('contacts', {
-        url: '/contacts',
         abstract: true,
         templateUrl: 'contacts.html',
         controller: function($scope){
             $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
-        }
+    })
+    .state('contacts.list', {
+        templateUrl: 'contacts.list.html'
+    })
+    .state('contacts.detail', {
+        templateUrl: 'contacts.detail.html'
+    })
 ```
 
 ## URL Routing
-Most states in your application will probably have a url associated with them. You can set a url for a state... still working on this...
+Most states in your application will probably have a url associated with them. URL Routing was not an after thought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
+
+Here's how you set a basic url.
+```javacript
+$stateProvider
+    .state('contacts', {
+        url: "/contacts",
+        templateUrl: 'contacts.html'
+    })
+```
+
+Now when the user accesses `index.html/contacts` then the 'contacts' state would become active and the main `ui-view` will be populated with the 'contacts.html' partial. Alternatively, if the user were to transition to the 'contacts' state via `transitionTo('contacts')` then the url would be updated to `index.html/contacts`
+
 ### Parameter Options 
+
+Write about all the various ways to add parameters (:, &, ?, etc)
