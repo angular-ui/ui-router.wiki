@@ -195,7 +195,7 @@ $stateProvider
 ```
 ## Multiple Named Views
 You can name your views so that you can have more than one `ui-view` per state. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
-![Multiple Named Views Mockup](MultipleNamedViewsExample.png)
+![Multiple Named Views Mockup](https://raw.github.com/wiki/angular-ui/router/MultipleNamedViewsExample.png)
 
 When setting multiple views you need to use the `views` property on state. `views` is an object. The property keys on `views` should match your view names, like so:
 ```html
