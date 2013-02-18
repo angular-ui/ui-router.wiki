@@ -236,6 +236,56 @@ $stateProvider
     }
   })
 ```
+
+### View Names
+Every view gets assigned an absolute name that follows a scheme of viewname@statename, where viewname is the name used in the view directive and state name is the state's absolute name, e.g. contact.item. The previous example could also be written as such:
+
+```javascript
+  .state('report',{
+    views: {
+      'filters@report': {
+        templateUrl: 'report-filters.html',
+        controller: function($scope){ ... controller stuff just for filters view ... }
+      },
+      ... other views ...
+```
+Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters' view located in the 'report' state. This let's us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
+```html
+<!-- index.html -->
+<body ng-controller="MainCtrl">
+  <div ui-view></div>
+  <div ui-view="status"></div>
+</body>
+```
+```html
+<!-- contacts.html -->
+<h1>My Contacts</h1>
+<div ui-view></div>
+<div ui-view="detail"></div>
+```
+```html
+<!-- contacts.detail.html -->
+<h1>Contacts Details</h1>
+<div ui-view></div>
+<div ui-view="info"></div>
+```
+Let's look at the various views you could target from within the contacts.detail state:
+```javascript
+$stateProvider
+  .state('contacts.detail', {
+    templateUrl: 'contacts.html'
+    views: {
+        "info" : {}            // targets the info view in contacts state
+        "" : {}                // targets the unnamed view in contacts state
+        "detail@contacts" : {} // targets the detail view in parent contacts state
+        "@contacts" : {}       // targets the unnamed view in parent contacts state
+        "status@" : {}         // targets the status view in root unnamed state
+        "@" : {}               // targets the unnamed view in root unnamed state
+  });
+```
+
+You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for developer :).
+
 #### Abstract States
 An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. 
 
