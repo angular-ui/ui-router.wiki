@@ -371,7 +371,3 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 ```
 
 
-
-
-
-Write about all the various ways to add parameters (:, &, ?, etc)
