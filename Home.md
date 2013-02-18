@@ -250,19 +250,23 @@ Every view gets assigned an absolute name that follows a scheme of viewname@stat
       ... other views ...
 ```
 Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters' view located in the 'report' state. This let's us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
+
+
 ```html
 <!-- index.html -->
-<body ng-controller="MainCtrl">
-  <div ui-view></div>
-  <div ui-view="status"></div>
+<body ng-app>
+<div ui-view></div>
+<div ui-view="status"></div>
 </body>
 ```
+
 ```html
 <!-- contacts.html -->
 <h1>My Contacts</h1>
 <div ui-view></div>
 <div ui-view="detail"></div>
 ```
+
 ```html
 <!-- contacts.detail.html -->
 <h1>Contacts Details</h1>
