@@ -270,6 +270,48 @@ $stateProvider
 
 Now when the user accesses `index.html/contacts` then the 'contacts' state would become active and the main `ui-view` will be populated with the 'contacts.html' partial. Alternatively, if the user were to transition to the 'contacts' state via `transitionTo('contacts')` then the url would be updated to `index.html/contacts`
 
-### Parameter Options 
+### URL Parameters
+
+Often, URLs have dynamic parts to them which are called parameters. There are several options for specifying parameters. A basic parameter looks like this:
+```javacript
+$stateProvider
+    .state('contacts.detail', {
+        url: "/contacts/:contactId",
+        templateUrl: 'contacts.detail.html',
+        controller: function ($stateParams) {
+            // If we got here from a url of /contacts/42
+            expect($stateParams).toBe({contactId: 42});
+        }]
+    })
+```
+
+Alternatively you can also use curly brackets:
+```javacript
+// identical to previous example
+url: "/contacts/{contactId}" 
+```
+
+However, a bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
+```javacript
+// will only match a contactId of one to eight number characters
+url: "/contacts/{contactId:[0-9]{1,8}}"
+```
+
+### $stateParams Service
+As you saw previously the $stateParams service is an object that will have one key per url parameter. The $stateParams is a perfect way to provide your controllers or other services with the individual parts of the navigated url.
+```
+// If you had a url on your state of:
+url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
+
+// Then you navigated your browser to:
+'/users/123/details//0'
+
+// Your $stateParams object would be
+{ id:'123', type:'', repeat:'0' }
+```
+
+
+
+
 
 Write about all the various ways to add parameters (:, &, ?, etc)
