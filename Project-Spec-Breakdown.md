@@ -74,10 +74,6 @@ Finally, to provide utility directives around this core concept that make it eas
 ```html
 <a ui-state-ref="contacts">Go to Contacts Page</a>
 ```
-* `ui-active-highlight` directive. Adds `active` class when state is active.
-```html
-<li ui-active-highlight="contacts"><a href="/contacts">Go to Contacts Page</a></li>
-```
 * Others in the works
 
 #### Want More? [See the In-Depth Overview](https://github.com/angular-ui/router/wiki)
