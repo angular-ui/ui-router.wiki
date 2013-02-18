@@ -193,6 +193,25 @@ $stateProvider
     template: "{contact.name}}'s favorite pet is {{contact.favpet}}";
   });
 ```
+#### Abstract States
+An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. 
+
+Here is an example where the 'contacts' state is abstract. It's main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views for interpolation. 
+```javacript
+$stateProvider
+    .state('contacts', {
+        abstract: true,
+        templateUrl: 'contacts.html',
+        controller: function($scope){
+            $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
+    })
+    .state('contacts.list', {
+        templateUrl: 'contacts.list.html'
+    })
+    .state('contacts.detail', {
+        templateUrl: 'contacts.detail.html'
+    })
+```
 ## Multiple Named Views
 You can name your views so that you can have more than one `ui-view` per state. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
 ![Multiple Named Views Mockup](https://raw.github.com/wiki/angular-ui/router/MultipleNamedViewsExample.png)
@@ -290,25 +309,7 @@ $stateProvider
 
 You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for developer :).
 
-#### Abstract States
-An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's simply there to provide some UI or dependencies that are common to it's child states. 
 
-Here is an example where the 'contacts' state is abstract. It's main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views for interpolation. 
-```javacript
-$stateProvider
-    .state('contacts', {
-        abstract: true,
-        templateUrl: 'contacts.html',
-        controller: function($scope){
-            $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
-    })
-    .state('contacts.list', {
-        templateUrl: 'contacts.list.html'
-    })
-    .state('contacts.detail', {
-        templateUrl: 'contacts.detail.html'
-    })
-```
 
 ## URL Routing
 Most states in your application will probably have a url associated with them. URL Routing was not an after thought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
@@ -369,5 +370,4 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 // Your $stateParams object would be
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
-
 
