@@ -109,12 +109,17 @@ $stateProvider
   });
 ```
 
-Finally, if you aren't fond of using string-based states, you can also use object-based states, like this:
+#### Object-based States
+If you aren't fond of using string-based states, you can also use object-based states, like this:
 ```
 var states = {};
 states.contacts = { 
     name: 'contacts',
-    templateUrl: 'contacts.html'    
+    templateUrl: 'contacts.html',
+    data: {
+        customData1: 5,
+        customData2: "blue"
+    }  
 }
 states.contacts.list = { 
     name: 'list',
@@ -126,7 +131,15 @@ $stateProvider
   .state(states.contacts);
   .state(states.contacts.list)
 ```
-If you use object-based states, you can usually reference the object directly when using other methods and property comparisons:
+A bonus if you use object-based states is you can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). With the above example states you could access the data like this:
+```
+function Ctrl($state){
+    console.log($state.current.customData1) // outputs 5;
+    console.log($state.current.customData2) // outputs "blue";
+}
+```
+
+And you can usually reference the object directly when using other methods and property comparisons:
 ```
 $state.transitionTo(states.contacts);
 $state.self === states.contacts;
@@ -370,4 +383,3 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 // Your $stateParams object would be
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
-
