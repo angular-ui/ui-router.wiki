@@ -134,8 +134,8 @@ $stateProvider
 A bonus if you use object-based states is you can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). With the above example states you could access the data like this:
 ```
 function Ctrl($state){
-    console.log($state.current.customData1) // outputs 5;
-    console.log($state.current.customData2) // outputs "blue";
+    console.log($state.current.data.customData1) // outputs 5;
+    console.log($state.current.data.customData2) // outputs "blue";
 }
 ```
 
