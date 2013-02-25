@@ -112,8 +112,7 @@ $stateProvider
 #### Object-based States
 If you aren't fond of using string-based states, you can also use object-based states, like this:
 ```
-var states = {};
-states.contacts = { 
+var contacts = { 
     name: 'contacts',
     templateUrl: 'contacts.html',
     data: {
@@ -121,15 +120,15 @@ states.contacts = {
         customData2: "blue"
     }  
 }
-states.contacts.list = { 
+var contactsList = { 
     name: 'list',
     parent: states.contacts, //parent is required in this method
     templateUrl: 'contacts.list.html'
 }
 
 $stateProvider
-  .state(states.contacts);
-  .state(states.contacts.list)
+  .state(contacts);
+  .state(contactsList)
 ```
 A bonus if you use object-based states is you can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). With the above example states you could access the data like this:
 ```
@@ -287,7 +286,7 @@ Notice that the view name is now specified as the absolute name, as opposed to t
 ```html
 <!-- index.html -->
 <body ng-app>
-<div ui-view></div>
+<div ui-view></div> <!-- Assume contacts.html plugs in here -->
 <div ui-view="status"></div>
 </body>
 ```
@@ -296,7 +295,7 @@ Notice that the view name is now specified as the absolute name, as opposed to t
 <!-- contacts.html -->
 <h1>My Contacts</h1>
 <div ui-view></div>
-<div ui-view="detail"></div>
+<div ui-view="detail"></div> <!-- Assume contacts.detail.html plugs in here -->
 ```
 
 ```html
@@ -305,18 +304,18 @@ Notice that the view name is now specified as the absolute name, as opposed to t
 <div ui-view></div>
 <div ui-view="info"></div>
 ```
-Let's look at the various views you could target from within the contacts.detail state:
+Let's look at the various views you could target from within the contacts.detail state. Remember that if an `@` is used then the view path is considered absolute:
 ```javascript
 $stateProvider
   .state('contacts.detail', {
-    templateUrl: 'contacts.html'
+    templateUrl: 'contacts.detail.html'
     views: {
-        "info" : {}            // targets the info view in contacts state
-        "" : {}                // targets the unnamed view in contacts state
-        "detail@contacts" : {} // targets the detail view in parent contacts state
-        "@contacts" : {}       // targets the unnamed view in parent contacts state
-        "status@" : {}         // targets the status view in root unnamed state
-        "@" : {}               // targets the unnamed view in root unnamed state
+        "info" : {}            // relatively targets the "info" view in "contacts.detail" state
+        "" : {}                // relatively targets the unnamed view in "contacts.detail" state
+        "detail@contacts" : {} // absolutely targets the "detail" view in parent "contacts" state
+        "@contacts" : {}       // absolutely targets the unnamed view in parent "contacts" state
+        "status@" : {}         // absolutely targets the "status" view in root unnamed state
+        "@" : {}               // absolutely targets the unnamed view in root unnamed state
   });
 ```
 
