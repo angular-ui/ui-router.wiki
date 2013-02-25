@@ -48,8 +48,8 @@ $stateProvider.state('contacts', {
 Or you can use a template provider function which can be injected and has access to locals, like this:
 ```javascript
 $stateProvider.state('contacts', {
-  templateProvider: function ($timeout) {
-    return $timeout(function () { return '<h1>My Contacts</h1>' }, 100);
+  templateProvider: function ($timeout, $stateParams) {
+    return $timeout(function () { return '<h1>'+$stateParams.contactId+'</h1>' }, 100);
   }
 }
 ```
@@ -79,14 +79,15 @@ There are also optional 'onEnter' and 'onExit' callbacks that get called when a 
 ```javascript
 $stateProvider.state("contacts", {
   template: '<h1>{{title}}</h1>',
+  resolve: { title: 'My Contacts' },
   controller: function($scope, title){
     $scope.title = 'My Contacts';
   },
-  onEnter: function(..what to inject?...){
-    ... need simple useful example here ...
+  onEnter: function(title){
+    if(title){ ... do something ... }
   },
-  onExit: function(..what to inject?...){
-    ... need simple useful example here ...
+  onExit: function(title){
+    if(title){ ... do something ... }
   }
 }
 ```
@@ -100,7 +101,7 @@ $stateProvider
   .state('contacts.list', {});
 ```
 
-Alternately, you can use specify the parent of a state via the `parent` property. **IS THIS RIGHT?**
+Alternately, you can specify the parent of a state via the `parent` property.
 ```javascript
 $stateProvider
   .state('contacts', {});
@@ -110,8 +111,35 @@ $stateProvider
 ```
 
 #### Object-based States
-If you aren't fond of using string-based states, you can also use object-based states, like this:
+If you aren't fond of using string-based states, you can also use object-based states. The `name` property goes _in_ the object and the `parent` property must be set on all child states, like this:
+
+```javascript
+var contacts = { 
+    name: 'contacts',  //mandatory
+    templateUrl: 'contacts.html'
+}
+var contactsList = { 
+    name: 'list',      //mandatory
+    parent: contacts,  //mandatory
+    templateUrl: 'contacts.list.html'
+}
+
+$stateProvider
+  .state(contacts)
+  .state(contactsList)
 ```
+
+You can usually reference the object directly when using other methods and property comparisons:
+```javascript
+$state.transitionTo(states.contacts);
+$state.self === states.contacts;
+$state.includes(states.contacts)
+```
+
+#### Attach Custom Data to State Objects
+You can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). 
+```javascript
+// Example shows an object-based state and a string-based state
 var contacts = { 
     name: 'contacts',
     templateUrl: 'contacts.html',
@@ -120,29 +148,22 @@ var contacts = {
         customData2: "blue"
     }  
 }
-var contactsList = { 
-    name: 'list',
-    parent: states.contacts, //parent is required in this method
-    templateUrl: 'contacts.list.html'
-}
-
 $stateProvider
-  .state(contacts);
-  .state(contactsList)
+  .state(contacts)
+  .state('contacts.list', {
+    templateUrl: 'contacts.list.html',
+    data: {
+        customData1: 44,
+        customData2: "red"
+    } 
+  })
 ```
-A bonus if you use object-based states is you can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). With the above example states you could access the data like this:
-```
+With the above example states you could access the data like this:
+```javascript
 function Ctrl($state){
     console.log($state.current.data.customData1) // outputs 5;
     console.log($state.current.data.customData2) // outputs "blue";
 }
-```
-
-And you can usually reference the object directly when using other methods and property comparisons:
-```
-$state.transitionTo(states.contacts);
-$state.self === states.contacts;
-$state.includes(states.contacts)
 ```
 
 ### Nested views
