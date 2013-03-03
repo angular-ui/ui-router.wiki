@@ -1,15 +1,37 @@
-## **Main Goal**
-To evolve the concept of an Angular "Route" into a more general concept of a "State" for managing coarse application UI states.
+# Overview
 
-## **Main Features:**
-1. A state manager `$stateProvider` and `$state`, keeps state logic separate from routing logic.
-2. Nested states (parent/child relationships).
-3. Can set multiple views via named views. `ui-view` directive.
-4. URL Routing
-5. Backwards compatible with Angular v1 router
-6. Various other nuggets of goodness
+The goal of this project is to provide a set of Angular services and directives for
 
-## State Manager
+1. managing the coarse-grained application UI via a hierarchical state machine abstraction
+2. managing views (with support for named and nested views) declaratively based on this state machine
+3. providing bi-directional mapping between the state and $location where this is desirable, but decouple state management from URL handling ("routing") as much as possible: Not every state has to map to a URL, and URLs can map to actions other than state transitions.
+4. defining application navigation in terms of the state machine, instead of via manually generated links.
+5. allowing (possibly asycnrhonous) application logic to be bound to state transitions, as well as giving the application the ability to prevent state transitions on a case-by-case basis.
+
+## Important concepts
+
+The primary abstraction provided is that of a UI **states** that form a _Hierarchical State Machine_. Informally, a state corresponds to a place in the overall application UI, and navigating through the application means moving ("transitioning" in state machine lingo) between different states.
+
+A state can define one or more **views** that define the application UI for that state. A view definition specifies a template and associated controller (optional) to load into a corresponding **ui-view** directive, as well as dependencies to resolve and inject into the controller (also optional).
+
+In the simplest case, the top-level HTML of the application will contain a single ```ui-view``` directive, and each state will define what to load into that directive when the application is in that state. However, a single view driven by a flat list of states is not enough for even moderately complex applications. The real power of these concepts comes from allowing views and states to be _nested_ to form a _hierarchy_: The template loaded into a ```ui-view``` by a state can itself contain further ```ui-view``` directives that are then populated by **child states**.
+
+## Main components and their responsibilities
+
+* **$state** / **$stateProvider**: Manages state definitions, the current state, and state transitions. This includes triggering transition-related events and callbacks, asynchronously resolving any dependencies of the target state, and updating $location to reflect the current state. For states that have URLs, a rule is automatically registered with $urlRouterProvider that performs a transition to that state.
+* **ui-view** directive: Renders views defined in the current state. Essentially ui-view directives are (optionally named) placeholders that gets filled with views defined in the current state. 
+* **$urlRouter** / **$urlRouterProvider**: Manages a list of _rules_ that are matched against $location whenever it changes. At the lowest level, a rule can be an arbitrary function that inspects $location and returns true if it was handled. Support is provided on top of this for RegExp rules and URL patterns that are compiled into UrlMatcher objects via $urlMatcherFactory.
+* **$urlMatcherFactory**: Compiles URL patterns with placeholders into UrlMatcher objects. In addition to the placeholder syntax supported by $routeProvider, it also supports an extended syntax that allows a regexp to be specified for the placeholder, and has the ability to extract named parameters from the query part of the URL.
+* **$templateFactory**: Loads templates via $http / $templateCache. Used by $state
+
+## Backwards compatibility
+
+Full backwards compatibility with $routeProvider is **not** a primary goal this project. However, we are trying to have a clear migration path from $routeProvider to $stateProvider, and to use compatible terminology where this is possible and makes sense. At this point, most features of $routeProvider cleanly map to a sub-set of $stateProvider functionality, so that providing a compatibility shim that allows applications to be migrated bit by bit is feasible.
+
+
+# In-depth Guide to Features
+
+### State Manager
 
 The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
 * A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
