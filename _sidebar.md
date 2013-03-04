@@ -1,5 +1,5 @@
 **Quick Overview**
-* [[Goals]]
+* [[Home|Goals]]
 * [[Important Concepts]]
 * [[Main Components and Their Responsibilities]]
 * [[Backwards Compatibility]]
