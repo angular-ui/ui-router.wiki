@@ -1,4 +1,5 @@
-[[Goals]]
-[[Important Concepts]]
-[[Main Components and Their Responsibilities]]
-[[Backwards Compatibility]]
+*Quick Overview*
+* [[Goals]]
+* [[Important Concepts]]
+* [[Main Components and Their Responsibilities]]
+* [[Backwards Compatibility]]
