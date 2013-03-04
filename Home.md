@@ -1,4 +1,4 @@
-# Goals
+## Goals
 The goal of this project is to provide a set of Angular services and directives for
 
 1. managing the coarse-grained application UI via a hierarchical state machine abstraction
