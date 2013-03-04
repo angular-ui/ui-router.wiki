@@ -1,5 +1,3 @@
-## Important concepts
-
 The primary abstraction provided is that of a UI **states** that form a _Hierarchical State Machine_. Informally, a state corresponds to a place in the overall application UI, and navigating through the application means moving ("transitioning" in state machine lingo) between different states.
 
 A state can define one or more **views** that define the application UI for that state. A view definition specifies a template and associated controller (optional) to load into a corresponding **ui-view** directive, as well as dependencies to resolve and inject into the controller (also optional).
