@@ -1,1 +1,1 @@
-Sidebar test
+[[Goals]]
