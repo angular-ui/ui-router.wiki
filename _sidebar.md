@@ -1,7 +1,7 @@
 **Quick Overview**
 * [[Goals|Home]]
 * [[Important Concepts]]
-* [[Main Components and Their Responsibilities]]
+* [[The Components]]
 * [[Backwards Compatibility]]
 
 **In-Depth Guide**
