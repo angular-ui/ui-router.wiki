@@ -95,3 +95,5 @@ $stateProvider
 ```
 
 You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for developer :).
+
+[[◄ Back (Nested States)|Nested States]] `      ` [[Next (URL Routing) ►|URL Routing]]
