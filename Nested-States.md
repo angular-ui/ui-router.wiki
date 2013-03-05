@@ -151,3 +151,5 @@ $stateProvider
         templateUrl: 'contacts.detail.html'
     })
 ```
+
+[[◄ Back (State Manager)|State Manager]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
