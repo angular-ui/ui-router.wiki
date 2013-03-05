@@ -56,3 +56,5 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 // Your $stateParams object would be
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
+
+[[◄ Back (Multiple Named Views)|Multiple Named Views]]
