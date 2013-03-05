@@ -4,6 +4,6 @@ A state can define one or more **views** that define the application UI for that
 
 In the simplest case, the top-level HTML of the application will contain a single ```ui-view``` directive, and each state will define what to load into that directive when the application is in that state. However, a single view driven by a flat list of states is not enough for even moderately complex applications. The real power of these concepts comes from allowing views and states to be _nested_ to form a _hierarchy_: The template loaded into a ```ui-view``` by a state can itself contain further ```ui-view``` directives that are then populated by **child states**.
 
-[[Next Section >> The Components >>|The Components]]
+[[Next (The Components) ►|The Components]]
 
-[[<< Back << Goals|Goals]]
+[[◄ Back (Goals)|Goals]]
