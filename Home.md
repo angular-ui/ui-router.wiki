@@ -7,4 +7,4 @@ The goal of this project is to provide a set of Angular services and directives 
 4. defining application navigation in terms of the state machine, instead of via manually generated links.
 5. allowing (possibly asynchronous) application logic to be bound to state transitions, as well as giving the application the ability to prevent state transitions on a case-by-case basis.
 
-[[Next Section >> Important Concepts >>|Important Concepts]]
+[[Next (Important Concepts) ►|Important Concepts]]
