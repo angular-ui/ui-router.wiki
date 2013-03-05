@@ -6,4 +6,4 @@ In the simplest case, the top-level HTML of the application will contain a singl
 
 [[Next (The Components) ►|The Components]]
 
-[[◄ Back (Goals)|Goals]]
+[[◄ Back (Goals)|Home]]
