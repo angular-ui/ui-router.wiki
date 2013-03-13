@@ -53,7 +53,22 @@ $stateProvider.state('contacts', {
 }
 ```
 #### Resolve
-You can use resolve to provide your controller with content or data that is custom to the state. This allows you to reuse controllers for similar objects that needs different dependencies.
+You can use resolve to provide your controller with content or data that is custom to the state. Resolve is an optional map of dependencies which should be injected into the controller. If any of these dependencies are promises, they will be resolved and converted to a value before the controller is instantiated and the $routeChangeSuccess event is fired. The map object is:
+* key – {string}: a name of a dependency to be injected into the controller.
+* factory - {string|function}: If string then it is an alias for a service. Otherwise if function, then it is injected and the return value is treated as the dependency. If the result is a promise, it is resolved before its value is injected into the controller.
+
+Here's a resolved service example. Assume you had a service called translations that stored translated copies of all strings in your application.
+```javascript
+$stateProvider.state('contacts', {
+  template: '<h1>{{title}}</h1>',
+  resolve: { translations: "translations" },
+  controller: function($scope, translations){
+    $scope.title = translations.lang.title;
+  }
+}
+```
+
+Here's a resolved factory function example. The factory function is injectable as well (not shown).
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{title}}</h1>',
