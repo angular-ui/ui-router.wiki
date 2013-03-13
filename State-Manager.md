@@ -57,7 +57,7 @@ You can use resolve to provide your controller with content or data that is cust
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{title}}</h1>',
-  resolve: { title: 'My Contacts' },
+  resolve: { title: function(){ return 'My Contacts' } },
   controller: function($scope, title){
     $scope.title = title;
   }
