@@ -59,7 +59,6 @@ Every view gets assigned an absolute name that follows a scheme of viewname@stat
 ```
 Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters' view located in the 'report' state. This let's us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
 
-
 ```html
 <!-- index.html -->
 <body ng-app>
@@ -97,5 +96,16 @@ $stateProvider
 ```
 
 You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for developer :).
+
+### View Loaded Event
+Once the view is loaded (DOM is rendered), the '$scope' of the view emits an event - '$viewContentLoaded', that can be captured by the view's scope and any parent of it until the '$rootScope'. You can use this event to perform actions on the view once the view content has been loaded.
+
+```javascript
+var viewController = function($scope){
+    $scope.$on('$viewContentLoaded', function(){
+        console.log('View Content Loaded');
+    });
+};
+```
 
 [[◄ Back (Nested States)|Nested States]] `      ` [[Next (URL Routing) ►|URL Routing]]
