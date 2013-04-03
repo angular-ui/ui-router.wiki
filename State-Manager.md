@@ -96,5 +96,11 @@ $stateProvider.state("contacts", {
 }
 ```
 
+### State Change Events
+* `$stateChangeSuccess` - fired once the state transition is complete. 
+* `$stateChangeStart` - fired when the transition begins.
+* `$stateChangeError` - fired when an error occurs during transition.
+
+All these events are fired at the `$rootScope` level.
 
 [[Next (Nested States) ►|Nested States]]
