@@ -17,7 +17,7 @@ A state in its simplest form can be added like this (typically within module.con
 // in app-states.js (or whatever you want to name it)
 $stateProvider.state('contacts', {
   template: '<h1>My Contacts</h1>'
-}
+})
 
 // main-controller.js
 function MainCtrl($state){
