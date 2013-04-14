@@ -5,14 +5,14 @@ States can be nested within each other. You can specify nesting in several ways:
 You can use dot syntax to infer your heirarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
 ```javascript
 $stateProvider
-  .state('contacts', {});
+  .state('contacts', {})
   .state('contacts.list', {});
 ```
 
 Alternately, you can specify the parent of a state via the `parent` property.
 ```javascript
 $stateProvider
-  .state('contacts', {});
+  .state('contacts', {})
   .state('list', {
     parent: 'contacts'
   });
