@@ -84,14 +84,13 @@ Let's look at the various views you could target from within the contacts.detail
 ```javascript
 $stateProvider
   .state('contacts.detail', {
-    templateUrl: 'contacts.detail.html'
     views: {
-        "info" : {}            // relatively targets the "info" view in "contacts.detail" state
-        "" : {}                // relatively targets the unnamed view in "contacts.detail" state
-        "detail@contacts" : {} // absolutely targets the "detail" view in parent "contacts" state
-        "@contacts" : {}       // absolutely targets the unnamed view in parent "contacts" state
-        "status@" : {}         // absolutely targets the "status" view in root unnamed state
-        "@" : {}               // absolutely targets the unnamed view in root unnamed state
+        "info" : { /* ... */ }            // relatively targets the "info" view in "contacts.detail" state
+        "" : { /* ... */ }                // relatively targets the unnamed view in "contacts.detail" state
+        "detail@contacts" : { /* ... */ } // absolutely targets the "detail" view in parent "contacts" state
+        "@contacts" : { /* ... */ }       // absolutely targets the unnamed view in parent "contacts" state
+        "status@" : { /* ... */ }         // absolutely targets the "status" view in root unnamed state
+        "@" : { /* ... */ }               // absolutely targets the unnamed view in root unnamed state
   });
 ```
 
