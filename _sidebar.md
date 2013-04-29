@@ -11,4 +11,4 @@
 * [[URL Routing]]
 
 **Tips and Tricks**
-* [[FAQ]]
+* [[FAQ|Frequently Asked Questions]]
