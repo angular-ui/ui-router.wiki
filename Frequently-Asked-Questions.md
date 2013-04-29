@@ -1,5 +1,6 @@
+## How to: Configure ui-router from multiple modules
 
-## How do i configure ui-router from multiple modules, it doesn't seem to get the same state provider?
+How do i configure ui-router from multiple modules, it doesn't seem to get the same state provider?
 
 What often goes wrong is dependencies. E.g:
 
