@@ -1,4 +1,5 @@
-# How do i configure ui-router from multiple modules, it doesn't seem to get the same state provider?
+
+## How do i configure ui-router from multiple modules, it doesn't seem to get the same state provider?
 
 What often goes wrong is dependencies. E.g:
 
@@ -15,4 +16,4 @@ angular.module('feature1', ['application', ...]).config(function ($stateProvider
 });
 ```
 
-Note: Remember only to declare dependencies ones on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
+**Note:** Remember only to declare dependencies ones on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
