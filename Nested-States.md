@@ -79,13 +79,13 @@ Child states will load their templates into their parent's `ui-view`.
 ```javascript
 $stateProvider
   .state('contacts', {
-    templateUrl: 'contacts.html'
+    templateUrl: 'contacts.html',
     controller: function($scope){
       $scope.contacts = [{ name: 'Alice' }, { name: 'Bob' }];
     }
   })
   .state('contacts.list', {
-    templateUrl: 'contacts.list.html';
+    templateUrl: 'contacts.list.html'
   });
 
 function MainCtrl($state){
