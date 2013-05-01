@@ -119,7 +119,7 @@ Here `contacts.list` and `contacts.detail` are both inheriting the controller fr
 ```javascript
 $stateProvider
   .state('contacts', {
-    template: '<h1>My Contacts</h1>'
+    template: '<h1>My Contacts</h1>',
     controller: function($scope){
       $scope.contacts = [{ name: "Alice", favpet: "Mouse" }, 
                          { name: "Bob", favpet: "Python" }];
@@ -128,10 +128,10 @@ $stateProvider
   .state('contacts.list', {
     template: '<ul><li ng-repeat="contact in contacts">' +
                  '<a ui-state-ref="contacts.detail">{{contact.name}}</a>' +
-              '</li></ul>';
+              '</li></ul>'
   })
   .state('contacts.detail', {
-    template: "{{contact.name}}'s favorite pet is {{contact.favpet}}";
+    template: "{{contact.name}}'s favorite pet is {{contact.favpet}}"
   });
 ```
 #### Abstract States
