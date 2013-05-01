@@ -131,7 +131,7 @@ $stateProvider
               '</li></ul>';
   })
   .state('contacts.detail', {
-    template: "{contact.name}}'s favorite pet is {{contact.favpet}}";
+    template: "{{contact.name}}'s favorite pet is {{contact.favpet}}";
   });
 ```
 #### Abstract States
