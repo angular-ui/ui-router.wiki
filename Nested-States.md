@@ -113,7 +113,7 @@ function MainCtrl($state){
 ```
 
 ### Inheritance from parent states
-When the application is in a particular State (aka when a state is "active"), all it's ancestor states are implicitly active as well. In the sample, when "contacts.list" state is active, the "contacts" state is implicitly active as well. Child states inherit views (templates/controllers) and resolved dependencies from parent state(s), which they can override.
+When the application is in a particular State (aka when a state is "active"), all its ancestor states are implicitly active as well. In the sample, when "contacts.list" state is active, the "contacts" state is implicitly active as well. Child states inherit views (templates/controllers) and resolved dependencies from parent state(s), which they can override.
 
 Here `contacts.list` and `contacts.detail` are both inheriting the controller from `contacts`:
 ```javascript
