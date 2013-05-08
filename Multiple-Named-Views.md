@@ -7,7 +7,7 @@ You can name your views so that you can have more than one `ui-view` per state. 
 
 When setting multiple views you need to use the `views` property on state. `views` is an object. 
 
-### Views override state's template attributes
+### Views override state's template properties
 If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in case of a parent layout of these views, you can define an abstract state that contain a template, and a child state under the layout state that contain the 'views' object.
 
 ### Example - Name Matching
