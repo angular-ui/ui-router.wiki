@@ -5,7 +5,14 @@ You can name your views so that you can have more than one `ui-view` per state. 
 
 ![Multiple Named Views Mockup](https://raw.github.com/wiki/angular-ui/ui-router/MultipleNamedViewsExample.png)
 
-When setting multiple views you need to use the `views` property on state. `views` is an object. The property keys on `views` should match your view names, like so:
+When setting multiple views you need to use the `views` property on state. `views` is an object. 
+
+### Views override state's template attributes
+If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in case of a parent layout of these views, you can define an abstract state that contain a template, and a child state under the layout state that contain the 'views' object.
+
+### Example - Name Matching
+
+The property keys on `views` should match your view names, like so:
 ```html
 <!-- somereportthing.html -->
 <body>
