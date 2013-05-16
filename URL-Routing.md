@@ -33,8 +33,7 @@ Alternatively you can also use curly brackets:
 // identical to previous example
 url: "/contacts/{contactId}" 
 ```
-
-However, a bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
+A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
 ```javacript
 // will only match a contactId of one to eight number characters
 url: "/contacts/{contactId:[0-9]{1,8}}"
