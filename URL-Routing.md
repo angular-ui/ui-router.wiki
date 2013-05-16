@@ -39,6 +39,37 @@ A bonus to using curly brackets is the ability to set a Regular Expression rule 
 url: "/contacts/{contactId:[0-9]{1,8}}"
 ```
 
+### URL Routing for Nested States
+
+When using url routing together with nested states the default behavior is to concatenate url paths through the inheritance chain.
+
+```javascript
+$stateProvider
+  .state('contacts', {
+     url: '/contacts',
+     ...
+  })
+  .state('contacts.list', {
+     url: '/list',
+     ...
+  });
+```
+Then the state 'contacts.list' is matched when url is '/contacts/list'.
+
+If you want to have absolute url matching, then you need to prefix your url string with a special symbol '^'.
+```javascript
+$stateProvider
+  .state('contacts', {
+     url: '/contacts',
+     ...
+  })
+  .state('contacts.list', {
+     url: '^/list',
+     ...
+  });
+```
+Now the state 'contacts.list' is matched when url is '/list'.
+
 ### $stateParams Service
 As you saw previously the $stateParams service is an object that will have one key per url parameter. The $stateParams is a perfect way to provide your controllers or other services with the individual parts of the navigated url.
 ```
