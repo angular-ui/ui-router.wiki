@@ -52,6 +52,14 @@ $stateProvider.state('contacts', {
   }
 }
 ```
+
+Or if you already have a controller defined on the module, like this:
+```javascript
+$stateProvider.state('contacts', {
+  controller: 'ContactsCtrl'
+}
+```
+
 #### Resolve
 You can use resolve to provide your controller with content or data that is custom to the state. Resolve is an optional map of dependencies which should be injected into the controller. If any of these dependencies are promises, they will be resolved and converted to a value before the controller is instantiated and the $routeChangeSuccess event is fired. The map object is:
 * key – {string}: a name of a dependency to be injected into the controller.
