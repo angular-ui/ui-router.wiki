@@ -1,4 +1,4 @@
-[[Next (Nested States) ►|Nested States]]
+[[Next (Nested States / Nested Views) ►|Nested States]]
 
 ##### This In-Depth Guide will take you through all aspects of the UI-Router and it's components and options.
 
