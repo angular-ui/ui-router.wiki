@@ -1,4 +1,4 @@
-[[◄ Back (Nested States)|Nested States]] `      ` [[Next (URL Routing) ►|URL Routing]]
+[[◄ Back (Nested States & Nested Views)|Nested States & Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
 
 You can name your views so that you can have more than one `ui-view` per state. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
 
@@ -120,4 +120,4 @@ var viewController = function($scope){
 };
 ```
 
-[[◄ Back (Nested States)|Nested States]] `      ` [[Next (URL Routing) ►|URL Routing]]
+[[◄ Back (Nested States & Nested Views)|Nested States & Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
