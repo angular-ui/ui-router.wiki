@@ -1,4 +1,4 @@
-[[Next (Nested States / Nested Views) ►|Nested States]]
+[[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
 
 ##### This In-Depth Guide will take you through all aspects of the UI-Router and it's components and options.
 
@@ -115,4 +115,4 @@ $stateProvider.state("contacts", {
 
 All these events are fired at the `$rootScope` level.
 
-[[Next (Nested States) ►|Nested States]]
+[[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
