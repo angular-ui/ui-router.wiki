@@ -1,4 +1,4 @@
-[[◄ Back (State Manager)|State Manager]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
+[[◄ Back (State Manager)|Home]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
 
 States can be nested within each other. You can specify nesting in several ways:
 
