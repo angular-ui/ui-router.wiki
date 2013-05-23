@@ -3,7 +3,7 @@
 
 **In-Depth Guide**
 * [[State Manager]]
-* [[Nested States]]
+* [[Nested States / Nested Views]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
 * [[The Components]]
