@@ -1,5 +1,8 @@
-## State Manager
 [[Next (Nested States) ►|Nested States]]
+
+##### This In-Depth Guide will take you through all aspects of the UI-Router and it's components and options.
+
+## State Manager
 
 The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
 * A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
