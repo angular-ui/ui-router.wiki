@@ -154,4 +154,4 @@ $stateProvider
     })
 ```
 
-[[◄ Back (State Manager)|State Manager]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
+[[◄ Back (State Manager)|Home]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
