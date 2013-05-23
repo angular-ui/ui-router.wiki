@@ -3,7 +3,7 @@
 Most states in your application will probably have a url associated with them. URL Routing was not an after thought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
 
 Here's how you set a basic url.
-```javacript
+```javascript
 $stateProvider
     .state('contacts', {
         url: "/contacts",
@@ -16,7 +16,7 @@ Now when the user accesses `index.html/contacts` then the 'contacts' state would
 ### URL Parameters
 
 Often, URLs have dynamic parts to them which are called parameters. There are several options for specifying parameters. A basic parameter looks like this:
-```javacript
+```javascript
 $stateProvider
     .state('contacts.detail', {
         url: "/contacts/:contactId",
@@ -29,12 +29,12 @@ $stateProvider
 ```
 
 Alternatively you can also use curly brackets:
-```javacript
+```javascript
 // identical to previous example
 url: "/contacts/{contactId}" 
 ```
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
-```javacript
+```javascript
 // will only match a contactId of one to eight number characters
 url: "/contacts/{contactId:[0-9]{1,8}}"
 ```

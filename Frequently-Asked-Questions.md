@@ -26,8 +26,8 @@ How do I tell ui-router that I'd like a certain state to open a dialog or modal 
 
 Here's an example of to do it using ui-bootstrap's [$dialog](https://github.com/angular-ui/bootstrap/blob/master/src/dialog/README.md) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the dialog is shown, then when its closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the dialog closes.
 
-```
-.state("items.add", {
+```javascript
+$stateProvider.state("items.add", {
     url: "/add",
     onEnter: function($stateParams, $state, $dialog, $resource) {
 
