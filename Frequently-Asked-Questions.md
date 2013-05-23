@@ -17,7 +17,7 @@ angular.module('feature1', ['application', ...]).config(function ($stateProvider
 });
 ```
 
-**Note:** Remember only to declare dependencies ones on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
+**Note:** Remember only to declare dependencies once on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
 
 
 ### How To: Open a dialog/modal at a certain state
