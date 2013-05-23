@@ -1,8 +1,5 @@
-**Quick Overview**
-* [[Quick Overview|Home]]
-
 **In-Depth Guide**
-* [[State Manager]]
+* [[State Manager|Home]]
 * [[Nested States / Nested Views]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
