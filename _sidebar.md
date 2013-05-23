@@ -1,14 +1,13 @@
 **Quick Overview**
-* [[Goals|Home]]
-* [[Important Concepts]]
-* [[The Components]]
-* [[Backwards Compatibility]]
+* [[Quick Overview|Home]]
 
 **In-Depth Guide**
 * [[State Manager]]
 * [[Nested States]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
+* [[The Components]]
+* [[Backwards Compatibility]]
 
 **Tips and Tricks**
 * [[FAQ|Frequently Asked Questions]]
