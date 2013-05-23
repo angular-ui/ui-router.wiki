@@ -1,4 +1,4 @@
-# State Manager
+## State Manager
 [[Next (Nested States) ►|Nested States]]
 
 The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
