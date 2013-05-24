@@ -36,7 +36,7 @@ Instead of writing the template inline you can load a partial. **This is probabl
 ```javascript
 $stateProvider.state('contacts', {
   templateUrl: 'contacts.html'
-}
+})
 ```
 Or you can use a template provider function which can be injected and has access to locals, like this:
 ```javascript
@@ -44,7 +44,7 @@ $stateProvider.state('contacts', {
   templateProvider: function ($timeout, $stateParams) {
     return $timeout(function () { return '<h1>'+$stateParams.contactId+'</h1>' }, 100);
   }
-}
+})
 ```
 ### Controllers
 You can pair a template with a controller like this:
@@ -54,14 +54,14 @@ $stateProvider.state('contacts', {
   controller: function($scope){
     $scope.title = 'My Contacts';
   }
-}
+})
 ```
 
 Or if you already have a controller defined on the module, like this:
 ```javascript
 $stateProvider.state('contacts', {
   controller: 'ContactsCtrl'
-}
+})
 ```
 
 #### Resolve
@@ -77,7 +77,7 @@ $stateProvider.state('contacts', {
   controller: function($scope, translations){
     $scope.title = translations.lang.title;
   }
-}
+})
 ```
 
 Here's a resolved factory function example. The factory function is injectable as well (not shown).
@@ -88,7 +88,7 @@ $stateProvider.state('contacts', {
   controller: function($scope, title){
     $scope.title = title;
   }
-}
+})
 ```
 ### onEnter and onExit callbacks
 There are also optional 'onEnter' and 'onExit' callbacks that get called when a state becomes active and inactive respectively. The callbacks also have access to all the resolved dependencies.
@@ -105,7 +105,7 @@ $stateProvider.state("contacts", {
   onExit: function(title){
     if(title){ ... do something ... }
   }
-}
+})
 ```
 
 ### State Change Events
