@@ -17,6 +17,8 @@ angular.module('feature1', ['application', ...]).config(function ($stateProvider
 });
 ```
 
+**Example:** http://plnkr.co/edit/WSmPX7JITGOsZ07L1UQP?p=preview
+
 **Note:** Remember only to declare dependencies once on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
 
 
