@@ -38,7 +38,15 @@ $stateProvider.state('contacts', {
   templateUrl: 'contacts.html'
 })
 ```
-Or you can use a template provider function which can be injected and has access to locals, like this:
+templateUrl can also be a function that returns a url. It takes one preset parameter, stateParams, which is not injected. 
+```javascript
+$stateProvider.state('contacts', {
+  templateUrl: function (stateParams){
+    return '/partials/contacts.' + stateParams.filterBy + '.html';
+  }
+})
+```
+Or you can use a template provider function which can be injected, has access to locals, and must return template HTML, like this:
 ```javascript
 $stateProvider.state('contacts', {
   templateProvider: function ($timeout, $stateParams) {
