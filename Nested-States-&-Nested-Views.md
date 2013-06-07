@@ -142,7 +142,6 @@ Here is an example where the 'contacts' state is abstract. Its main purpose is t
 $stateProvider
     .state('contacts', {
         abstract: true,
-        templateUrl: 'contacts.html',
         controller: function($scope){
             $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
     })
