@@ -1,4 +1,4 @@
-[[◄ Back (Multiple Named Views)|Multiple Named Views]]
+[[◄ Back (Multiple Named Views)|Multiple Named Views]] `      ` [[Next (The Components) ►|The Components]]
 
 Most states in your application will probably have a url associated with them. URL Routing was not an after thought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
 
@@ -89,4 +89,4 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
 
-[[◄ Back (Multiple Named Views)|Multiple Named Views]]
+[[◄ Back (Multiple Named Views)|Multiple Named Views]] `      ` [[Next (The Components) ►|The Components]]
