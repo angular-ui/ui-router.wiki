@@ -174,3 +174,5 @@ All these events are fired at the `$rootScope` level.
 * `$stateChangeStart` - fired when the transition begins.
 * `$stateChangeError` - fired when an error occurs during transition.
 * `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
+
+## ANYTHING MISSING? Please add it to this list to be documented. I want this to reflect the full API!
