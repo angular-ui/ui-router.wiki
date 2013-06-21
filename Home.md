@@ -120,7 +120,7 @@ $stateProvider.state("contacts", {
 
 All these events are fired at the `$rootScope` level.
 
-* **$stateChangeStart** - fired when the transition begins. Callback has the following args:
+* **$stateChangeStart** - fired when the transition **begins**. Callback has the following args:
 ```javascript
 $scope.on('$stateChangeStart', 
 function(event, toState, toParams, fromState, fromParams){ ... })
@@ -134,12 +134,12 @@ function(event, toState, toParams, fromState, fromParams){
     // a 'transition prevented' error
 })
 ```
-* **$stateChangeSuccess** - fired once the state transition is complete. Callback has the following args:
+* **$stateChangeSuccess** - fired once the state transition is **complete**. Callback has the following args:
 ```javascript
 $scope.on('$stateChangeSuccess', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
-* **$stateChangeError** - fired when an error occurs during transition. Callback has the following args:
+* **$stateChangeError** - fired when an **error occurs** during transition. Callback has the following args:
 ```javascript
 $scope.on('$stateChangeError', 
 function(event, toState, toParams, fromState, fromParams, error){ ... })
