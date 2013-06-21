@@ -1,8 +1,8 @@
 ### Configure your states in your module's config method. 
 Be sure to include `ui.state` as a module dependency.
 ```javascript
-angular.module("myApp", [ui.state]).config(["$stateProvider", function($stateProvider){
-	$stateProvider.state(stateName, stateConfig);
+angular.module("myApp", ["ui.state"]).config(["$stateProvider", function($stateProvider){
+    $stateProvider.state(stateName, stateConfig);
 }])
 ```
 
@@ -11,7 +11,7 @@ angular.module("myApp", [ui.state]).config(["$stateProvider", function($statePro
 ## .state(stateName, stateConfig)
 Creates a new application state. For alternate usage, see [Object-based States](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#object-based-states)
 
-The parameters for .state() are:
+The parameters for `.state()` are:
 
 ## stateName 
 **String**
@@ -41,7 +41,7 @@ $stateProvider.state("home", {}).state("about", {}).state("contacts", {});
 The stateConfig object has the following acceptable properties. This is just a reference, for usage and details please click the "Learn more..." links.
 
 ### template, templateURL, templateProvider
-Three ways to set up your templates. Only use one per state!
+Three ways to set up your templates. Only use one per state (or view, see below)!
 
 `template` String HTML content
 
@@ -54,7 +54,7 @@ Three ways to set up your templates. Only use one per state!
 ### controller
 A controller paired to the state
 
-`controller` Function OR String service name
+`controller` Function OR name as String
 
 [Learn more about controllers](https://github.com/angular-ui/ui-router/wiki#controllers)
 
@@ -93,20 +93,20 @@ Use the views property to set up multiple views. If you don't need multiple view
 ### abstract
 An abstract state will never be directly activated, but can provide inherited properties to its common children states.
 
-`abstract` Boolean - (default is false)
+`abstract` Boolean - (default is `false`)
 
 [Learn more about abstract states](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#abstract-states)
 
 ### onEnter, onExit
-Callback functions for when a state is entered and exited. Good way to trigger an action or dispatch an event.
+Callback functions for when a state is entered and exited. Good way to trigger an action or dispatch an event, such as opening a [dialog](https://github.com/angular-ui/bootstrap/tree/master/src/dialog#dialogprovider-service-in-uibootstrap).
 
-`onEnter` Function, injected including resolves
-`onExit` Function, injected including resolves
+* `onEnter` Function, injected including resolves
+* `onExit` Function, injected including resolves
 
 [Learn more about state callbacks](https://github.com/angular-ui/ui-router/wiki#onenter-and-onexit-callbacks)
 
 ### data
-Arbitrary data object, useful for custom data.
+Arbitrary data object, useful for custom configuration.
 
 `data` Object
 
@@ -129,9 +129,9 @@ The name of the state that will be transitioned to.
 A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
 
 ### updateLocation
-**Boolean** (defaults to true)
+**Boolean** (defaults to `true`)
 
-If true (default) it will update the url location, otherwise it will not.
+If `true` (default) it will update the url in the location bar, otherwise it will not.
 
 # $stateParams
 
@@ -142,10 +142,14 @@ A service that is populated by the current state's parameters. Useful for inject
 
 ***
 
-### STILL TO DO
+# Directives
+
+### IN PROGRESS
 The following need to be written up in Quick Reference format
 
 Section for Directives related to state
+
+## ui-view
 
 subsection for ui-view
 ```html
@@ -153,9 +157,18 @@ subsection for ui-view
 <div ui-view="viewName"></div>
 ```
 
-subsection for ui-sref
+## ui-sref
+
+A directive that binds a link to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute. Clicking the link will trigger a state transition with optional parameters. Examples:
+
 ```html
-<div ui-sref></div>
+<a ui-sref="home">Home</a> | <a ui-sref="about">About</a>
+
+<ul>
+    <li ng-repeat="contact in contacts">
+        <a ui-sref="contacts.view({ id: contact.id })">{{ contact.name }}</a>
+    </li>
+</ul>
 ```
 
 Need to move these up to $state section and document them
