@@ -68,11 +68,18 @@ A map of dependencies which should be injected into the controller
 [Learn more about resolve](https://github.com/angular-ui/ui-router/wiki#resolve)
 
 ### url
-A url with optional parameters. When a state is navigated or transitioned to, the $stateParam service will be populated with any parameters that were passed.
+A url with optional parameters. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
 
 `url` String
 
 [Learn more about url routing with states](https://github.com/angular-ui/ui-router/wiki/URL-Routing)
+
+### params
+An array of parameter names or regular expressions. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
+
+`params` Array
+
+[Learn more about parameters (examples are shown in url form, but they work just the same here)](https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-parameters)
 
 ### views
 Use the views property to set up multiple views. If you don't need multiple views within a single state this property is not needed. Tip: remember that often nested views are more useful and powerful than multiple sibling views.
@@ -119,7 +126,7 @@ The name of the state that will be transitioned to.
 ### toParams
 **Object**
 
-A map of the parameters that will be sent to the state, will populate $stateParams.
+A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
 
 ### updateLocation
 **Boolean** (defaults to true)
@@ -135,21 +142,35 @@ A service that is populated by the current state's parameters. Useful for inject
 
 ***
 
+### STILL TO DO
+The following need to be written up in Quick Reference format
 
+Section for Directives related to state
+
+subsection for ui-view
+```html
 <div ui-view></div>
 <div ui-view="viewName"></div>
+```
 
+subsection for ui-sref
+```html
 <div ui-sref></div>
+```
 
-$state.transitionTo()
-$state.self
-$state.includes()
-$state.current
-$state.url()
+Need to move these up to $state section and document them
+
+* $state.self
+* $state.includes()
+* $state.current
+* $state.href()
+
+Section for events
 
 State Change Events
+
 All these events are fired at the `$rootScope` level.
-`$stateChangeSuccess` - fired once the state transition is complete.
-`$stateChangeStart` - fired when the transition begins.
-`$stateChangeError` - fired when an error occurs during transition.
-`$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
+* `$stateChangeSuccess` - fired once the state transition is complete.
+* `$stateChangeStart` - fired when the transition begins.
+* `$stateChangeError` - fired when an error occurs during transition.
+* `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
