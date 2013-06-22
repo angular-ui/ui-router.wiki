@@ -178,6 +178,18 @@ Need to move these up to $state section and document them
 * $state.current
 * $state.href()
 
+You need to bind $state in $rootScope (or any other accessible scope) to access it from a template/view, that's not done automatically at the moment. Typically you can do this on module run:
+```javascript
+angular.module("myApp").run(
+      [        '$rootScope', '$state', '$stateParams',
+      function ($rootScope,   $state,   $stateParams) {
+        $rootScope.$state = $state;
+        $rootScope.$stateParams = $stateParams;
+      }]);
+```
+
+
+
 Section for events
 
 State Change Events
