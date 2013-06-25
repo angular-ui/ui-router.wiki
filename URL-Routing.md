@@ -89,17 +89,6 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
 
-### Trailing Slashes
-By default, ui-router treats a trailing '/' as part of a unique url. This means that 'someUrl' and 'someUrl/' will not route to the same state. This differs from Angular's native handling of trailing slashes in order to add flexibility in routing. To guarantee a trailing slash will match your original route, simply add a parameter matching the '/' with a regular expression.
 
-```javascript
-$stateProvider
-    .state('contacts', {
-        url: "/contacts{s:[///]??}",
-        templateUrl: 'contacts.html'
-    })
-```
-
-The above will cause 'contacts' and 'contacts/' to route to the 'contacts' state.
 
 [[◄ Back (Multiple Named Views)|Multiple Named Views]] `      ` [[Next (The Components) ►|The Components]]
