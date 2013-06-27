@@ -10,4 +10,5 @@
 * [[FAQ|Frequently Asked Questions]]
 
 **Misc.**
+* [[Reference/API Overview|Quick Reference]]
 * [[Roadmap]]
