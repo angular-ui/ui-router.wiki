@@ -4,4 +4,4 @@
 * **$urlMatcherFactory**: Compiles URL patterns with placeholders into UrlMatcher objects. In addition to the placeholder syntax supported by $routeProvider, it also supports an extended syntax that allows a regexp to be specified for the placeholder, and has the ability to extract named parameters from the query part of the URL.
 * **$templateFactory**: Loads templates via $http / $templateCache. Used by $state.
 
-[[◄ Back (URL Routing)|URL Routing]] `      ` [[Next (Backwards Compatibility) ►|Backwards Compatibility]]
+[[◄ Back (URL Routing)|URL Routing]] `      ` [[Next (API Quick Reference) ►|Quick Reference]]
