@@ -4,11 +4,9 @@
 * [[Multiple Named Views]]
 * [[URL Routing]]
 * [[The Components]]
-* [[Backwards Compatibility]]
-
-**Tips and Tricks**
-* [[FAQ|Frequently Asked Questions]]
 
 **Misc.**
 * [[Reference/API Overview|Quick Reference]]
+* [[FAQ|Frequently Asked Questions]]
 * [[Roadmap]]
+* [[Backwards Compatibility]]
