@@ -6,7 +6,7 @@
 * [[The Components]]
 
 **Reference Docs**
-* [[Reference/API Overview|Quick Reference]]
+* [[API Quick Reference|Quick Reference]]
 * [[FAQ|Frequently Asked Questions]]
 * [[Roadmap]]
 * [[Backwards Compatibility]]
