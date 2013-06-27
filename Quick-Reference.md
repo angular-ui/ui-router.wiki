@@ -133,28 +133,104 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 
 If `true` (default) it will update the url in the location bar, otherwise it will not.
 
+## $state.self
+
+A reference to the state's config object.
+
+## $state.includes(partialState)
+
+A method to determine if the current state includes partialState. 
+
+### partialState
+**String**
+
+A partial name to be searched for within the current state name. For example, if you had the following states set up:
+* contacts
+* contacts.list
+* contacts.details
+* about
+
+So, e.g. you could search for "contacts" within current state by writing `$state.includes("contacts")`. And it would return true if current state was "contacts", contact.list, or contact.details.
+
+## $state.current
+Todo
+
+## $state.href()
+Todo
+
 # $stateParams
 
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
 
-
-***
-
 # Directives
 
-### IN PROGRESS
-The following need to be written up in Quick Reference format
-
-Section for Directives related to state
+The following directives are provided by the `ui.state` module.
 
 ## ui-view
 
-subsection for ui-view
+The ui-view directive tells $state where to place your templates. A view can be unnamed or named. 
+```html
+<!-- Unnamed -->
+<div ui-view></div> 
+
+<!-- Named -->
+<div ui-view="viewName"></div>
+```
+
+You can only have **one** unnamed view within any template (or root html). If you are only using a single view and it is unnamed then you can populate it like so:
+```html
+<div ui-view></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    template: "<h1>HELLO!</h1>"
+})
+```
+The above is equivalent to specifying your view explicity, by name, in this case an empty name:
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "": {
+            template: "<h1>HELLO!</h1>"
+        }
+    }    
+})
+```
+But typically you'll only use the `views` property if you name your view or have more than one view in the same template. There's not really a compelling reason to name a view if its the only one, but you could if you wanted, like so:
+```html
+<div ui-view="main"></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "main": {
+            template: "<h1>HELLO!</h1>"
+        }
+    }    
+})
+```
+Really though, you'll use `views` to set up multiple views:
 ```html
 <div ui-view></div>
-<div ui-view="viewName"></div>
+<div ui-view="chart"></div> 
+<div ui-view="data"></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "": {
+            template: "<h1>HELLO!</h1>"
+        },
+        "chart": {
+            template: "<chart_thing/>"
+        },
+        "data": {
+            template: "<data_thing/>"
+        }
+    }    
+})
 ```
 
 ## ui-sref
@@ -173,10 +249,7 @@ A directive that binds a link to a given state. If the state has an associated U
 
 Need to move these up to $state section and document them
 
-* $state.self
-* $state.includes()
-* $state.current
-* $state.href()
+
 
 You need to bind $state in $rootScope (or any other accessible scope) to access it from a template/view, that's not done automatically at the moment. Typically you can do this on module run:
 ```javascript
@@ -190,7 +263,7 @@ angular.module("myApp").run(
 
 
 
-Section for events
+# Events
 
 State Change Events
 
