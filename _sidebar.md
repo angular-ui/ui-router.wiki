@@ -5,7 +5,7 @@
 * [[URL Routing]]
 * [[The Components]]
 
-**Misc.**
+**Reference Docs**
 * [[Reference/API Overview|Quick Reference]]
 * [[FAQ|Frequently Asked Questions]]
 * [[Roadmap]]
