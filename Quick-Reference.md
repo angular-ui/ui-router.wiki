@@ -134,10 +134,12 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 If `true` (default) it will update the url in the location bar, otherwise it will not.
 
 ## $state.self
+Returns **State Object**
 
-A reference to the state's config object.
+A reference to the state's config object. However you passed it in. Useful for accessing custom data.
 
 ## $state.includes(partialState)
+Returns **Boolean**
 
 A method to determine if the current state includes partialState. 
 
@@ -148,15 +150,48 @@ A partial name to be searched for within the current state name. For example, if
 * contacts
 * contacts.list
 * contacts.details
+* contacts.details.item
 * about
 
-So, e.g. you could search for "contacts" within current state by writing `$state.includes("contacts")`. And it would return true if current state was "contacts", contact.list, or contact.details.
+So, e.g. if you were within `contact.details.item` then:
+* `$state.includes("contact"); // returns true` 
+* `$state.includes("contact.details"); // returns true` 
+* `$state.includes("contact.details.item"); // returns true` 
+* `$state.includes("contact.list"); // returns false` 
+* `$state.includes("about"); // returns false` 
 
-## $state.current
-Todo
+## $state.is(stateOrName)
+Returns **Boolean**
+
+Similar to includes, but only checks for the full state.
+
+So, e.g. if you were within `contact.details.item` then:
+```javascript
+$state.is("contact.details.item"); // returns true
+// Everything else would return false
+``` 
+
 
 ## $state.href()
+Returns **String** URL
 Todo
+
+## Note: About using $state within a template
+Since its very common to access $state in your templates, you need to bind $state to $rootScope (or any other accessible scope) to access it from a template/view. Typically you can do this on module run:
+```javascript
+angular.module("myApp").run(function ($rootScope, $state, $stateParams) {
+    $rootScope.$state = $state;
+    $rootScope.$stateParams = $stateParams;
+});
+```
+
+Now you can access state within a template:
+```html
+<ul class="nav">
+    <li ng-class="{ active: $state.includes('contacts') }"><a href="#/contacts">Contacts</a></li>
+    <li ng-class="{ active: $state.includes('about') }"><a href="#/about">About</a></li>
+</ul>
+```
 
 # $stateParams
 
@@ -246,22 +281,6 @@ A directive that binds a link to a given state. If the state has an associated U
     </li>
 </ul>
 ```
-
-Need to move these up to $state section and document them
-
-
-
-You need to bind $state in $rootScope (or any other accessible scope) to access it from a template/view, that's not done automatically at the moment. Typically you can do this on module run:
-```javascript
-angular.module("myApp").run(
-      [        '$rootScope', '$state', '$stateParams',
-      function ($rootScope,   $state,   $stateParams) {
-        $rootScope.$state = $state;
-        $rootScope.$stateParams = $stateParams;
-      }]);
-```
-
-
 
 # Events
 
