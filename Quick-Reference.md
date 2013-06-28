@@ -138,6 +138,8 @@ Returns **State Object**
 
 A reference to the state's config object. However you passed it in. Useful for accessing custom data.
 
+[Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
+
 ## $state.includes(partialState)
 Returns **Boolean**
 
@@ -163,18 +165,35 @@ So, e.g. if you were within `contact.details.item` then:
 ## $state.is(stateOrName)
 Returns **Boolean**
 
-Similar to includes, but only checks for the full state.
+Similar to includes, but only checks for the full state name.
+
+### partialState
+**String** or **Object** State Object
 
 So, e.g. if you were within `contact.details.item` then:
+
 ```javascript
 $state.is("contact.details.item"); // returns true
+$state.is(contactDetailItemStateConfigObj); // returns true
 // Everything else would return false
-``` 
+```
 
+## $state.href(stateOrName, params)
+Returns **String** Compiled URL
 
-## $state.href()
-Returns **String** URL
-Todo
+A url generation method that returns the compiled url for the given state populated with the given params.
+
+e.g. `expect($state.href("about.person", { person: "bob" })).toEqual("/about/bob");`
+
+### stateOrName
+**String** or **Object**
+
+The state name or state object you'd like to generate a url from.
+
+### params
+**Object**
+
+An object of parameter values to fill the state's required parameters.
 
 ## Note: About using $state within a template
 Since its very common to access $state in your templates, you need to bind $state to $rootScope (or any other accessible scope) to access it from a template/view. Typically you can do this on module run:
