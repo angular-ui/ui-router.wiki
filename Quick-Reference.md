@@ -6,9 +6,11 @@ angular.module("myApp", ["ui.state"]).config(function($stateProvider){
 })
 ```
 
+***
+
 # $stateProvider
 
-## .state(stateName, stateConfig)
+## $stateProvider.state(stateName, stateConfig)
 Creates a new application state. For alternate usage, see [Object-based States](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#object-based-states)
 
 The parameters for `.state()` are:
@@ -112,9 +114,11 @@ Arbitrary data object, useful for custom configuration.
 
 [Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#attach-custom-data-to-state-objects)
 
+***
+
 # $state
 
-## transitionTo(to, toParams, updateLocation)
+## $state.transitionTo(to, toParams, updateLocation)
 
 Transitions to a new state. Useful as a programmatic way to transition between states. 
 
@@ -140,12 +144,12 @@ A reference to the state's config object. However you passed it in. Useful for a
 
 [Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
 
-## $state.includes(partialState)
+## $state.includes(partialStateName)
 Returns **Boolean**
 
-A method to determine if the current state includes partialState. 
+A method to determine if the current state includes partialStateName. 
 
-### partialState
+### partialStateName
 **String**
 
 A partial name to be searched for within the current state name. For example, if you had the following states set up:
@@ -167,8 +171,10 @@ Returns **Boolean**
 
 Similar to includes, but only checks for the full state name.
 
-### partialState
-**String** or **Object** State Object
+### stateOrName
+**String** or **Object**
+
+The state name or state object you'd like to generate a url from.
 
 So, e.g. if you were within `contact.details.item` then:
 
@@ -217,6 +223,8 @@ Now you can access state within a template:
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
+
+***
 
 # Directives
 
@@ -301,6 +309,8 @@ A directive that binds a link to a given state. If the state has an associated U
 </ul>
 ```
 
+***
+
 # Events
 
 State Change Events
@@ -311,4 +321,5 @@ All these events are fired at the `$rootScope` level.
 * `$stateChangeError` - fired when an error occurs during transition.
 * `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
 
+***
 ## ANYTHING MISSING? Please add it to this list to be documented. I want this to reflect the full API!
