@@ -24,6 +24,7 @@
 #### [Events](Quick-Reference#events)
 
 ***
+# Module Configuration
 
 ### Configure your states in your module's config method. 
 Be sure to include `ui.state` as a module dependency.
