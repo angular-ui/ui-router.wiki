@@ -1,3 +1,30 @@
+### Quick Jump List:
+
+#### [Module Configuration](Quick-Reference#configure-your-states-in-your-modules-config-method)
+
+#### [$stateProvider](Quick-Reference#stateprovider)
+* [state()](Quick-Reference#stateproviderstatestatename-stateconfig)
+  * [stateName](Quick-Reference#statename)
+  * [stateConfig](Quick-Reference#stateconfig)
+  
+#### [$state](Quick-Reference#state)
+* [transitionTo()](Quick-Reference#statetransitiontoto-toparams-updatelocation)
+* [includes()](Quick-Reference#stateincludespartialstatename)
+* [is()](Quick-Reference#stateisstateorname)
+* [href()](Quick-Reference#stateisstateorname)
+* [self](Quick-Reference#stateself)
+* [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
+
+#### [$stateParams](Quick-Reference#stateparams)
+
+#### [Directives](Quick-Reference#directives)
+* [ui-view](Quick-Reference#ui-view)
+* [ui-sref](Quick-Reference#ui-sref)
+
+#### [Events](Quick-Reference#events)
+
+***
+
 ### Configure your states in your module's config method. 
 Be sure to include `ui.state` as a module dependency.
 ```javascript
@@ -137,13 +164,6 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 
 If `true` (default) it will update the url in the location bar, otherwise it will not.
 
-## $state.self
-Returns **State Object**
-
-A reference to the state's config object. However you passed it in. Useful for accessing custom data.
-
-[Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
-
 ## $state.includes(partialStateName)
 Returns **Boolean**
 
@@ -200,6 +220,13 @@ The state name or state object you'd like to generate a url from.
 **Object**
 
 An object of parameter values to fill the state's required parameters.
+
+## $state.self
+Returns **State Object**
+
+A reference to the state's config object. However you passed it in. Useful for accessing custom data.
+
+[Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
 
 ## Note: About using $state within a template
 Since its very common to access $state in your templates, you need to bind $state to $rootScope (or any other accessible scope) to access it from a template/view. Typically you can do this on module run:
