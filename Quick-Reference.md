@@ -1,9 +1,9 @@
 ### Configure your states in your module's config method. 
 Be sure to include `ui.state` as a module dependency.
 ```javascript
-angular.module("myApp", ["ui.state"]).config(["$stateProvider", function($stateProvider){
+angular.module("myApp", ["ui.state"]).config(function($stateProvider){
     $stateProvider.state(stateName, stateConfig);
-}])
+})
 ```
 
 # $stateProvider
