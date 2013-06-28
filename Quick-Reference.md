@@ -1,5 +1,3 @@
-### Quick Jump List:
-
 #### [Module Configuration](Quick-Reference#configure-your-states-in-your-modules-config-method)
 
 #### [$stateProvider](Quick-Reference#stateprovider)
