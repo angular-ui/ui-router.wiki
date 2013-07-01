@@ -121,21 +121,23 @@ $stateProvider.state('parent', {
 #### Abstract States
 An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's only there to provide inherited properties that are common to its child states. 
 
-Here is an example where the 'contacts' state is abstract. Its main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views for interpolation. 
+Here is an example where the 'contacts' state is abstract. Its main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views. 
 ```javascript
 $stateProvider
     .state('contacts', {
         abstract: true,
+        templateURL: 'contacts.html',
         controller: function($scope){
             $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
-    })
+        }
+    )
     .state('contacts.list', {
+        // loaded into 'contacts' ui-view
         templateUrl: 'contacts.list.html'
-        // inherits controller from parent state
     })
     .state('contacts.detail', {
+        // loaded into 'contacts' ui-view
         templateUrl: 'contacts.detail.html'
-        // inherits controller from parent state
     })
 ```
 
