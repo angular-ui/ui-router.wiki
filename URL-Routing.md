@@ -39,6 +39,8 @@ A bonus to using curly brackets is the ability to set a Regular Expression rule 
 url: "/contacts/{contactId:[0-9]{1,8}}"
 ```
 
+**Warning:** Don't put capturing parentheses into your regex patters, the UrlMatcher in ui-router adds those itself around the entire regex. You're effectively introducing a second capture group for the same parameter, which trips up the numbering in the child URL. You can use non-capturing groups though, i.e. (?:...) is fine.
+
 ### URL Routing for Nested States
 
 When using url routing together with nested states the default behavior is to concatenate url paths through the inheritance chain.
