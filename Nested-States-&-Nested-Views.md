@@ -44,36 +44,6 @@ $state.current === states.contacts;
 $state.includes(states.contacts)
 ```
 
-#### Attach Custom Data to State Objects
-You can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). 
-```javascript
-// Example shows an object-based state and a string-based state
-var contacts = { 
-    name: 'contacts',
-    templateUrl: 'contacts.html',
-    data: {
-        customData1: 5,
-        customData2: "blue"
-    }  
-}
-$stateProvider
-  .state(contacts)
-  .state('contacts.list', {
-    templateUrl: 'contacts.list.html',
-    data: {
-        customData1: 44,
-        customData2: "red"
-    } 
-  })
-```
-With the above example states you could access the data like this:
-```javascript
-function Ctrl($state){
-    console.log($state.current.data.customData1) // outputs 5;
-    console.log($state.current.data.customData2) // outputs "blue";
-}
-```
-
 ### Nested States & Views
 When the application is in a particular state—when a state is "active"—all of its ancestor states are implicitly active as well. Below, when the "contacts.list" state is active, the "contacts" state is implicitly active as well, because it's the parent state to "contacts.list". 
 
