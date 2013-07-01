@@ -19,7 +19,7 @@ $stateProvider
 ```
 
 #### Object-based States
-If you aren't fond of using string-based states, you can also use object-based states. The `name` property goes _in_ the object and the `parent` property must be set on all child states, like this:
+If you aren't fond of using string-based states, you can also use object-based states. The `name` property goes _in_ the object and the `parent` property **must** be set on all child states, like this:
 
 ```javascript
 var contacts = { 
@@ -40,7 +40,7 @@ $stateProvider
 You can usually reference the object directly when using other methods and property comparisons:
 ```javascript
 $state.transitionTo(states.contacts);
-$state.self === states.contacts;
+$state.current === states.contacts;
 $state.includes(states.contacts)
 ```
 
@@ -74,8 +74,11 @@ function Ctrl($state){
 }
 ```
 
-### Nested views
-Child states will load their templates into their parent's `ui-view`.
+### Nested States & Views
+When the application is in a particular state—when a state is "active"—all of its ancestor states are implicitly active as well. Below, when the "contacts.list" state is active, the "contacts" state is implicitly active as well, because it's the parent state to "contacts.list". 
+
+Child states will load their templates into their parent's `ui-view`. 
+
 ```javascript
 $stateProvider
   .state('contacts', {
@@ -112,28 +115,35 @@ function MainCtrl($state){
 </ul>
 ```
 
-### Inheritance from parent states
-When the application is in a particular State (aka when a state is "active"), all its ancestor states are implicitly active as well. In the sample, when "contacts.list" state is active, the "contacts" state is implicitly active as well. Child states inherit views (templates/controllers) and resolved dependencies from parent state(s), which they can override.
 
-Here `contacts.list` and `contacts.detail` are both inheriting the controller from `contacts`:
+### Inherited Resolved Dependencies
+Child states will inherit resolved dependencies from parent state(s), which they can override. They do not inherit anything else (no controllers, templates, etc), only resolved dependencies. You can then inject resolved dependencies into the controllers and resolve functions of child states.
+
+**Warning:** This feature is in progress. Do not use until complete. See [#73](https://github.com/angular-ui/ui-router/issues/73).
+
 ```javascript
-$stateProvider
-  .state('contacts', {
-    template: '<h1>My Contacts</h1>',
-    controller: function($scope){
-      $scope.contacts = [{ name: "Alice", favpet: "Mouse" }, 
-                         { name: "Bob", favpet: "Python" }];
-    }
-  })
-  .state('contacts.list', {
-    template: '<ul><li ng-repeat="contact in contacts">' +
-                 '<a ui-state-ref="contacts.detail">{{contact.name}}</a>' +
-              '</li></ul>'
-  })
-  .state('contacts.detail', {
-    template: "{{contact.name}}'s favorite pet is {{contact.favpet}}"
-  });
+$stateProvider.state('parent', {
+      resolve:{
+         resA:  function(){
+            return {'value': 'A'};
+         }]
+      },
+      controller: function($scope, resA){
+          $scope.resA = resA.value;
+      }
+   });
+   .state('parent.child', {
+      resolve:{
+         resB: function(resA){
+            return {'value': resA.value + 'B'};
+         }
+      },
+      controller: function($scope, resA, resB){
+          $scope.resA2 = resA.value;
+          $scope.resB = resB.value;
+      }
 ```
+
 #### Abstract States
 An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's only there to provide inherited properties that are common to its child states. 
 
