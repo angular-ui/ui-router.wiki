@@ -85,12 +85,12 @@ function MainCtrl($state){
 </ul>
 ```
 
-### Scope Inheritance by View Hierarchy Only
+#### Scope Inheritance by View Hierarchy Only
 Keep in mind that scope properties only inherit down the state chain if the views of your states are nested. Inheritance of scope properties has nothing to do with the nesting of your states and everything to do with the nesting of your views (templates). 
 
 It is entirely possible that you have nested states whose templates populate ui-views at various non-nested locations within your site. In this scenario you cannot expect to access the scope variables of parent state views within the views of children states.
 
-### Inherited Resolved Dependencies
+#### Inherited Resolved Dependencies
 Child states will inherit resolved dependencies from parent state(s), which they can override. They do not inherit anything else (no controllers, templates, etc), only resolved dependencies. You can then inject resolved dependencies into the controllers and resolve functions of child states.
 
 **Warning:** This feature is in progress. Do not use until complete. See [#73](https://github.com/angular-ui/ui-router/issues/73).
@@ -118,7 +118,7 @@ $stateProvider.state('parent', {
       }
 ```
 
-#### Abstract States
+### Abstract States
 An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's only there to provide inherited properties that are common to its child states. 
 
 Here is an example where the 'contacts' state is abstract. Its main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views. 
