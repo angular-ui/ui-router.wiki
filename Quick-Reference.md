@@ -140,7 +140,7 @@ Arbitrary data object, useful for custom configuration.
 
 `data` Object
 
-[Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#attach-custom-data-to-state-objects)
+[Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki#attach-custom-data-to-state-objects)
 
 ***
 
