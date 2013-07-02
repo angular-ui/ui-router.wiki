@@ -15,6 +15,7 @@ Now when the user accesses `index.html/contacts` then the 'contacts' state would
 
 ### URL Parameters
 
+#### Basic Parameters
 Often, URLs have dynamic parts to them which are called parameters. There are several options for specifying parameters. A basic parameter looks like this:
 ```javascript
 $stateProvider
@@ -33,6 +34,8 @@ Alternatively you can also use curly brackets:
 // identical to previous example
 url: "/contacts/{contactId}" 
 ```
+
+#### Regex Parameters
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
 ```javascript
 // will only match a contactId of one to eight number characters
@@ -41,8 +44,21 @@ url: "/contacts/{contactId:[0-9]{1,8}}"
 
 **Warning:** Don't put capturing parentheses into your regex patterns, the UrlMatcher in ui-router adds those itself around the entire regex. You're effectively introducing a second capture group for the same parameter, which trips up the numbering in the child URL. You can use non-capturing groups though, i.e. (?:...) is fine.
 
+#### Query Parameters
+You can also specify parameters as query parameters, following a '?':
+```javascript
+url: "/contacts?myParam"
+// will match to url of "/contacts?myParam=value"
+```
+If you need to have more than one, separate them with an '&':
+```javascript
+url: "/contacts?myParam1&myParam2"
+// will match to url of "/contacts?myParam1=value1&myParam2=wowcool"
+```
+
 ### URL Routing for Nested States
 
+#### Appended Routes (default)
 When using url routing together with nested states the default behavior is to concatenate url paths through the inheritance chain.
 
 ```javascript
@@ -58,6 +74,7 @@ $stateProvider
 ```
 Then the state 'contacts.list' is matched when url is '/contacts/list'.
 
+#### Absolute Routes (^)
 If you want to have absolute url matching, then you need to prefix your url string with a special symbol '^'.
 ```javascript
 $stateProvider
