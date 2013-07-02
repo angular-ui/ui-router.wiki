@@ -59,7 +59,7 @@ url: "/contacts?myParam1&myParam2"
 ### URL Routing for Nested States
 
 #### Appended Routes (default)
-When using url routing together with nested states the default behavior is to concatenate url paths through the inheritance chain.
+When using url routing together with nested states the default behavior is for child states to append their url to the urls of each of its parent states.
 
 ```javascript
 $stateProvider
@@ -72,7 +72,10 @@ $stateProvider
      ...
   });
 ```
-Then the state 'contacts.list' is matched when url is '/contacts/list'.
+
+So the routes would become:
+* **'contacts' state** matches `"/contacts"` 
+* **'contacts.list' state** matches `"/contacts/list"`. The urls were combined.
 
 #### Absolute Routes (^)
 If you want to have absolute url matching, then you need to prefix your url string with a special symbol '^'.
@@ -87,7 +90,10 @@ $stateProvider
      ...
   });
 ```
-Now the state 'contacts.list' is matched when url is '/list'.
+
+So the routes would become:
+* **'contacts' state** matches `"/contacts"` 
+* **'contacts.list' state** matches `"/list"`. The urls were **not** combined because `^` was used.
 
 ### $stateParams Service
 As you saw previously the $stateParams service is an object that will have one key per url parameter. The $stateParams is a perfect way to provide your controllers or other services with the individual parts of the navigated url.
