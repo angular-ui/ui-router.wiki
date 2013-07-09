@@ -1,6 +1,6 @@
 [[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
 
-##### This In-Depth Guide will take you through all aspects of the UI-Router and its components and options.
+##### This In-Depth Guide will take you through all aspects of the UI-Router and its components and options. If you just need a quick reference guide visit the [[Quick Reference]]
 
 ## State Manager
 
