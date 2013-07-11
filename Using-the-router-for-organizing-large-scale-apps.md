@@ -28,7 +28,7 @@ A word about a URL. In the old server-side world, a new URL would have meant a t
 
 But, no round trip is happening, since it was suppressed (either by a hash bang # more or by html5/pushstate mode) by the angular framework. Rather, the next step is done by the router. it looks at the new URL and decides what to do. But we need to explain that further. What does 'decides what to do' mean? What we really do on a new URL, is move to a new 'State':
 
-2. Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
+   2. Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
 
 And here we the router does two very simple actions: loading of new HTML partials ('templates' or 'views' in ui-router lingo), and running new JavaScript functions ('Controllers') to populate them ('bind') with data.
 
@@ -45,7 +45,7 @@ Lets jump to some examples and some code to see how it works.
 Let's say we want to configure our catalog side of the application - where the customer can search and browse the products.
 
 At the root level, we are looking on an app where every page has an header and a footer. Hence we need to attach a layout to the 'home' state where that is configured:
-http://imageshack.us/a/img5/6866/df6e.png
+<img src="http://imageshack.us/a/img5/6866/df6e.png" /><br/>
 
 Since we want this to exist in every state, this should be mapped to every URL that starts with / or with /home - meaning, xx.com/ or xx.com/home
 
@@ -59,36 +59,36 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 2. the different layouts HTML files, residing under <project root>/app/partials/layouts 
 
 for the home and catalog states, the routingstates.js would look like:
-// home state
-appModule.config(function($stateProvider) {
-    $stateProvider.state('home', {
-        url: '/home',
-        templateUrl: '/partials/layouts/home.html'
+    // home state
+    appModule.config(function($stateProvider) {
+        $stateProvider.state('home', {
+            url: '/home',
+            templateUrl: '/partials/layouts/home.html'
+        });
     });
-});
-// catalog state
-appModule.config(function($stateProvider) {
-    $stateProvider.state('catalog', {
-        parent: 'home',
-        url: '/catalog',
-        templateUrl: '/partials/layouts/catalog.html'
+    // catalog state
+    appModule.config(function($stateProvider) {
+        $stateProvider.state('catalog', {
+            parent: 'home',
+            url: '/catalog',
+            templateUrl: '/partials/layouts/catalog.html'
+        });
     });
-});
 
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
 home.html:
-<div class="span12">
-    <div>
-        <xx1header></xx1header>
+    <div class="span12">
+        <div>
+            <xx1header></xx1header>
+        </div>
+        <div ui-view>
+             <!--subsection comes here-->
+        </div>
+        <div>
+            <xx1footer></xx1footer>
+        </div>
     </div>
-    <div ui-view>
-         <!--subsection comes here-->
-    </div>
-    <div>
-        <xx1footer></xx1footer>
-    </div>
-</div>
 
 catalog.html
 <div class="col3">
