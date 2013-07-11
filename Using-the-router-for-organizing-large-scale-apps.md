@@ -24,11 +24,11 @@ What is an application state? in theory, every time the user changes something o
 
 A word about a URL. In the old server-side world, a new URL would have meant a trip to the server, requesting a full new page and presenting it as a whole in the browser. For us, it is different. A single page application looks at the URL line as just another, even if very important, field of the application. Remember how it works: let's say a link /category/Jeans is displayed on some widget of the app, and the user clicks on it. The browser then takes over and does the first important thing: 
 
-1. Change of the URL line
+    (I) Change of the URL line
 
 But, no round trip is happening, since it was suppressed (either by a hash bang # more or by html5/pushstate mode) by the angular framework. Rather, the next step is done by the router. it looks at the new URL and decides what to do. But we need to explain that further. What does 'decides what to do' mean? What we really do on a new URL, is move to a new 'State':
 
-   2. Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
+   (II) Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
 
 And here we the router does two very simple actions: loading of new HTML partials ('templates' or 'views' in ui-router lingo), and running new JavaScript functions ('Controllers') to populate them ('bind') with data.
 
@@ -59,6 +59,7 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 2. the different layouts HTML files, residing under <project root>/app/partials/layouts 
 
 for the home and catalog states, the routingstates.js would look like:
+
     // home state
     appModule.config(function($stateProvider) {
         $stateProvider.state('home', {
