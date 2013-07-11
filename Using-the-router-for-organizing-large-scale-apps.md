@@ -28,7 +28,7 @@ A word about a URL. In the old server-side world, a new URL would have meant a t
 
 But, no round trip is happening, since it was suppressed (either by a hash bang # more or by html5/pushstate mode) by the angular framework. Rather, the next step is done by the router. it looks at the new URL and decides what to do. But we need to explain that further. What does 'decides what to do' mean? What we really do on a new URL, is move to a new 'State':
 
-   (II) Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
+    (II) Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
 
 And here we the router does two very simple actions: loading of new HTML partials ('templates' or 'views' in ui-router lingo), and running new JavaScript functions ('Controllers') to populate them ('bind') with data.
 
@@ -79,17 +79,18 @@ for the home and catalog states, the routingstates.js would look like:
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
 home.html:
-    <div class="span12">
-        <div>
-            <xx1header></xx1header>
-        </div>
-        <div ui-view>
-             <!--subsection comes here-->
-        </div>
-        <div>
-            <xx1footer></xx1footer>
-        </div>
-    </div>
+
+>    <div class="span12">
+>         <div>
+>             <xx1header></xx1header>
+>         </div>
+>         <div ui-view>
+>              <!--subsection comes here-->
+>         </div>
+>         <div>
+>             <xx1footer></xx1footer>
+>         </div>
+>     </div>
 
 catalog.html
 <div class="col3">
