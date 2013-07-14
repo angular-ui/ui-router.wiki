@@ -70,12 +70,12 @@ $stateProvider.state("home", {}).state("about", {}).state("contacts", {});
 
 The stateConfig object has the following acceptable properties. This is just a reference, for usage and details please click the "Learn more..." links.
 
-### template, templateURL, templateProvider
+### template, templateUrl, templateProvider
 Three ways to set up your templates. Only use one per state (or view, see below)!
 
 `template` String HTML content
 
-`templateURL` String URL path to template file OR Function, returns URL path string
+`templateUrl` String URL path to template file OR Function, returns URL path string
 
 `templateProvider` 	Function, returns HTML content string
 
