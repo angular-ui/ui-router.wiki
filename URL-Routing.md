@@ -114,6 +114,40 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 { id:'123', type:'default', repeat:'0', from='there', to='here' }
 ```
 
+### $urlRouterProvider
+$urlRouterProvider has the responsibility of watching $location. When $location changes $urlRouterProvider runs through a list of rules one by one until a match is found. $urlRouterProvider is used behind the scenes anytime you specify a `url` in a state configuration. All urls are compiled into a UrlMatcher object (see $urlMatcherFactory below).
 
+There are several methods on $urlRouterProvider that make it useful to use directly in your module config.
+
+#### Redirects using `when()`
+```javascript
+app.config(function($urlRouterProvider){
+    // when there is no route, redirect to /index
+    $urlRouterProvider.when('', '/index');
+
+    // Tip: you can also use a regexp for the first parameter. No example shown.
+})
+```
+
+#### `otherwise()` for invalid routes
+```javascript
+app.config(function($urlRouterProvider){
+    // if the path doesn't match any of the urls you configured
+    // otherwise will take care of routing the user to the specified url
+    $urlRouterProvider.otherwise('/index');
+})
+```
+
+### $urlMatcherFactory and UrlMatchers
+Defines the syntax for url patterns and parameter placeholders. This factory service is used behind the scenes by $urlRouterProvider to cache compiled UrlMatcher objects, instead of having to re-parse url patterns on every location change. Most users will not need to use $urlMatcherFactory directly, however it could be useful to craft a UrlMatcher object and pass it as the url to the state config. 
+
+```javascript
+var urlMatcher = $urlMatcherFactory.compile("/home/:id?param1");
+$stateProvider.state('myState', {
+    url: urlMatcher 
+});
+```
+
+Please refer to the comment documentation within the [$urlMatcherFactory file](https://github.com/angular-ui/ui-router/blob/master/src/urlMatcherFactory.js) to learn more.
 
 [[◄ Back (Multiple Named Views)|Multiple Named Views]] `      ` [[Next (The Components) ►|The Components]]
