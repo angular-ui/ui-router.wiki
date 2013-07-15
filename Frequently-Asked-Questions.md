@@ -66,3 +66,18 @@ $stateProvider.state("items.add", {
     }
 });
 ```
+
+### How to: Animate ui-view with ng-animate
+
+How do I add animation effects to the ui-view templates that are loaded?
+
+Make sure you are using the latest unstable version of angular (1.1.5 as of writing this, 1.1.4 had a totally different syntax that won't work with this example).
+
+Add `ng-animate="'view'"` to your ui-view:
+```html
+<div ui-view ng-animate="'view'"></div> 
+```
+
+The animation class doesn't have to be "view" that's just an example. Then create a view-enter, view-enter-active, view-leave, and view-leave-active class styles in your css.  The "-enter" class will be used to set up the animations and the "-enter-active" will be used as the end point of the animation.
+
+Here is a plunkr to show you: http://plnkr.co/edit/EmNvz8?p=preview
