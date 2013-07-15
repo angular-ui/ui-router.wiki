@@ -180,11 +180,11 @@ A partial name to be searched for within the current state name. For example, if
 * contacts.details.item
 * about
 
-So, e.g. if you were within `contact.details.item` then:
-* `$state.includes("contact"); // returns true` 
-* `$state.includes("contact.details"); // returns true` 
-* `$state.includes("contact.details.item"); // returns true` 
-* `$state.includes("contact.list"); // returns false` 
+So, e.g. if you were within `contacts.details.item` then:
+* `$state.includes("contacts"); // returns true` 
+* `$state.includes("contacts.details"); // returns true` 
+* `$state.includes("contacts.details.item"); // returns true` 
+* `$state.includes("contacts.list"); // returns false` 
 * `$state.includes("about"); // returns false` 
 
 ## $state.is(stateOrName)
