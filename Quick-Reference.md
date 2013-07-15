@@ -195,7 +195,7 @@ Similar to includes, but only checks for the full state name.
 ### stateOrName
 **String** or **Object**
 
-The state name or state object you'd like to generate a url from.
+The state name or state object you'd like to check.
 
 So, e.g. if you were within `contact.details.item` then:
 
