@@ -10,7 +10,7 @@
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
 * [href()](Quick-Reference#stateisstateorname)
-* [self](Quick-Reference#stateself)
+* [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
 #### [$stateParams](Quick-Reference#stateparams)
@@ -222,7 +222,7 @@ The state name or state object you'd like to generate a url from.
 
 An object of parameter values to fill the state's required parameters.
 
-## $state.self
+## $state.current
 Returns **State Object**
 
 A reference to the state's config object. However you passed it in. Useful for accessing custom data.
