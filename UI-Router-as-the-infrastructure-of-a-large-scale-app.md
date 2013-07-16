@@ -5,15 +5,15 @@ Also, if you want the TLDR, just scroll to the end. This way you’ll see some o
 
 # Principles
 There are a few principles that guide us for the design of the UI layer. Our architecture should include:
-* •	Reusable decoupled components
-* •	Events
-* •	MVC
-* •	Data binding
-* •	Dependency Injection
-* •	Unit Testing
-* •	…
-* •	Layouts
-* •	Widgets
+* 	Reusable decoupled components
+* 	Events
+* 	MVC
+* 	Data binding
+* 	Dependency Injection
+* 	Unit Testing
+* 	…
+* 	Layouts
+* 	Widgets
 While Angular.js itself took care of Events, MVC, Reusability, DI, and UT etc rather nicely, we needed a way to organize layouts and widgets. This is particularly important in an environment like ours, where business teams would like to easily change layouts, sometimes according to content. For example, when category is Electronics, let's show a 3-row layout, and for books, a new marketing ad should appear with advertising a new campaign.
 
 # The Router
@@ -24,11 +24,11 @@ What is an application state? in theory, every time the user changes something o
 
 A word about a URL. In the old server-side world, a new URL would have meant a trip to the server, requesting a full new page and presenting it as a whole in the browser. For us, it is different. A single page application looks at the URL line as just another, even if very important, field of the application. Remember how it works: let's say a link /category/Electronics is displayed on some widget of the app, and the user clicks on it. The browser then takes over and does the first important thing: 
 
-1. Change of the URL line
+(1) Change of the URL line
 
 But, no round trip is happening, since it was suppressed (either by a hash bang # more or by html5/pushstate mode) by the angular framework. Rather, the next step is done by the router. it looks at the new URL and decides what to do. But we need to explain that further. What does 'decides what to do' mean? What we really do on a new URL, is move to a new 'State':
 
-2. Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
+(2) Router receive a notification on the URL change, and moves to a new State (based on a set of rules it has built on configuration time)
 
 And here we the router does two very simple actions: loading of new HTML partials ('templates' or 'views' in ui-router lingo), and running new JavaScript functions ('Controllers') to populate them ('bind') with data.
 
@@ -45,7 +45,7 @@ Lets jump to some examples and some code to see how it works.
 Let's say we want to configure our catalog side of the application - where the customer can search and browse the products.
 
 At the root level, we are looking on an app where every page has an header and a footer. Hence we need to attach a layout to the 'home' state where that is configured:
-http://imageshack.us/a/img5/6866/df6e.png
+<img src="http://imageshack.us/a/img5/6866/df6e.png"></img>
 
 Since we want this to exist in every state, this should be mapped to every URL that starts with / or with /home - meaning, xx.com/ or xx.com/home
 
@@ -101,17 +101,28 @@ home.html:
 </div>
 `
 catalog.html
-<div class="col3">
+`<div class="col3">
+
     <div>
+
         <recommendation></recommendation>
+
     </div>
+
     <div ui-view>
+
         <!--subsection comes here-->
+
     </div>
+
     <div>
+
         <marketing zoneid='12'></marketing>
+
     </div>
+
 </div>
+`
 
 As you can see, the URL is bound to a template. The templates are html files. Here, it carries just simple styling for the divs but of course on the developed site it would be much richer. Each template contains 2 types of entities:
 1.	Widgets (directives)
@@ -119,9 +130,11 @@ As you can see, the URL is bound to a template. The templates are html files. He
 
 The widgets on the home page are the <ww1header></ww1header> and the <ww1footer></ww1footer> directives. The subsection is inserted by the router at the ui-view location, replacing it with the child. For this example, if the URL line is www.xx.com/home/catalog, it will replace the ui-view with the catalog.html. Catalog.html in turn specify the recommendation and marketing (ad) directives (on a side note, the marketing directive carries also a unique zone id, so it could request data from the ad server). It expects an inner layout for its subsection - for example, we could specify the product details layout, which does not require any more nested sections:
 
-<div class="span12">
+`<div class="span12">
+
     <productdetails></productdetails>
-</div>
+
+</div>`
 
 That's it! Once the the URL line changes - due to a click, or at application boot, the flow commences and eventually, places widgets inside the app. 
 
