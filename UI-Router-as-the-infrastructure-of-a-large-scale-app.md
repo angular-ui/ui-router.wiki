@@ -5,15 +5,15 @@ Also, if you want the TLDR, just scroll to the end. This way you’ll see some o
 
 # Principles
 There are a few principles that guide us for the design of the UI layer. Our architecture should include:
-•	Reusable decoupled components
-•	Events
-•	MVC
-•	Data binding
-•	Dependency Injection
-•	Unit Testing
-•	…
-•	Layouts
-•	Widgets
+* •	Reusable decoupled components
+* •	Events
+* •	MVC
+* •	Data binding
+* •	Dependency Injection
+* •	Unit Testing
+* •	…
+* •	Layouts
+* •	Widgets
 While Angular.js itself took care of Events, MVC, Reusability, DI, and UT etc rather nicely, we needed a way to organize layouts and widgets. This is particularly important in an environment like ours, where business teams would like to easily change layouts, sometimes according to content. For example, when category is Electronics, let's show a 3-row layout, and for books, a new marketing ad should appear with advertising a new campaign.
 
 # The Router
@@ -78,17 +78,27 @@ appModule.config(function($stateProvider) {
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
 home.html:
-`\<div class="span12">
-    \<div>
+`<div class="span12">
+
+    <div>
+
         <xx1header></xx1header>
-    \</div>
-    \<div ui-view>
+
+    </div>
+
+    <div ui-view>
+
          <!--subsection comes here-->
-    \</div>
-    \<div>
-        \<xx1footer></xx1footer>
-    \</div>
-\</div>
+
+    </div>
+
+    <div>
+
+        <xx1footer></xx1footer>
+
+    </div>
+
+</div>
 `
 catalog.html
 <div class="col3">
