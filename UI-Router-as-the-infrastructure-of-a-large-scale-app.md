@@ -57,9 +57,8 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 2. the different layouts HTML files, residing under <project root>/app/partials/layouts 
 
 for the home and catalog states, the routingstates.js would look like:
-`
 
-// home state
+`// home state
 appModule.config(function($stateProvider) {
     $stateProvider.state('home', {
         url: '/home',
@@ -73,8 +72,7 @@ appModule.config(function($stateProvider) {
         url: '/catalog',
         templateUrl: '/partials/layouts/catalog.html'
     });
-});
-`
+});`
 
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
