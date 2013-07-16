@@ -59,6 +59,7 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 for the home and catalog states, the routingstates.js would look like:
 
 `
+
 // home state
 
 appModule.config(function($stateProvider) {
