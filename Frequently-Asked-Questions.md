@@ -81,3 +81,28 @@ Add `ng-animate="'view'"` to your ui-view:
 The animation class doesn't have to be "view" that's just an example. Then create a view-enter, view-enter-active, view-leave, and view-leave-active class styles in your css.  The "-enter" class will be used to set up the animations and the "-enter-active" will be used as the end point of the animation.
 
 Here is a plunkr to show you: http://plnkr.co/edit/EmNvz8?p=preview
+
+### How to: Configure your server to work with html5Mode
+
+When html5Mode is true, my site will not allow pasting of urls. How do I configure my server to work when html5Mode is true?
+
+When you have html5Mode enabled, the '#' character will no longer be used in your urls. The '#' symbol is useful because it requires no server side configuration. With the '#', the url looks much nicer, but it also requires server side rewrites. Here are some examples:
+
+**Node.js Express Rewrites**
+
+```javascript
+var express = require('express');
+var app = express();
+
+app.use('/js', express.static(__dirname + '/js'));
+app.use('/dist', express.static(__dirname + '/../dist'));
+app.use('/css', express.static(__dirname + '/css'));
+app.use('/partials', express.static(__dirname + '/partials'));
+
+app.all('/*', function(req, res, next) {
+    // Just send the index.html for other files to support HTML5Mode
+    res.sendfile('index.html', { root: __dirname });
+});
+
+app.listen(3006); //the port you want to use
+```
