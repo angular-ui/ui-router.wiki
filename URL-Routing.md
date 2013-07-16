@@ -132,9 +132,14 @@ $urlRouterProvider has the responsibility of watching $location. When $location 
 There are several methods on $urlRouterProvider that make it useful to use directly in your module config.
 
 #### `when()` for redirection
+Parameters:
+* `whenPath` **String | RegExp** The incoming path that you want to redirect 
+* `toPath` **String** The path you want to redirect your user to
+
 ```javascript
 app.config(function($urlRouterProvider){
     // when there is no route, redirect to /index
+    
     $urlRouterProvider.when('', '/index');
 
     // Tip: you can also use a regexp for the first parameter. No example shown.
@@ -142,11 +147,28 @@ app.config(function($urlRouterProvider){
 ```
 
 #### `otherwise()` for invalid routes
+Parameters:
+* `path` **String** The path you want to redirect to
+
 ```javascript
 app.config(function($urlRouterProvider){
     // if the path doesn't match any of the urls you configured
     // otherwise will take care of routing the user to the specified url
     $urlRouterProvider.otherwise('/index');
+})
+```
+
+#### `rule()` for custom url handling
+Parameters:
+* `handler` **Function** A function that takes in the $location as it's only argument. You are responsible for returning a valid path as a string.
+
+```javascript
+app.config(function($urlRouterProvider){
+    // Here's an example of how you might allow case insensitive urls
+    $urlRouterProvider.rule(function ($location) {
+        var path = $location.path(), normalized = path.toLowerCase();
+        if (path != normalized) return normalized;
+    });
 })
 ```
 
