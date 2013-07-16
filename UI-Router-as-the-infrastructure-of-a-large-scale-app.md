@@ -14,6 +14,8 @@ There are a few principles that guide us for the design of the UI layer. Our arc
 * 	…
 * 	Layouts
 * 	Widgets
+
+
 While Angular.js itself took care of Events, MVC, Reusability, DI, and UT etc rather nicely, we needed a way to organize layouts and widgets. This is particularly important in an environment like ours, where business teams would like to easily change layouts, sometimes according to content. For example, when category is Electronics, let's show a 3-row layout, and for books, a new marketing ad should appear with advertising a new campaign.
 
 # The Router
