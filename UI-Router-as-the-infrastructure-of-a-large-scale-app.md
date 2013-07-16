@@ -139,11 +139,13 @@ As you can see, the URL is bound to a template. The templates are html files. He
 The widgets on the home page are the <ww1header></ww1header> and the <ww1footer></ww1footer> directives. The subsection is inserted by the router at the ui-view location, replacing it with the child. For this example, if the URL line is www.xx.com/home/catalog, it will replace the ui-view with the catalog.html. Catalog.html in turn specify the recommendation and marketing (ad) directives (on a side note, the marketing directive carries also a unique zone id, so it could request data from the ad server). It expects an inner layout for its subsection - for example, we could specify the product details layout, which does not require any more nested sections:
 
 `
-<div class="span12">
 
-    <productdetails></productdetails>
+    <div class="span12">
 
-</div>
+        <productdetails></productdetails>
+
+    </div>
+
 `
 
 That's it! Once the the URL line changes - due to a click, or at application boot, the flow commences and eventually, places widgets inside the app. 
