@@ -83,56 +83,56 @@ for the home and catalog states, the routingstates.js would look like:
         });
     
     });
-`
+
 
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
 home.html:
-`<div class="span12">
+    <div class="span12">
 
-    <div>
+      <div>
 
         <xx1header></xx1header>
 
-    </div>
+      </div>
 
-    <div ui-view>
+      <div ui-view>
 
          <!--subsection comes here-->
 
-    </div>
+      </div>
 
-    <div>
+      <div>
 
         <xx1footer></xx1footer>
 
-    </div>
+      </div>
 
-</div>
-`
+   </div>
+
 catalog.html
-`<div class="col3">
+    <div class="col3">
 
-    <div>
+      <div>
 
         <recommendation></recommendation>
 
-    </div>
+      </div>
 
-    <div ui-view>
+      <div ui-view>
 
         <!--subsection comes here-->
 
-    </div>
+      </div>
 
-    <div>
+      <div>
 
         <marketing zoneid='12'></marketing>
 
-    </div>
+      </div>
 
-</div>
-`
+   </div>
+
 
 As you can see, the URL is bound to a template. The templates are html files. Here, it carries just simple styling for the divs but of course on the developed site it would be much richer. Each template contains 2 types of entities:
 1.	Widgets (directives)
