@@ -130,11 +130,13 @@ As you can see, the URL is bound to a template. The templates are html files. He
 
 The widgets on the home page are the <ww1header></ww1header> and the <ww1footer></ww1footer> directives. The subsection is inserted by the router at the ui-view location, replacing it with the child. For this example, if the URL line is www.xx.com/home/catalog, it will replace the ui-view with the catalog.html. Catalog.html in turn specify the recommendation and marketing (ad) directives (on a side note, the marketing directive carries also a unique zone id, so it could request data from the ad server). It expects an inner layout for its subsection - for example, we could specify the product details layout, which does not require any more nested sections:
 
-`<div class="span12">
+`
+<div class="span12">
 
     <productdetails></productdetails>
 
-</div>`
+</div>
+`
 
 That's it! Once the the URL line changes - due to a click, or at application boot, the flow commences and eventually, places widgets inside the app. 
 
@@ -154,26 +156,36 @@ Also, if you think the architecture is clean, some might say it's too clean. It 
 UI-Router supports a simple when-style route, which allows to specify a full template for a certain URL. This should give us a nice fallback in case someone comes with a crazy page that does not fits inside our nested scheme. We would then add the following when to $stateProvider:
 appModule.config(function($stateProvider) {
 
+`
     $stateProvider.state('helppagefordummies', {
+
         url: '/catalog/helppage/:helpId',
         templateUrl: 'partials/layouts/help.html'
-    });
 
+    });
+`
 A more interesting and needed solution is for content-driven layouts. For this, we had to patch the UI-Router a little.
 
 ## TemplateProvider
 UI-Router allows to specify a templateProvider function instead of the templateUrl static config option. This in principle allows us to look on the state parameters ($stateParams) and use it to get the right template. So we could do something like:
+`
+
 // catalog state
 appModule.config(function($stateProvider) {
+
     $stateProvider.state('category', {
         parent: 'catalog',
         url: '/category/:categoryId',
         templateProvider: dynamicTemplateProvider
     });
-});
 
+});
+`
 Where dynamicTemplateProvider is a global function that will ask the server for a template based on the state and the parameters:
+`
+
 function dynamicTemplateProvider(config,$state, $http, $stateParams,$templateCache){
+
     if (config.name=="")
         return null;
     var url = '/api/CMSTemplate?state='+config.name;
@@ -187,11 +199,14 @@ function dynamicTemplateProvider(config,$state, $http, $stateParams,$templateCac
         .then(function(response) {
             return response.data; });
 }
+
 dynamicTemplateProvider.$inject = ['config','$state', '$http', '$stateParams','$templateCache'];
+`
 
 The function calls a 'CMS' system, that has a pre-configured template for every state. The state name (config.name) is passed as a parameter.
 
 The only small issue was that the state name that we are transitioning to was not available on the injectables list. . We patched angular-ui-router a line so can inject a 'config' parameter with the state name:
+`
 
        // Template
         locals.config = view; // added to inject 'config'
@@ -200,11 +215,14 @@ The only small issue was that the state name that we are transitioning to was no
           .then(function (result) {
             $view.$template = result;
           }));
+`
 
 ## Client Redirects
 
 Last, we needed the ability to support redirects. This is done for two main purposes. First, in order to preserve SEO ranking - if we had a page with good ranking and its name now changed (since we moved from .NET to HTML5 maybe?), we would like to have a new link shown to the crawler bots. Also, we need to compensate for changed category names that hasn't yet been reflected in all referencing widgets: we are a large company, so a team building an HTML ad somewhere, could still link a category whose id was changed. 
 Usually, this was easily supported on server side - just go to a database and get the new link, if any. We could do that for crawlers - see if the link has changed, and return a 301 if it did. The crawler then would request the new URL and would still preserve the ranking. However, for in-app links, this should be supported on the app itself. We dont wont waits, so I've used an asynchronous call to the server, and get the 'real' state to transition to. For example, the following 'when' would call the server for redirected URL for every URL that includes Electronics 
+`
+
 appModule.config(function($routeProvider,   $urlRouterProvider, $stateProvider) {
 ...
    $urlRouterProvider.when(/Electronics/i,function (match,location) {
@@ -217,12 +235,14 @@ appModule.config(function($routeProvider,   $urlRouterProvider, $stateProvider) 
                 });
         return true;
     });
+`
 
 There's one problem though: the original ui-router does not support a 'transitionTo' function to be exposed through $stateProvider. Yet at the time of configuration (when this 'when' is called, $state (where $transitionTo API is available) cannot be injected - only providers can (you could see my explanation here on stackoverflow). Again I changed ui-router
-
+`
     // Expose transitionTo on $stateProvider too
     this.transitionTo = transitionTo;
     function transitionTo(to, toParams, updateLocation,reloadOnSearch) ...
+`
 
 The other problem is that we could end up with too many word-specific redirects, and an extra call for the server. For that, we could maybe add this to the dynamicTemplateProvider and send it all out in one call, being less chatty and a little bit more chunky. Still on the to do list. 
 
