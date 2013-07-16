@@ -127,7 +127,7 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 ```
 
 ### $urlRouterProvider
-$urlRouterProvider has the responsibility of watching $location. When $location changes $urlRouterProvider runs through a list of rules one by one until a match is found. $urlRouterProvider is used behind the scenes anytime you specify a `url` in a state configuration. All urls are compiled into a UrlMatcher object (see $urlMatcherFactory below).
+$urlRouterProvider has the responsibility of watching $location. When $location changes it runs through a list of rules one by one until a match is found. $urlRouterProvider is used behind the scenes anytime you specify a `url` in a state configuration. All urls are compiled into a UrlMatcher object (see $urlMatcherFactory below).
 
 There are several methods on $urlRouterProvider that make it useful to use directly in your module config.
 
