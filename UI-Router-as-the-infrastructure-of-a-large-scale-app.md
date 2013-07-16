@@ -164,6 +164,7 @@ Also, if you think the architecture is clean, some might say it's too clean. It 
 
 ## Special cases
 UI-Router supports a simple when-style route, which allows to specify a full template for a certain URL. This should give us a nice fallback in case someone comes with a crazy page that does not fits inside our nested scheme. We would then add the following when to $stateProvider:
+
     appModule.config(function($stateProvider) {
     
         $stateProvider.state('helppagefordummies', {
