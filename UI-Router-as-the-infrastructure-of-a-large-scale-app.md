@@ -40,9 +40,7 @@ While UI-router is built to allow several different use cases (and rightfully so
 ### Layouts and Widgets
 We divide conceptually our world to 2: Layouts and Widgets. Widgets are Angular directives, that code the functionality – getting data from the server and presenting it, and Layouts are HTML files that are used to position the widgets. Our router is configured so that for every state it knows which layout to use, and for each layout, which widget  to display. For each layout, one (and so far, only one) a sub-layout could be configured. This approach is repeated recursively in each sub layout. That's really the crux of it. 
 
-Lets jump to some examples and some code to see how it works. 
-
-Let's say we want to configure our catalog side of the application - where the customer can search and browse the products.
+Lets jump to some examples and some code to see how it works. Let's say we want to configure our catalog side of the application - where the customer can search and browse the products.
 
 At the root level, we are looking on an app where every page has an header and a footer. Hence we need to attach a layout to the 'home' state where that is configured:
 <img src="http://imageshack.us/a/img5/6866/df6e.png"></img>
@@ -59,6 +57,8 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 2. the different layouts HTML files, residing under <project root>/app/partials/layouts 
 
 for the home and catalog states, the routingstates.js would look like:
+`
+
 // home state
 appModule.config(function($stateProvider) {
     $stateProvider.state('home', {
@@ -74,6 +74,7 @@ appModule.config(function($stateProvider) {
         templateUrl: '/partials/layouts/catalog.html'
     });
 });
+`
 
 The fields are pretty self-explanatory. Note that we specified that home state is the parent of catalog state.
 The layouts are whatever we specify inside templateURL:
