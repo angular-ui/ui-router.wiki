@@ -84,11 +84,32 @@ Here is a plunkr to show you: http://plnkr.co/edit/EmNvz8?p=preview
 
 ### How to: Configure your server to work with html5Mode
 
-When html5Mode is true, my site will not allow pasting of urls. How do I configure my server to work when html5Mode is true?
+When I add `$locationProvider.html5Mode(true)`, my site will not allow pasting of urls. How do I configure my server to work when html5Mode is true?
 
-Warning: If you have server side rewrites already set up and still experience issues, please see [Issue: assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading).
+*Warning:* If you have server side rewrites already set up and still experience issues, please see [Issue: assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading).
 
-When you have html5Mode enabled, the '#' character will no longer be used in your urls. The '#' symbol is useful because it requires no server side configuration. With the '#', the url looks much nicer, but it also requires server side rewrites. Here are some examples:
+When you have html5Mode enabled, the `#` character will no longer be used in your urls. The `#` symbol is useful because it requires no server side configuration. Without `#`, the url looks much nicer, but it also requires server side rewrites. Here are some examples:
+
+**Apache Rewrites**
+```apache
+<VirtualHost *:80>
+    ServerName my-app
+
+    DocumentRoot /path/to/app
+
+    <Directory /path/to/app>
+        RewriteEngine on
+
+        # Don't rewrite files or directories
+        RewriteCond %{REQUEST_FILENAME} -f [OR]
+        RewriteCond %{REQUEST_FILENAME} -d
+        RewriteRule ^ - [L]
+
+        # Rewrite everything else to index.html to allow html5 state links
+        RewriteRule ^ index.html [L]
+    </Directory>
+</VirtualHost>
+```
 
 **Express Rewrites**
 
@@ -111,7 +132,7 @@ app.listen(3006); //the port you want to use
 
 ### Issue: My assets and templates are not loading
 
-This may be related to a nasty issue where assets and templates are not loading. It showed up during angular 1.1.5 and is a bug in the core library.
+This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library.
 
 A solution that has worked for many is to add the following tag to your index.html head:
 ```
