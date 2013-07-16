@@ -348,3 +348,5 @@ All these events are fired at the `$rootScope` level.
 * `$stateChangeStart` - fired when the transition begins.
 * `$stateChangeError` - fired when an error occurs during transition.
 * `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
+
+[Learn more about State Change Events](https://github.com/angular-ui/ui-router/wiki#state-change-events)
