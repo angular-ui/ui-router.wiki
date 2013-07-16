@@ -1,5 +1,5 @@
 This article presents a methodology in which we use UI-Router to organize the presentation layer for our large-scale application (very big site in the retail space), in order to minimize redundancies and special-case logic, and maximize re-use and DRY  principle. We will first list the principles that guide us, and then delve into the ones that we touched upon, which are all about routing. Also, it describes a couple of patches we did (which might be already supported in newer versions or through PRs). 
-All this is presented here as a suggestion and as basis for discussion: we would love to get comments and suggestions.
+All this is presented here as a suggestion and as basis for discussion: we would love to get comments and ideas.
  
 Also, if you want the TLDR, just scroll to the end. This way you’ll see some of the nice diagrams on the way :)
 
