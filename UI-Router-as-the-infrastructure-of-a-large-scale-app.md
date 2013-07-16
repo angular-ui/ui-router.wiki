@@ -57,12 +57,9 @@ The configuration for that, using UI-Router, is very simple and consists of two 
 2. the different layouts HTML files, residing under <project root>/app/partials/layouts 
 
 for the home and catalog states, the routingstates.js would look like:
-
-`
-
-    appModule.config(function($stateProvider) { 
-    
-        // home state
+     
+     // home state
+     appModule.config(function($stateProvider) { 
     
         $stateProvider.state('home', {
             url: '/home',
@@ -165,59 +162,56 @@ Also, if you think the architecture is clean, some might say it's too clean. It 
 
 ## Special cases
 UI-Router supports a simple when-style route, which allows to specify a full template for a certain URL. This should give us a nice fallback in case someone comes with a crazy page that does not fits inside our nested scheme. We would then add the following when to $stateProvider:
-appModule.config(function($stateProvider) {
-
-`
-    $stateProvider.state('helppagefordummies', {
-
-        url: '/catalog/helppage/:helpId',
-        templateUrl: 'partials/layouts/help.html'
-
-    });
-`
+    appModule.config(function($stateProvider) {
+    
+        $stateProvider.state('helppagefordummies', {
+    
+            url: '/catalog/helppage/:helpId',
+            templateUrl: 'partials/layouts/help.html'
+    
+        });
+    
 A more interesting and needed solution is for content-driven layouts. For this, we had to patch the UI-Router a little.
 
 ## TemplateProvider
 UI-Router allows to specify a templateProvider function instead of the templateUrl static config option. This in principle allows us to look on the state parameters ($stateParams) and use it to get the right template. So we could do something like:
-`
 
-// catalog state
-appModule.config(function($stateProvider) {
-
-    $stateProvider.state('category', {
-        parent: 'catalog',
-        url: '/category/:categoryId',
-        templateProvider: dynamicTemplateProvider
+    // catalog state
+    appModule.config(function($stateProvider) {
+    
+        $stateProvider.state('category', {
+            parent: 'catalog',
+            url: '/category/:categoryId',
+            templateProvider: dynamicTemplateProvider
+        });
+    
     });
 
-});
-`
 Where dynamicTemplateProvider is a global function that will ask the server for a template based on the state and the parameters:
-`
 
-function dynamicTemplateProvider(config,$state, $http, $stateParams,$templateCache){
 
-    if (config.name=="")
-        return null;
-    var url = '/api/CMSTemplate?state='+config.name;
-    // add all the parameters
-    angular.forEach($stateParams, function(value, key){
-        url = url + '&'+key+'='+value;
-    });
+    function dynamicTemplateProvider(config,$state, $http, $stateParams,$templateCache){
+    
+        if (config.name=="")
+            return null;
+        var url = '/api/CMSTemplate?state='+config.name;
+        // add all the parameters
+        angular.forEach($stateParams, function(value, key){
+            url = url + '&'+key+'='+value;
+        });
+    
+        return $http
+            .get(url, { cache: $templateCache })
+            .then(function(response) {
+                return response.data; });
+    }
+    
+    dynamicTemplateProvider.$inject = ['config','$state', '$http', '$stateParams','$templateCache'];
 
-    return $http
-        .get(url, { cache: $templateCache })
-        .then(function(response) {
-            return response.data; });
-}
-
-dynamicTemplateProvider.$inject = ['config','$state', '$http', '$stateParams','$templateCache'];
-`
 
 The function calls a 'CMS' system, that has a pre-configured template for every state. The state name (config.name) is passed as a parameter.
 
 The only small issue was that the state name that we are transitioning to was not available on the injectables list. . We patched angular-ui-router a line so can inject a 'config' parameter with the state name:
-`
 
        // Template
         locals.config = view; // added to inject 'config'
@@ -226,34 +220,33 @@ The only small issue was that the state name that we are transitioning to was no
           .then(function (result) {
             $view.$template = result;
           }));
-`
+
 
 ## Client Redirects
 
 Last, we needed the ability to support redirects. This is done for two main purposes. First, in order to preserve SEO ranking - if we had a page with good ranking and its name now changed (since we moved from .NET to HTML5 maybe?), we would like to have a new link shown to the crawler bots. Also, we need to compensate for changed category names that hasn't yet been reflected in all referencing widgets: we are a large company, so a team building an HTML ad somewhere, could still link a category whose id was changed. 
 Usually, this was easily supported on server side - just go to a database and get the new link, if any. We could do that for crawlers - see if the link has changed, and return a 301 if it did. The crawler then would request the new URL and would still preserve the ranking. However, for in-app links, this should be supported on the app itself. We dont wont waits, so I've used an asynchronous call to the server, and get the 'real' state to transition to. For example, the following 'when' would call the server for redirected URL for every URL that includes Electronics 
-`
 
-appModule.config(function($routeProvider,   $urlRouterProvider, $stateProvider) {
-...
-   $urlRouterProvider.when(/Electronics/i,function (match,location) {
-       var stateProvider = $stateProvider;
-        var http = angular.injector(['ng']).get('$http');
-        var urlStr = encodeURIComponent(location.url());
-        http.get('/api/fancy/?url='+urlStr).then(function(result) {
-                if (result.data.state !== "undefined")
-                    $stateProvider.transitionTo(result.data.state,result.data.params);
-                });
-        return true;
-    });
-`
+    appModule.config(function($routeProvider,   $urlRouterProvider, $stateProvider) {
+    ...
+       $urlRouterProvider.when(/Electronics/i,function (match,location) {
+           var stateProvider = $stateProvider;
+            var http = angular.injector(['ng']).get('$http');
+            var urlStr = encodeURIComponent(location.url());
+            http.get('/api/fancy/?url='+urlStr).then(function(result) {
+                    if (result.data.state !== "undefined")
+                        $stateProvider.transitionTo(result.data.state,result.data.params);
+                    });
+            return true;
+        });
+    	
 
 There's one problem though: the original ui-router does not support a 'transitionTo' function to be exposed through $stateProvider. Yet at the time of configuration (when this 'when' is called, $state (where $transitionTo API is available) cannot be injected - only providers can (you could see my explanation here on stackoverflow). Again I changed ui-router
-`
+
     // Expose transitionTo on $stateProvider too
     this.transitionTo = transitionTo;
     function transitionTo(to, toParams, updateLocation,reloadOnSearch) ...
-`
+
 
 The other problem is that we could end up with too many word-specific redirects, and an extra call for the server. For that, we could maybe add this to the dynamicTemplateProvider and send it all out in one call, being less chatty and a little bit more chunky. Still on the to do list. 
 
