@@ -122,12 +122,7 @@ The solution that has worked for many is to add the following tag to your index.
  </head>
 ```
 
-Bugs that were solved by this solution:
-* [89](https://github.com/angular-ui/ui-router/issues/89)
-* [200](https://github.com/angular-ui/ui-router/issues/200)
-* [208](https://github.com/angular-ui/ui-router/issues/208)
-* [250](https://github.com/angular-ui/ui-router/issues/250)
-* http://stackoverflow.com/questions/17200231/how-to-set-default-url-route
+Bugs that were solved by this solution: [89](https://github.com/angular-ui/ui-router/issues/89), [200](https://github.com/angular-ui/ui-router/issues/200), [208](https://github.com/angular-ui/ui-router/issues/208), [250](https://github.com/angular-ui/ui-router/issues/250), [http://stackoverflow.com/questions/17200231/how-to-set-default-url-route
 
 Other Resources:
 * See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
