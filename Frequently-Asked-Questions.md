@@ -111,13 +111,23 @@ app.listen(3006); //the port you want to use
 
 ### Issue: My assets and templates are not loading
 
-This may be related to a nasty issue where assets and templates are not loading. It showed up during angular 1.1.5 and is a bug in the core library. Sometimes its when the root of your app is not at the root of your site `www.example.com`, but rather in a subfolder `www.example.com/site`.
+This may be related to a nasty issue where assets and templates are not loading. It showed up during angular 1.1.5 and is a bug in the core library.
 
-The solution that has worked for many is to add the following tag to your index.html head:
+A solution that has worked for many is to add the following tag to your index.html head:
 ```
 <head>
     ...
     <base href="/"></base>
+    ...
+ </head>
+```
+... if your application is running at the root of your domain.
+
+... and if your application is running in a subdirectory, specify that subdirectory (e.g. 'myapp'):
+```
+<head>
+    ...
+    <base href="/myapp/"></base>
     ...
  </head>
 ```
