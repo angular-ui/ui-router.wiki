@@ -90,7 +90,7 @@ Warning: If you have server side rewrites already set up and still experience is
 
 When you have html5Mode enabled, the '#' character will no longer be used in your urls. The '#' symbol is useful because it requires no server side configuration. With the '#', the url looks much nicer, but it also requires server side rewrites. Here are some examples:
 
-**Node.js Express Rewrites**
+**Express Rewrites**
 
 ```javascript
 var express = require('express');
