@@ -86,7 +86,7 @@ Here is a plunkr to show you: http://plnkr.co/edit/EmNvz8?p=preview
 
 When html5Mode is true, my site will not allow pasting of urls. How do I configure my server to work when html5Mode is true?
 
-Warning: If you have server side rewrites already set up and still experience issues, please see (Issue: assets and templates are not loading.)[https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading]
+Warning: If you have server side rewrites already set up and still experience issues, please see [Issue: assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading).
 
 When you have html5Mode enabled, the '#' character will no longer be used in your urls. The '#' symbol is useful because it requires no server side configuration. With the '#', the url looks much nicer, but it also requires server side rewrites. Here are some examples:
 
@@ -123,13 +123,12 @@ The solution that has worked for many is to add the following tag to your index.
 ```
 
 Bugs that were solved by this solution:
-* https://github.com/angular-ui/ui-router/issues/89
-* https://github.com/angular-ui/ui-router/issues/200
-* https://github.com/angular-ui/ui-router/issues/208
-* https://github.com/angular-ui/ui-router/issues/250
+* [89](https://github.com/angular-ui/ui-router/issues/89)
+* [200](https://github.com/angular-ui/ui-router/issues/200)
+* [208](https://github.com/angular-ui/ui-router/issues/208)
+* [250](https://github.com/angular-ui/ui-router/issues/250)
 * http://stackoverflow.com/questions/17200231/how-to-set-default-url-route
 
 Other Resources:
-* See bug in core: https://github.com/angular/angular.js/issues/2799
-* Pull that fixes it: https://github.com/angular/angular.js/pull/2969
-
+* See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
+* Pull that fixes it: [pull/2969](https://github.com/angular/angular.js/pull/2969)
