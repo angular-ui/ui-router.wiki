@@ -158,3 +158,39 @@ Bugs that were solved by this solution: [89](https://github.com/angular-ui/ui-ro
 Other Resources:
 * See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
 * Pull that fixes it: [pull/2969](https://github.com/angular/angular.js/pull/2969)
+
+### How to: Set up a default/index child state
+
+When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
+
+Let's say you have the following states:
+* 'parent'
+* 'parent.index'
+* 'parent.page2'
+
+You want that when the user tries to go to 'parent', it will automatically go to 'parent.index'.
+
+1. First, add a property to the `'parent'` state of `abstract:true`. You want to set this since this state will never be activated directly, users will always go to one of it's child states instead.
+```javascript
+// url '/home', but you'll never see this state directly
+.state('parent', {url: '/home', abstract: true} )
+```
+
+2. Then do **one** of the following:
+
+* Give the `'parent.index'` state an empty url. This will make it match the same url as it's parent state url, because it appends nothing to the parent url.
+```javascript
+$stateProvider
+    .state('parent', {url: '/home', abstract: true} )
+    // ALSO url '/home', overriding its parent's activation
+    .state('parent.index', {url: ''} )
+```
+
+* Or if you want the `'parent.index'` url to be non-empty, then set up a redirect in your module.config using $urlRouterProvider:
+```javascript
+$urlRouterProvider.when('/home', '/home/index');
+$stateProvider
+    .state('parent', {url: '/home', abstract: true} )
+    // url '/home/index'
+    .state('parent.index', {url: '/index'} )
+```
