@@ -10,4 +10,4 @@
 * [[FAQ|Frequently Asked Questions]]
 * [[Roadmap]]
 * [[Backwards Compatibility]]
-* [[Articles & Blog Posts]]
+* [[Blog Posts & Forks]]
