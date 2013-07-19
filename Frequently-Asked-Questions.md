@@ -1,4 +1,18 @@
-### How to: Configure ui-router from multiple modules
+### Table of Contents:
+
+**How Tos:**
+* [How to: Configure ui-router from multiple modules](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-ui-router-from-multiple-modules)
+* [How To: Open a dialog/modal at a certain state](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-open-a-dialogmodal-at-a-certain-state)
+* [How to: Animate ui-view with ng-animate](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
+* [How to: Configure your server to work with html5Mode](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
+* [How to: Set up a default/index child state](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
+
+**Popular Issues:**
+* [Issue: My assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
+
+***
+
+## How to: Configure ui-router from multiple modules
 
 How do I configure ui-router from multiple modules, it doesn't seem to get the same state provider?
 
@@ -22,7 +36,7 @@ angular.module('feature1', ['application', ...]).config(function ($stateProvider
 **Note:** Remember only to declare dependencies once on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
 
 
-### How To: Open a dialog/modal at a certain state
+## How To: Open a dialog/modal at a certain state
 
 How do I tell ui-router that I'd like a certain state to open a dialog or modal instead of swapping out ui-view templates?
 
@@ -67,7 +81,7 @@ $stateProvider.state("items.add", {
 });
 ```
 
-### How to: Animate ui-view with ng-animate
+## How to: Animate ui-view with ng-animate
 
 How do I add animation effects to the ui-view templates that are loaded?
 
@@ -82,7 +96,7 @@ The animation class doesn't have to be "view" that's just an example. Then creat
 
 Here is a plunkr to show you: http://plnkr.co/edit/EmNvz8?p=preview
 
-### How to: Configure your server to work with html5Mode
+## How to: Configure your server to work with html5Mode
 
 When I add `$locationProvider.html5Mode(true)`, my site will not allow pasting of urls. How do I configure my server to work when html5Mode is true?
 
@@ -130,36 +144,7 @@ app.all('/*', function(req, res, next) {
 app.listen(3006); //the port you want to use
 ```
 
-### Issue: My assets and templates are not loading
-
-This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library.
-
-A solution that has worked for many is to add the following tag to your index.html head:
-```
-<head>
-    ...
-    <base href="/"></base>
-    ...
- </head>
-```
-... if your application is running at the root of your domain.
-
-... and if your application is running in a subdirectory, specify that subdirectory (e.g. 'myapp'):
-```
-<head>
-    ...
-    <base href="/myapp/"></base>
-    ...
- </head>
-```
-
-Bugs that were solved by this solution: [89](https://github.com/angular-ui/ui-router/issues/89), [200](https://github.com/angular-ui/ui-router/issues/200), [208](https://github.com/angular-ui/ui-router/issues/208), [250](https://github.com/angular-ui/ui-router/issues/250), [SO 17200231](http://stackoverflow.com/questions/17200231/how-to-set-default-url-route)
-
-Other Resources:
-* See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
-* Pull that fixes it: [pull/2969](https://github.com/angular/angular.js/pull/2969)
-
-### How to: Set up a default/index child state
+## How to: Set up a default/index child state
 
 When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
 
@@ -194,3 +179,32 @@ $stateProvider
     // url '/home/index'
     .state('parent.index', {url: '/index'} )
 ```
+
+## Issue: My assets and templates are not loading
+
+This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library.
+
+A solution that has worked for many is to add the following tag to your index.html head:
+```
+<head>
+    ...
+    <base href="/"></base>
+    ...
+ </head>
+```
+... if your application is running at the root of your domain.
+
+... and if your application is running in a subdirectory, specify that subdirectory (e.g. 'myapp'):
+```
+<head>
+    ...
+    <base href="/myapp/"></base>
+    ...
+ </head>
+```
+
+Bugs that were solved by this solution: [89](https://github.com/angular-ui/ui-router/issues/89), [200](https://github.com/angular-ui/ui-router/issues/200), [208](https://github.com/angular-ui/ui-router/issues/208), [250](https://github.com/angular-ui/ui-router/issues/250), [SO 17200231](http://stackoverflow.com/questions/17200231/how-to-set-default-url-route)
+
+Other Resources:
+* See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
+* Pull that fixes it: [pull/2969](https://github.com/angular/angular.js/pull/2969)
