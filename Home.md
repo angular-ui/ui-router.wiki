@@ -22,16 +22,20 @@ A state in its simplest form can be added like this (typically within module.con
 $stateProvider.state('contacts', {
   template: '<h1>My Contacts</h1>'
 })
-
-// main-controller.js
-function MainCtrl($state){
-  $state.transitionTo('contacts');
-}
-
 ```
-The template is automatically placed into the lone `ui-view` when the state is transitioned to.
+
+The template is automatically placed into the lone `ui-view` when the state is activated. Right now, it won't ever be activated. You still have more to learn young padawan... let's continue.
+
+#### Activating a state
+There are three ways to activate a state:
+
+1. Give it a url and then navigate to that url in the browser. [[Learn More|URL Routing]].
+2. Use `$state.transitionTo()`. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto-toparams-updatelocation).
+3. Coming Soon. `$state.go()`.
 
 #### Alternative ways to set the Template
+In addition to the example above...
+
 Instead of writing the template inline you can load a partial. **This is probably how you'll set templates most of the time.**
 ```javascript
 $stateProvider.state('contacts', {
