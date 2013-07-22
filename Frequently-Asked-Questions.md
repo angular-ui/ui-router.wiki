@@ -144,6 +144,8 @@ app.all('/*', function(req, res, next) {
 app.listen(3006); //the port you want to use
 ```
 
+Also, read this great tutorial about [Angular + Express](http://briantford.com/blog/angular-express.html)
+
 ## How to: Set up a default/index child state
 
 When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
