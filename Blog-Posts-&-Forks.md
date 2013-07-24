@@ -3,6 +3,7 @@
 _Warning: The content found in these links are not necessarily the opinions or recommendations of the ui-router team._
 
 ### Blog Posts
+* [The basics of using ui-router with AngularJS](http://joelhooks.com/blog/2013/07/22/the-basics-of-using-ui-router-with-angularjs/)
 * [AngularJS State Management with ui-router](http://txt.fliglio.com/2013/05/angularjs-state-management-with-ui-router/)
 * [Angular UI-Router – State templateUrl and views Issue](http://shairez.com/2013/05/angular-ui-router-state-templateurl-views-issue/)
 * [AngularUI Router as the infrastructure of a large scale app](http://lgorithms.blogspot.com/2013/07/angularui-router-as-infrastructure-of.html)
