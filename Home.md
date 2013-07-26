@@ -137,9 +137,9 @@ $stateProvider.state('myState', {
           $scope.title= translations.getLang().title;
           $scope.simple = simpleObj.value;
 
-          // You can be sure that $promiseObj is ready to use!
-          $scope.items = $promiseObj.items;
-          $scope.items = $promiseObj2.items;
+          // You can be sure that promiseObj is ready to use!
+          $scope.items = promiseObj.items;
+          $scope.items = promiseObj2.items;
       }
    })
 ```
