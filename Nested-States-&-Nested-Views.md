@@ -100,7 +100,7 @@ $stateProvider.state('parent', {
       resolve:{
          resA:  function(){
             return {'value': 'A'};
-         }]
+         }
       },
       controller: function($scope, resA){
           $scope.resA = resA.value;
