@@ -109,7 +109,9 @@ $stateProvider.state('myState', {
             return $http({method: 'GET', url: '/someUrl'});
          },
 
-         // Example using function with returned promise
+         // Another promise example. If you need to do some 
+         // processing of the result, use .then, and your 
+         // promise is chained in for free.
          // Tip: This is the typical use case of resolve
          promiseObj2:  function(){
             return $http({method: 'GET', url: '/someUrl'})
