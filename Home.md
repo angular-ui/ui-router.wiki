@@ -85,30 +85,61 @@ You can use resolve to provide your controller with content or data that is cust
 
 If any of these dependencies are promises, they will be resolved and converted to a value **before** the controller is instantiated and the $routeChangeSuccess event is fired. 
 
-The map object is:
+The `resolve` property is a map object. The map object contains key/value pairs of:
 * key – {string}: a name of a dependency to be injected into the controller.
-* factory - {string|function}: If string then it is an alias for a service. Otherwise if function, then it is injected and the return value is treated as the dependency. If the result is a promise, it is resolved before its value is injected into the controller.
+* factory - {string|function}: 
+    * If string, then it is an alias for a service. 
+    * Otherwise if function, then it is injected and the return value is treated as the dependency. If the result is a promise, it is resolved before the controller is instantiated and its value is injected into the controller.
 
-Here's a resolved service example. Assume you had a service called translations that stored translated copies of all strings in your application.
+**Examples:**
 ```javascript
-$stateProvider.state('contacts', {
-  template: '<h1>{{title}}</h1>',
-  resolve: { translations: "translations" },
-  controller: function($scope, translations){
-    $scope.title = translations.lang.title;
-  }
-})
-```
+$stateProvider.state('myState', {
+      resolve:{
 
-Here's a resolved factory function example. The factory function is injectable as well (not shown).
-```javascript
-$stateProvider.state('contacts', {
-  template: '<h1>{{title}}</h1>',
-  resolve: { title: function(){ return 'My Contacts' } },
-  controller: function($scope, title){
-    $scope.title = title;
-  }
-})
+         // Example using function with simple return value
+         // Tip: Probably won't use this often
+         simpleObj:  function(){
+            return {value: 'simple!'};
+         },
+
+         // Example using function with returned promise
+         // Tip: This is the typical use case of resolve
+         promiseObj:  function(){
+            // $http returns a promise for the url data
+            return $http({method: 'GET', url: '/someUrl'});
+         },
+
+         // Example using function with returned promise
+         // Tip: This is the typical use case of resolve
+         promiseObj2:  function(){
+            return $http({method: 'GET', url: '/someUrl'})
+               .then (function (data) {
+                   return doSomeStuffFirst(data);
+               });
+         },        
+
+         // Example using a service by name as string
+         // This would look for a 'translations' service
+         // within the module and return it
+         // Tip: The service could return a promise and
+         // it would work just like the example above
+         translations: "translations",
+      },
+
+      // The controller waits for every one of the above items to be
+      // completely resolved before insantiation. For example, the
+      // controller will not instatiate until promiseObj's promise has 
+      // been resolved. Then those objects are injected into the controller
+      // and available for use.  
+      controller: function($scope, translations, simpleObj, promiseObj, promiseObj2){
+          $scope.title= translations.getLang().title;
+          $scope.simple = simpleObj.value;
+
+          // You can be sure that $promiseObj is ready to use!
+          $scope.items = $promiseObj.items;
+          $scope.items = $promiseObj2.items;
+      }
+   })
 ```
 
 [Learn more](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-resolved-dependencies) about how resolved dependencies are inherited down to child states
