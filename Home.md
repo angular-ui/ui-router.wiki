@@ -81,7 +81,11 @@ Controllers can use the $scope.on() method to listen for events fired by state t
 Controllers are instantiated on an as-needed basis, when their corresponding scopes are created, i.e. when the user manually navigates to a state via a URL, $stateProvider will load the correct template into the view, then bind the controller to the template's scope.
 
 #### Resolve
-You can use resolve to provide your controller with content or data that is custom to the state. Resolve is an optional map of dependencies which should be injected into the controller. If any of these dependencies are promises, they will be resolved and converted to a value before the controller is instantiated and the $routeChangeSuccess event is fired. The map object is:
+You can use resolve to provide your controller with content or data that is custom to the state. Resolve is an optional map of dependencies which should be injected into the controller. 
+
+If any of these dependencies are promises, they will be resolved and converted to a value **before** the controller is instantiated and the $routeChangeSuccess event is fired. 
+
+The map object is:
 * key – {string}: a name of a dependency to be injected into the controller.
 * factory - {string|function}: If string then it is an alias for a service. Otherwise if function, then it is injected and the return value is treated as the dependency. If the result is a promise, it is resolved before its value is injected into the controller.
 
