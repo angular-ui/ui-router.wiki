@@ -24,7 +24,10 @@ $stateProvider.state('contacts', {
 })
 ```
 
-The template is automatically placed into the lone `ui-view` when the state is activated. Right now, it won't ever be activated. You still have more to learn young padawan... let's continue.
+#### Where does the template get inserted?
+When a state is activated, its templates are automatically inserted into the `ui-view` of its parent state's template. If its a top-level state—which contacts is because it has no parent state–then its parent template is index.html.
+
+Right now, the 'contacts' state won't ever be activated. So let's see how we can activate a state. 
 
 #### Activating a state
 There are three ways to activate a state:
