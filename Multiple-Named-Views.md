@@ -64,10 +64,12 @@ For example, the previous example could also be written as such:
       'tabledata@': { },
       'graph@': { }
 ```
-Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters', 'tabledata', and 'graph' views located in the root unnamed view. The root unnamed view is your index.html. This lets us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
+Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters', 'tabledata', and 'graph' views located in the root unnamed template. Since its unnamed, there is nothing following the '@'. The root unnamed template is your index.html. 
+
+Absolute naming lets us do some powerful view targeting. Remember: With great power comes great responsibility. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
 
 ```html
-<!-- index.html (root unnamed view) -->
+<!-- index.html (root unnamed template) -->
 <body ng-app>
 <div ui-view></div> <!-- contacts.html plugs in here -->
 <div ui-view="status"></div>
@@ -90,9 +92,9 @@ Let's look at the various views you could target from within the contacts.detail
 ```javascript
 $stateProvider
   .state('contacts', {
-    // This will get automatically plugged into the parent's state ui-view.
-    // Since this is a top level state, its parent's ui-view is the root
-    // unnamed view, aka index.html
+    // This will get automatically plugged into the unnamed ui-view 
+    // of the parent state template. Since this is a top level state, 
+    // its parent state template is index.html.
     templateUrl: 'contacts.html'   
   })
   .state('contacts.detail', {
