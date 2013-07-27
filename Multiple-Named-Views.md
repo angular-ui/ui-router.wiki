@@ -52,7 +52,7 @@ $stateProvider
   })
 ```
 
-### View Names
+### View Names - Relative vs. Absolute Names
 Behind the scenes, every view gets assigned an absolute name that follows a scheme of `viewname@statename`, where viewname is the name used in the view directive and state name is the state's absolute name, e.g. contact.item. You can also choose to write your view names in the absolute syntax. 
 
 For example, the previous example could also be written as such:
