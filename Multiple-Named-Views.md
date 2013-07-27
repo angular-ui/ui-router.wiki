@@ -92,18 +92,43 @@ Let's look at the various views you could target from within the contacts.detail
 $stateProvider
   .state('contacts.detail', {
     views: {
-        // relatively targets the "info" view in "contacts.detail" state:
-        "info" : { /* ... */ }            
-        // relatively targets the unnamed view in "contacts.detail" state:
-        "" : { /* ... */ } 
-        // absolutely targets the "detail" view in parent "contacts" state:
-        "detail@contacts" : { /* ... */ }
-        // absolutely targets the unnamed view in parent "contacts" state:
-        "@contacts" : { /* ... */ }
-        // absolutely targets the "status" view in root unnamed state:
-        "status@" : { /* ... */ }
-        // absolutely targets the unnamed view in root unnamed state:
-        "@" : { /* ... */ } 
+        ////////////////////////////////////
+        // Relative Targeting             //
+        // Targets parent state ui-view's //
+        ////////////////////////////////////
+
+        // Relatively targets the 'detail' view in this state's parent state, 'contacts'.
+        // <div ui-view='detail'/> within contacts.html
+        "info" : { },            
+
+        // Relatively targets the unnamed view in this state's parent state, 'contacts'.
+        // <div ui-view/> within contacts.html
+        "" : { }, 
+
+        ///////////////////////////////////////////////////////
+        // Absolute Targeting using '@'                      //
+        // Targets any view within this state or an ancestor //
+        ///////////////////////////////////////////////////////
+
+        // Absolutely targets the 'info' view in this state, 'contacts.detail'.
+        // <div ui-view/> within contacts.detail.html
+        "detail@contacts" : { }
+
+        // Absolutely targets the 'detail' view in the 'contacts' state.
+        // <div ui-view/> within contacts.html
+        "detail@contacts" : { }
+
+        // Absolutely targets the unnamed view in parent 'contacts' state.
+        // <div ui-view/> within contacts.html
+        "@contacts" : { }
+
+        // absolutely targets the 'status' view in root unnamed state.
+        // <div ui-view='status'/> within index.html
+        "status@" : { }
+
+        // absolutely targets the unnamed view in root unnamed state.
+        // <div ui-view/> within index.html
+        "@" : { } 
   });
 ```
 
