@@ -129,6 +129,24 @@ $stateProvider.state('myState', {
          // Tip: The service could return a promise and
          // it would work just like the example above
          translations: "translations",
+
+         // Example showing injection of service into
+         // resolve function. Service then returns a
+         // promise.
+         russian: function(translations){
+             // pretend that getLang is a service method
+             // that uses $http to fetch some translations
+             translations.getLang("russian");
+         },
+
+         // Example showing returning of custom made promise
+         greeting: function($timeout){
+             var deferred = $q.defer();
+             $timeout(function() {
+                 deferred.resolve('Hello!');
+             }, 1000);
+             return deferred.promise;
+         }
       },
 
       // The controller waits for every one of the above items to be
@@ -136,13 +154,17 @@ $stateProvider.state('myState', {
       // controller will not instatiate until promiseObj's promise has 
       // been resolved. Then those objects are injected into the controller
       // and available for use.  
-      controller: function($scope, translations, simpleObj, promiseObj, promiseObj2){
-          $scope.title= translations.getLang().title;
+      controller: function($scope, simpleObj, promiseObj, promiseObj2, translations, russian, greeting){
           $scope.simple = simpleObj.value;
 
           // You can be sure that promiseObj is ready to use!
           $scope.items = promiseObj.items;
           $scope.items = promiseObj2.items;
+
+          $scope.title = translations.getLang("english").title;
+          $scope.title = russian.title;
+
+          $scope.greeting = greeting;
       }
    })
 ```
