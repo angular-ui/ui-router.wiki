@@ -1,6 +1,6 @@
 [[◄ Back (Nested States & Nested Views)|Nested States & Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
 
-You can name your views so that you can have more than one `ui-view` per state. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
+You can name your views so that you can have more than one `ui-view` per template. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
 
 
 ![Multiple Named Views Mockup](https://raw.github.com/wiki/angular-ui/ui-router/MultipleNamedViewsExample.png)
@@ -8,13 +8,13 @@ You can name your views so that you can have more than one `ui-view` per state. 
 When setting multiple views you need to use the `views` property on state. `views` is an object. 
 
 ### Views override state's template properties
-If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in case of a parent layout of these views, you can define an abstract state that contain a template, and a child state under the layout state that contain the 'views' object.
+If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in the case that you need a parent layout of these views, you can define an abstract state that contain a template, and a child state under the layout state that contain the 'views' object.
 
 ### Example - Name Matching
 
 The property keys on `views` should match your view names, like so:
 ```html
-<!-- somereportthing.html -->
+<!-- index.html -->
 <body>
   <div ui-view="filters"></div>
   <div ui-view="tabledata"></div>
@@ -53,23 +53,23 @@ $stateProvider
 ```
 
 ### View Names
-Every view gets assigned an absolute name that follows a scheme of viewname@statename, where viewname is the name used in the view directive and state name is the state's absolute name, e.g. contact.item. The previous example could also be written as such:
+Behind the scenes, every view gets assigned an absolute name that follows a scheme of `viewname@statename`, where viewname is the name used in the view directive and state name is the state's absolute name, e.g. contact.item. You can also choose to write your view names in the absolute syntax. 
+
+For example, the previous example could also be written as such:
 
 ```javascript
   .state('report',{
     views: {
-      'filters@report': {
-        templateUrl: 'report-filters.html',
-        controller: function($scope){ ... controller stuff just for filters view ... }
-      },
-      ... other views ...
+      'filters@': { },
+      'tabledata@': { },
+      'graph@': { }
 ```
-Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters' view located in the 'report' state. This lets us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
+Notice that the view name is now specified as the absolute name, as opposed to the relative name. It is targeting the 'filters', 'tabledata', and 'graph' views located in the root unnamed view. The root unnamed view is your index.html. This lets us do some powerful view targeting. Let's assume we had several nested views set up like this (this example is not realistic, its just to illustrate view targeting): 
 
 ```html
-<!-- index.html -->
+<!-- index.html (root unnamed view) -->
 <body ng-app>
-<div ui-view></div> <!-- Assume contacts.html plugs in here -->
+<div ui-view></div> <!-- contacts.html plugs in here -->
 <div ui-view="status"></div>
 </body>
 ```
@@ -78,18 +78,23 @@ Notice that the view name is now specified as the absolute name, as opposed to t
 <!-- contacts.html -->
 <h1>My Contacts</h1>
 <div ui-view></div>
-<div ui-view="detail"></div> <!-- Assume contacts.detail.html plugs in here -->
+<div ui-view="detail"></div>
 ```
 
 ```html
 <!-- contacts.detail.html -->
 <h1>Contacts Details</h1>
-<div ui-view></div>
 <div ui-view="info"></div>
 ```
 Let's look at the various views you could target from within the contacts.detail state. Remember that if an `@` is used then the view path is considered absolute:
 ```javascript
 $stateProvider
+  .state('contacts', {
+    // This will get automatically plugged into the parent's state ui-view.
+    // Since this is a top level state, its parent's ui-view is the root
+    // unnamed view, aka index.html
+    templateUrl: 'contacts.html'   
+  })
   .state('contacts.detail', {
     views: {
         ////////////////////////////////////
@@ -99,7 +104,7 @@ $stateProvider
 
         // Relatively targets the 'detail' view in this state's parent state, 'contacts'.
         // <div ui-view='detail'/> within contacts.html
-        "info" : { },            
+        "detail" : { },            
 
         // Relatively targets the unnamed view in this state's parent state, 'contacts'.
         // <div ui-view/> within contacts.html
@@ -111,11 +116,11 @@ $stateProvider
         ///////////////////////////////////////////////////////
 
         // Absolutely targets the 'info' view in this state, 'contacts.detail'.
-        // <div ui-view/> within contacts.detail.html
-        "detail@contacts" : { }
+        // <div ui-view='info'/> within contacts.detail.html
+        "info@contacts.detail" : { }
 
         // Absolutely targets the 'detail' view in the 'contacts' state.
-        // <div ui-view/> within contacts.html
+        // <div ui-view='detail'/> within contacts.html
         "detail@contacts" : { }
 
         // Absolutely targets the unnamed view in parent 'contacts' state.
