@@ -33,11 +33,21 @@ Right now, the 'contacts' state won't ever be activated. So let's see how we can
 There are three ways to activate a state:
 
 1. Navigate to that `url` associated with the state. [[Learn More|URL Routing]].
-3. Use `$state.go()`. High-Level Convenience Method. **Coming Soon!**
-2. Use `$state.transitionTo()`. Low-Level Transition Method. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto-toparams-updatelocation).
+3. Use `$state.go()`. High-level convenience method. **Coming Soon!**
+2. Use `$state.transitionTo()`. Low-level transition method. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto-toparams-updatelocation).
 
-#### Alternative ways to set the Template
-In addition to the example above...
+***
+
+### Templates
+
+There are several methods for configuring a state's template.
+
+As seen above, the simplest way to set your template is via the `template` config property.
+```javascript
+$stateProvider.state('contacts', {
+  template: '<h1>My Contacts</h1>'
+})
+```
 
 Instead of writing the template inline you can load a partial. **This is probably how you'll set templates most of the time.**
 ```javascript
