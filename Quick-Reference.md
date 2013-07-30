@@ -79,7 +79,7 @@ Three ways to set up your templates. Only use one per state (or view, see below)
 
 `templateProvider` 	Function, returns HTML content string
 
-[Learn more about state templates](https://github.com/angular-ui/ui-router/wiki#the-simplest-form-of-state)
+[Learn more about state templates](https://github.com/angular-ui/ui-router/wiki#templates)
 
 ### controller
 A controller paired to the state
