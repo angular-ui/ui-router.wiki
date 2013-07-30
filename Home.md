@@ -32,9 +32,9 @@ Right now, the 'contacts' state won't ever be activated. So let's see how we can
 #### Activating a state
 There are three ways to activate a state:
 
-1. Give it a url and then navigate to that url in the browser. [[Learn More|URL Routing]].
-2. Use `$state.transitionTo()`. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto-toparams-updatelocation).
-3. Coming Soon. `$state.go()`.
+1. Navigate to that `url` associated with the state. [[Learn More|URL Routing]].
+3. Use `$state.go()`. High-Level Convenience Method. **Coming Soon!**
+2. Use `$state.transitionTo()`. Low-Level Transition Method. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto-toparams-updatelocation).
 
 #### Alternative ways to set the Template
 In addition to the example above...
