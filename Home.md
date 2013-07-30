@@ -169,7 +169,7 @@ $stateProvider.state('myState', {
    })
 ```
 
-[Learn more](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-resolved-dependencies) about how resolved dependencies are inherited down to child states
+[Learn more](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-resolved-dependencies) about how resolved dependencies are inherited down to child states.
 
 #### Attach Custom Data to State Objects
 You can attach custom data to the state object (we recommend using a `data` property to avoid conflicts). 
@@ -200,6 +200,8 @@ function Ctrl($state){
     console.log($state.current.data.customData2) // outputs "blue";
 }
 ```
+
+[Learn more](https://github.com/angular-ui/ui-router/wiki/_preview#inherited-custom-data) about how custom data properties are inherited down to child states.
 
 ### onEnter and onExit callbacks
 There are also optional 'onEnter' and 'onExit' callbacks that get called when a state becomes active and inactive respectively. The callbacks also have access to all the resolved dependencies.
