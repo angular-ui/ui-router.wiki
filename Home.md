@@ -72,7 +72,9 @@ $stateProvider.state('contacts', {
 })
 ```
 ### Controllers
-You can pair a template with a controller like this:
+You can assign a controller to your template. **Warning:** The controller will **not** be instantiated if template is not defined. 
+
+You set your controller like this:
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{title}}</h1>',
@@ -85,6 +87,7 @@ $stateProvider.state('contacts', {
 Or if you already have a controller defined on the module, like this:
 ```javascript
 $stateProvider.state('contacts', {
+  template: ...,
   controller: 'ContactsCtrl'
 })
 ```
