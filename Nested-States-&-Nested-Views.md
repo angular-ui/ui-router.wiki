@@ -167,7 +167,7 @@ Some examples of how you might use an abstract state are:
 * To run an `onEnter` or `onExit` function that may modify the application in someway.
 * Any combination of the above.
 
-#### Examples:
+#### Abstract State Usage Examples:
 
 **To prepend url to child state urls**
 ```javascript
