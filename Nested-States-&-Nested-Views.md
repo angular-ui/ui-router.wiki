@@ -155,26 +155,107 @@ Keep in mind that scope properties only inherit down the state chain if the view
 It is [entirely possible](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views#view-names---relative-vs-absolute-names) that you have nested states whose templates populate ui-views at various non-nested locations within your site. In this scenario you cannot expect to access the scope variables of parent state views within the views of children states.
 
 ### Abstract States
-An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to, because it's only there to provide inherited properties that are common to its child states. 
+An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to. It is activated implicitly when one of its descendants are activated.
 
-Here is an example where the 'contacts' state is abstract. Its main purpose is to provide its child states with access to the $scope.contacts data. $scope.contacts will be available to both child state views. 
+Some examples of how you might use an abstract state are:
+* To prepend a [`url`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-routing-for-nested-states) to all child state urls.
+* To insert a [`template`](https://github.com/angular-ui/ui-router/wiki#templates) with its own `ui-view(s)` that its child states will populate.
+    * Optionally assign a `controller` to the template. The controller **must** pair to a template. 
+    * Additionally, inherit $scope objects down to children, just understand that this happens via the [view hierarchy](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#scope-inheritance-by-view-hierarchy-only), not the state hierarchy.
+* To [provide resolved dependencies](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-resolved-dependencies) via `resolve` for use by child states.
+* To [provide inherited custom data](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-custom-data) via `data` for use by child states or an event listener.
+* To run an `onEnter` or `onExit` function that may modify the application in someway.
+* Any combination of the above.
+
+#### Examples:
+
+**To prepend url to child state urls**
+```javascript
+$stateProvider
+    .state('contacts', {
+        abstract: true, 
+	url: '/contacts'
+    })
+    .state('contacts.list', {
+	// url will become '/contacts/list'
+        url: '/list'
+	//...more
+    })
+    .state('contacts.detail', {
+	// url will become '/contacts/detail'
+        url: '/detail',
+	//...more
+    })
+```
+
+**To insert a template with its own `ui-view` for child states to populate**
 ```javascript
 $stateProvider
     .state('contacts', {
         abstract: true,
-        templateURL: 'contacts.html',
-        controller: function($scope){
-            $scope.contacts = [{ name: "Alice" }, { name: "Bob" }];
-        }
+        templateURL: 'contacts.html'
     )
     .state('contacts.list', {
-        // loaded into 'contacts' ui-view
+        // loaded into ui-view of parent's template
         templateUrl: 'contacts.list.html'
     })
     .state('contacts.detail', {
-        // loaded into 'contacts' ui-view
+        // loaded into ui-view of parent's template
         templateUrl: 'contacts.detail.html'
     })
+```
+```html
+<!-- contacts.html -->
+<h1>Contacts Page</h1>
+<div ui-view></div>
+```
+
+**Combination**
+
+Shows prepended url, inserted template, paired controller, and inherited $scope object.
+
+Full Plunkr Here: http://plnkr.co/edit/gmtcE2?p=preview
+```javascript
+$stateProvider
+        .state('contacts', {
+            abstract: true,
+            url: '/contacts',
+            templateUrl: 'contacts.html',
+            controller: function($scope){
+                $scope.contacts = [{ id:0, name: "Alice" }, { id:1, name: "Bob" }];
+            }    		
+        })
+        .state('contacts.list', {
+            url: '/list',
+            templateUrl: 'contacts.list.html'
+        })
+        .state('contacts.detail', {
+            url: '/:id',
+            templateUrl: 'contacts.detail.html',
+            controller: function($scope, $stateParams){
+              $scope.person = $scope.contacts[$stateParams.id];
+            }
+        })
+```
+
+```html
+<!-- contacts.html -->
+<h1>Contacts Page</h1>
+<div ui-view></div>	
+```
+
+```html
+<!-- contacts.list.html -->
+<ul>
+    <li ng-repeat="person in contacts">
+        <a ng-href="#/contacts/{{person.id}}">{{person.name}}</a>
+    </li>
+</ul>
+```
+
+```html	
+<!-- contacts.detail.html -->
+<h2>{{person.name}}</h2>
 ```
 
 [[◄ Back (State Manager)|Home]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
