@@ -1,11 +1,11 @@
 #### [Module Configuration](Quick-Reference#configure-your-states-in-your-modules-config-method)
 
-#### [$stateProvider](Quick-Reference#stateprovider)
+#### [$stateProvider](Quick-Reference#stateprovider-1)
 * [state()](Quick-Reference#stateproviderstatestatename-stateconfig)
   * [stateName](Quick-Reference#statename)
   * [stateConfig](Quick-Reference#stateconfig)
   
-#### [$state](Quick-Reference#state)
+#### [$state](Quick-Reference#state-1)
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams-updatelocation)
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
@@ -13,7 +13,7 @@
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
-#### [$stateParams](Quick-Reference#stateparams)
+#### [$stateParams](Quick-Reference#stateparams-1)
 
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
