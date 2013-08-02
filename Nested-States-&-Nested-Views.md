@@ -38,6 +38,7 @@ $stateProvider
 ```
 
 You can usually reference the object directly when using other methods and property comparisons:
+
 ```javascript
 $state.transitionTo(states.contacts);
 $state.current === states.contacts;
@@ -217,31 +218,31 @@ Shows prepended url, inserted template, paired controller, and inherited $scope 
 Full Plunkr Here: http://plnkr.co/edit/gmtcE2?p=preview
 ```javascript
 $stateProvider
-        .state('contacts', {
-            abstract: true,
-            url: '/contacts',
-            templateUrl: 'contacts.html',
-            controller: function($scope){
-                $scope.contacts = [{ id:0, name: "Alice" }, { id:1, name: "Bob" }];
-            }    		
-        })
-        .state('contacts.list', {
-            url: '/list',
-            templateUrl: 'contacts.list.html'
-        })
-        .state('contacts.detail', {
-            url: '/:id',
-            templateUrl: 'contacts.detail.html',
-            controller: function($scope, $stateParams){
-              $scope.person = $scope.contacts[$stateParams.id];
-            }
-        })
+    .state('contacts', {
+        abstract: true,
+        url: '/contacts',
+        templateUrl: 'contacts.html',
+        controller: function($scope){
+            $scope.contacts = [{ id:0, name: "Alice" }, { id:1, name: "Bob" }];
+        }    		
+    })
+    .state('contacts.list', {
+        url: '/list',
+        templateUrl: 'contacts.list.html'
+    })
+    .state('contacts.detail', {
+        url: '/:id',
+        templateUrl: 'contacts.detail.html',
+        controller: function($scope, $stateParams){
+          $scope.person = $scope.contacts[$stateParams.id];
+        }
+    })
 ```
 
 ```html
 <!-- contacts.html -->
 <h1>Contacts Page</h1>
-<div ui-view></div>	
+<div ui-view></div>
 ```
 
 ```html
@@ -253,9 +254,9 @@ $stateProvider
 </ul>
 ```
 
-```html	
+```html
 <!-- contacts.detail.html -->
-<h2>{{person.name}}</h2>
+<h2>{{ person.name }}</h2>
 ```
 
 [[◄ Back (State Manager)|Home]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
