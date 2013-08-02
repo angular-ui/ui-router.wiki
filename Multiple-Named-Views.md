@@ -8,7 +8,7 @@ You can name your views so that you can have more than one `ui-view` per templat
 When setting multiple views you need to use the `views` property on state. `views` is an object. 
 
 ### Views override state's template properties
-If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in the case that you need a parent layout of these views, you can define an abstract state that contain a template, and a child state under the layout state that contain the 'views' object.
+If you define a `views` object, your state's `templateUrl`, `template` and `templateProvider` will be ignored. So in the case that you need a parent layout of these views, you can define an abstract state that contains a template, and a child state under the layout state that contains the 'views' object.
 
 ### Example - Name Matching
 
@@ -55,7 +55,7 @@ $stateProvider
 ### View Names - Relative vs. Absolute Names
 Behind the scenes, every view gets assigned an absolute name that follows a scheme of `viewname@statename`, where viewname is the name used in the view directive and state name is the state's absolute name, e.g. contact.item. You can also choose to write your view names in the absolute syntax. 
 
-For example, the previous example could also be written as such:
+For example, the previous example could also be written as:
 
 ```javascript
   .state('report',{
@@ -63,10 +63,12 @@ For example, the previous example could also be written as such:
       'filters@': { },
       'tabledata@': { },
       'graph@': { }
+    }
+  })
 ```
-Notice that the view names are now specified as absolute names, as opposed to the relative name. It is targeting the 'filters', 'tabledata', and 'graph' views located in the root unnamed template. Since its unnamed, there is nothing following the '@'. The root unnamed template is your index.html. 
+Notice that the view names are now specified as absolute names, as opposed to the relative name. It is targeting the 'filters', 'tabledata', and 'graph' views located in the root unnamed template. Since it's unnamed, there is nothing following the '@'. The root unnamed template is your index.html. 
 
-Absolute naming lets us do some powerful view targeting. [Remember! With power comes responsibility](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#scope-inheritance-by-view-hierarchy-only). Let's assume we had several templates set up like this (this example is not realistic, its just to illustrate view targeting): 
+Absolute naming lets us do some powerful view targeting. [Remember! With power comes responsibility](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#scope-inheritance-by-view-hierarchy-only). Let's assume we had several templates set up like this (this example is not realistic, it's just to illustrate view targeting): 
 
 ```html
 <!-- index.html (root unnamed template) -->
@@ -139,10 +141,10 @@ $stateProvider
   });
 ```
 
-You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for developer :).
+You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for a developer :).
 
 ### View Loaded Event
-Once the view is loaded (DOM is rendered), the '$scope' of the view emits an event - '$viewContentLoaded', that can be captured by the view's scope and any parent of it until the '$rootScope'. You can use this event to perform actions on the view once the view content has been loaded.
+Once the view is loaded (DOM is rendered), the '$scope' of the view emits an event — '$viewContentLoaded' — that can be captured by the view's scope and any parent of it until the '$rootScope'. You can use this event to perform actions on the view once the view content has been loaded.
 
 ```javascript
 var viewController = function($scope){
