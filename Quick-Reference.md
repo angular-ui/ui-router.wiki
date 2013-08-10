@@ -10,6 +10,7 @@
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
 * [href()](Quick-Reference#stateisstateorname)
+* [get()](Quick-Reference#stategetstatename)
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
