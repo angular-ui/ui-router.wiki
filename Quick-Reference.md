@@ -222,6 +222,16 @@ The state name or state object you'd like to generate a url from.
 
 An object of parameter values to fill the state's required parameters.
 
+## $state.get(stateName)
+Returns **Object**
+
+A method for retrieving the configuration object for any state, by passing the name as a string.
+
+### stateName
+**String**
+
+The name of the state for which you'd like to get the original state configuration object for.
+
 ## $state.current
 Returns **State Object**
 
