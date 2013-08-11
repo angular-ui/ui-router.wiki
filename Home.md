@@ -67,7 +67,9 @@ Or you can use a template provider function which can be injected, has access to
 ```javascript
 $stateProvider.state('contacts', {
   templateProvider: function ($timeout, $stateParams) {
-    return $timeout(function () { return '<h1>'+$stateParams.contactId+'</h1>' }, 100);
+    return $timeout(function () {
+      return '<h1>' + $stateParams.contactId + '</h1>'
+    }, 100);
   }
 })
 ```
