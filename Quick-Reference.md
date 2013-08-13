@@ -310,15 +310,43 @@ A service that is populated by the current state's parameters. Useful for inject
 
 # $urlRouterProvider
 
-## $urlRouterProvider.state(stateName, stateConfig)
-Creates a new application state. For alternate usage, see [Object-based States](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#object-based-states)
+## `$urlRouterProvider.when(whenPath, toPath)`
 
-The parameters for `.state()` are:
+Redirects from one url to another.
 
-## stateName 
+### `whenPath`
+**String** or **RegExp**
+
+The incoming path that you want to redirect.
+
+### `toPath`
 **String**
 
-A unique state name, e.g. "home", "about", "contacts". To create a parent/child state use a dot, e.g. "about.sales", "home.newest". Read more about nested states: [[Nested States & Nested Views]]
+The path you want to redirect your user to.
+
+[Learn more about `when()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#when-for-redirection)
+
+## `$urlRouterProvider.otherwise(path)`
+
+Handles invalid routes by redirecting to the `path` provided.
+
+### `path`
+**String**
+
+The path you want to redirect your user to.
+
+[Learn more about `otherwise()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#otherwise-for-invalid-routes)
+
+## `$urlRouterProvider.rule(handler)`
+
+For custom url handling.
+
+### `handler`
+**Function**
+
+A function that takes in the $location as it's only argument. You are responsible for returning a valid path as a string.
+
+[Learn more about `rule()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#rule-for-custom-url-handling)
 
 ***
 
