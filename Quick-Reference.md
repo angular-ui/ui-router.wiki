@@ -426,7 +426,7 @@ $stateProvider.state("home", {
 
 ## ui-sref
 
-A directive that binds a link (<a> tag) to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method with `lossy` set to `true`. Clicking the link will trigger a state transition with optional parameters. Also lets middle-click, right-click, and ctrl-click be handled natively by browser.
+A directive that binds a link (`<a>` tag) to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method with `lossy` set to `true`. Clicking the link will trigger a state transition with optional parameters. Also lets middle-click, right-click, and ctrl-click be handled natively by browser.
 
 Usage:
 * `ui-sref='stateName'` - Navigate to state, no params.
