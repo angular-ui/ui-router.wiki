@@ -6,11 +6,12 @@
   * [stateConfig](Quick-Reference#stateconfig)
   
 #### [$state](Quick-Reference#state-1)
-* [transitionTo()](Quick-Reference#statetransitiontoto-toparams-updatelocation)
+* [go()](Quick-Reference#stategoto--toparams--options) *v0.0.2*
+* [transitionTo()](Quick-Reference#statetransitiontoto--toparams--updatelocationoptions)
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
-* [href()](Quick-Reference#stateisstateorname)
-* [get()](Quick-Reference#stategetstatename)
+* [href()](Quick-Reference#stateisstateorname) *v0.0.2*
+* [get()](Quick-Reference#stategetstatename) *v0.0.2*
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
@@ -18,7 +19,7 @@
 
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
-* [ui-sref](Quick-Reference#ui-sref)
+* [ui-sref](Quick-Reference#ui-sref) *v0.0.2*
 
 #### [Events](Quick-Reference#events)
 
@@ -149,7 +150,7 @@ Arbitrary data object, useful for custom configuration.
 
 ## $state.go(to [, toParams] [, options])
 
-Convenience method for transitioning to a new state. `$state.go` calls `transitionTo` internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
+Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
 
 ### to
 **String** Absolute State Name or Relative State Path
@@ -171,13 +172,13 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 **Object**
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *boolean (default true)*, If `true` will update the url in the location bar.
-* `inherit` *boolean (default true)*, If `true` will inherit url parameters from current url.
-* `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^.^.parent'), defines which state to be relative from.
+* `location` *Boolean (default true)*, If `true` will update the url in the location bar.
+* `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
+* `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## $state.transitionTo(to [, toParams] [, updateLocation|options])
+## $state.transitionTo(to [, toParams] [, updateLocation | options])
 
-Low-level method for transitioning to a new state. `$state.go()` uses `transitionTo` internally. `$state.go` is recommended in most situations.
+Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) is recommended in most situations.
 
 ### to
 **String**
@@ -195,9 +196,9 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 If Boolean is passed, then `true` (default) will update the url in the location bar.
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *boolean (default true)*, If `true` will update the url in the location bar.
-* `inherit` *boolean (default false)*, If `true` will inherit url parameters from current url.
-* `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^.^.parent'), defines which state to be relative from.
+* `location` *Boolean (default true)*, If `true` will update the url in the location bar.
+* `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
+* `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
 ## $state.includes(partialStateName)
 Returns **Boolean**
