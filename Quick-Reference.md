@@ -6,12 +6,12 @@
   * [stateConfig](Quick-Reference#stateconfig)
   
 #### [$state](Quick-Reference#state-1)
-* [go()](Quick-Reference#stategoto--toparams--options) *v0.0.2*
+* [go()](Quick-Reference#stategoto--toparams--options)    *v0.0.2*
 * [transitionTo()](Quick-Reference#statetransitiontoto--toparams--updatelocationoptions)
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
-* [href()](Quick-Reference#stateisstateorname) *v0.0.2*
-* [get()](Quick-Reference#stategetstatename) *v0.0.2*
+* [href()](Quick-Reference#stateisstateorname)    *v0.0.2*
+* [get()](Quick-Reference#stategetstatename)    *v0.0.2*
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
@@ -19,7 +19,7 @@
 
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
-* [ui-sref](Quick-Reference#ui-sref) *v0.0.2*
+* [ui-sref](Quick-Reference#ui-sref)    *v0.0.2*
 
 #### [Events](Quick-Reference#events)
 
