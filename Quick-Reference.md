@@ -45,7 +45,7 @@ Creates a new application state. For alternate usage, see [Object-based States](
 
 The parameters for `.state()` are:
 
-## stateName 
+## `stateName` 
 **String**
 
 A unique state name, e.g. "home", "about", "contacts". To create a parent/child state use a dot, e.g. "about.sales", "home.newest". Read more about nested states: [[Nested States & Nested Views]]
@@ -67,12 +67,12 @@ $stateProvider.state("home.newest.abc.xyz.inception", {});
 $stateProvider.state("home", {}).state("about", {}).state("contacts", {});
 ```
 
-## stateConfig 
+## `stateConfig` 
 **Object**
 
 The stateConfig object has the following acceptable properties. This is just a reference, for usage and details please click the "Learn more..." links.
 
-### template, templateUrl, templateProvider
+### `template`, `templateUrl`, `templateProvider`
 Three ways to set up your templates. Only use one per state (or view, see below)!
 
 `template` String HTML content
@@ -83,14 +83,14 @@ Three ways to set up your templates. Only use one per state (or view, see below)
 
 [Learn more about state templates](https://github.com/angular-ui/ui-router/wiki#templates)
 
-### controller
+### `controller`
 A controller paired to the state
 
 `controller` Function OR name as String
 
 [Learn more about controllers](https://github.com/angular-ui/ui-router/wiki#controllers)
 
-### resolve 
+### `resolve` 
 A map of dependencies which should be injected into the controller
 
 `resolve` Object
@@ -99,21 +99,21 @@ A map of dependencies which should be injected into the controller
 
 [Learn more about resolve](https://github.com/angular-ui/ui-router/wiki#resolve)
 
-### url
+### `url`
 A url with optional parameters. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
 
 `url` String
 
 [Learn more about url routing with states](https://github.com/angular-ui/ui-router/wiki/URL-Routing)
 
-### params
+### `params`
 An array of parameter names or regular expressions. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
 
 `params` Array
 
 [Learn more about parameters (examples are shown in url form, but they work just the same here)](https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-parameters)
 
-### views
+### `views`
 Use the views property to set up multiple views. If you don't need multiple views within a single state this property is not needed. Tip: remember that often nested views are more useful and powerful than multiple sibling views.
 
 `views` Object
@@ -122,14 +122,14 @@ Use the views property to set up multiple views. If you don't need multiple view
 
 [Learn more about multiple named views](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views)
 
-### abstract
+### `abstract`
 An abstract state will never be directly activated, but can provide inherited properties to its common children states.
 
 `abstract` Boolean - (default is `false`)
 
 [Learn more about abstract states](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#abstract-states)
 
-### onEnter, onExit
+### `onEnter`, `onExit`
 Callback functions for when a state is entered and exited. Good way to trigger an action or dispatch an event, such as opening a [dialog](https://github.com/angular-ui/bootstrap/tree/master/src/dialog#dialogprovider-service-in-uibootstrap).
 
 * `onEnter` Function, injected including resolves
@@ -137,7 +137,7 @@ Callback functions for when a state is entered and exited. Good way to trigger a
 
 [Learn more about state callbacks](https://github.com/angular-ui/ui-router/wiki#onenter-and-onexit-callbacks)
 
-### data
+### `data`
 Arbitrary data object, useful for custom configuration.
 
 `data` Object
@@ -148,11 +148,11 @@ Arbitrary data object, useful for custom configuration.
 
 # $state
 
-## $state.go(to [, toParams] [, options])
+## `$state.go(to [, toParams] [, options])`
 
 Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
 
-### to
+### `to`
 **String** Absolute State Name or Relative State Path
 
 The name of the state that will be transitioned to **or** a relative state path. If the path starts with `^` or `.` then it is relative, otherwise it is absolute. 
@@ -163,12 +163,12 @@ Some examples:
 * `$state.go('^.sibling')` will go to a sibling state.
 * `$state.go('.child.grandchild')` will go to a grandchild state.
 
-### toParams
+### `toParams`
 **Object**
 
 A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams). Any parameters that are not specified will be inherited from the current state. This allows, for example, going to a sibling state that shares parameters specified in a parent state.
 
-### options
+### `options`
 **Object**
 
 If Object is passed, object is an options hash. The following options are supported:
@@ -176,21 +176,21 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## $state.transitionTo(to [, toParams] [, updateLocation | options])
+## `$state.transitionTo(to [, toParams] [, updateLocation | options])`
 
 Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) is recommended in most situations.
 
-### to
+### `to`
 **String**
 
 The name of the state that will be transitioned to.
 
-### toParams
+### `toParams`
 **Object**
 
 A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
 
-### updateLocation | options
+### `updateLocation` or `options`
 **Boolean** or **Object**
 
 If Boolean is passed, then `true` (default) will update the url in the location bar.
@@ -200,12 +200,12 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## $state.includes(partialStateName)
+## `$state.includes(partialStateName)`
 Returns **Boolean**
 
 A method to determine if the current state includes partialStateName. 
 
-### partialStateName
+### `partialStateName`
 **String**
 
 A partial name to be searched for within the current state name. For example, if you had the following states set up:
@@ -222,12 +222,12 @@ So, e.g. if you were within `contacts.details.item` then:
 * `$state.includes("contacts.list"); // returns false` 
 * `$state.includes("about"); // returns false` 
 
-## $state.is(stateOrName)
+## `$state.is(stateOrName)`
 Returns **Boolean**
 
 Similar to includes, but only checks for the full state name.
 
-### stateOrName
+### `stateOrName`
 **String** or **Object**
 
 The state name or state object you'd like to check.
@@ -240,7 +240,7 @@ $state.is(contactDetailItemStateConfigObj); // returns true
 // Everything else would return false
 ```
 
-## $state.href(stateOrName [, params] [, options])
+## `$state.href(stateOrName [, params] [, options])`
 Returns **String** Compiled URL
 
 A url generation method that returns the compiled url for the given state populated with the given params.
@@ -249,23 +249,23 @@ e.g. `expect($state.href("about.person", { person: "bob" })).toEqual("/about/bob
 
 Note: returns `null` if no valid url can be constructed.
 
-### stateOrName
+### `stateOrName`
 **String** or **Object**
 
 The state name or state object you'd like to generate a url from.
 
-### params
+### `params`
 **Object**
 
 An object of parameter values to fill the state's required parameters.
 
-### options
+### `options`
 **Object**
 
 An options hash, the following options are available:
 * `lossy` *Boolean (default true)* If true, and if there is no url associated with the state provided in the first parameter, then the constructed href url will be built from the first navigable ancestor (aka ancestor with a valid url).
 
-## $state.get(stateName)
+## `$state.get(stateName)`
 
 **Note:** May be `getConfig` depending on version.
 
@@ -273,19 +273,19 @@ Returns **Object**
 
 A method for retrieving the configuration object for any state, by passing the name as a string.
 
-### stateName
+### `stateName`
 **String**
 
 The name of the state for which you'd like to get the original state configuration object for.
 
-## $state.current
+## `$state.current`
 Returns **State Object**
 
 A reference to the state's config object. However you passed it in. Useful for accessing custom data.
 
 [Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
 
-## Note: About using $state within a template
+## Note: About using `$state` within a template
 Since its very common to access $state in your templates, you need to bind $state to $rootScope (or any other accessible scope) to access it from a template/view. Typically you can do this on module run:
 ```javascript
 angular.module("myApp").run(function ($rootScope, $state, $stateParams) {
