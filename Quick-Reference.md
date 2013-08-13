@@ -40,7 +40,7 @@ angular.module("myApp", ["ui.state"]).config(function($stateProvider){
 
 # $stateProvider
 
-## $stateProvider.state(stateName, stateConfig)
+## `$stateProvider.state(stateName, stateConfig)`
 Creates a new application state. For alternate usage, see [Object-based States](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#object-based-states)
 
 The parameters for `.state()` are:
@@ -307,6 +307,18 @@ Now you can access state within a template:
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
+
+# $urlRouterProvider
+
+## $urlRouterProvider.state(stateName, stateConfig)
+Creates a new application state. For alternate usage, see [Object-based States](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#object-based-states)
+
+The parameters for `.state()` are:
+
+## stateName 
+**String**
+
+A unique state name, e.g. "home", "about", "contacts". To create a parent/child state use a dot, e.g. "about.sales", "home.newest". Read more about nested states: [[Nested States & Nested Views]]
 
 ***
 
