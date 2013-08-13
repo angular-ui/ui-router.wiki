@@ -1,6 +1,6 @@
 ## Where is this project headed?
 
-The goal is to eventually convince the angular core team to merge UI-Router into Angular core (perhaps 2.0?). The Angular team has expressed interest and will be taking a look at the project sometime soon.
+The goal is to be the de facto solution for application routing and state management. Eventually convincing the angular core team to merge UI-Router into Angular core would be a nice-to-have (perhaps 2.0?). The Angular team has expressed interest. 
 
 ### Here are some of the larger items that the ui-router team has on our roughly sketched out roadmap: 
 
