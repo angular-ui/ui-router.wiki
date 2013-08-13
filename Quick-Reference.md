@@ -445,7 +445,7 @@ Template HTML:
 </ul>
 ```
 
-Generated HTML (HTML5Mode Off):
+Generated HTML (Html5Mode Off):
 ```html
 <a href="#/home" ui-sref="home">Home</a> | <a href="#/about" ui-sref="about">About</a>
 
