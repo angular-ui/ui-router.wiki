@@ -189,7 +189,9 @@ If Object is passed, object is an options hash. The following options are suppor
 
 ![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/StateGoExamples.png)
 
-## `$state.transitionTo(to [, toParams] [, updateLocation | options])`
+![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/Tree.svg)
+
+## `$state.transitionTo(to, toParams [, options])`
 
 Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) is recommended in most situations.
 
