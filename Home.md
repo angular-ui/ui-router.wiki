@@ -30,10 +30,11 @@ When a state is activated, its templates are automatically inserted into the `ui
 Right now, the 'contacts' state won't ever be activated. So let's see how we can activate a state. 
 
 #### Activating a state
-There are two main ways to activate a state:
+There are three main ways to activate a state:
 
-1. Navigate to the `url` associated with the state. [[Learn More|URL Routing]].
-2. Use `$state.go()`. High-level convenience method. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options)
+1. Call `$state.go()`. High-level convenience method. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options)
+2. Click a link containing the `ui-sref` directive. [Learn More](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#ui-sref)
+3. Navigate to the `url` associated with the state. [[Learn More|URL Routing]].
 
 ***
 
