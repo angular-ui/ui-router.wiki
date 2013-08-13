@@ -320,7 +320,7 @@ A service that is populated by the current state's parameters. Useful for inject
 Redirects from one url to another.
 
 ### `whenPath`
-**String** or **RegExp**
+**String** or **RegExp** or **UrlMatcher**
 
 The incoming path that you want to redirect.
 
