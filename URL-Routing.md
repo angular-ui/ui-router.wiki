@@ -133,8 +133,15 @@ There are several methods on $urlRouterProvider that make it useful to use direc
 
 #### `when()` for redirection
 Parameters:
-* `whenPath` **String | RegExp** The incoming path that you want to redirect 
-* `toPath` **String** The path you want to redirect your user to
+* `match` **String | RegExp | UrlMatcher** The incoming path that you want to redirect 
+* `handler` **String | Function** The path you want to redirect your user to
+
+If the handler is a function, it gets invoked if $location matches. It can return:
+* falsy to indicate that the rule didn't match after all, then $urlRouter will continue trying to find another one that matches.
+* a String, which is treated as a redirect and passed to $location.url()
+* nothing or any truthy value tells $urlRouter that the url was handled
+
+The handler can also be a string, which is treated as a redirect, and is interpolated according to the syntax of match (i.e. like String.replace() for RegExp, or like a UrlMatcher pattern otherwise).
 
 ```javascript
 app.config(function($urlRouterProvider){
