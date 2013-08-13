@@ -171,7 +171,9 @@ Some examples:
 ### `toParams`
 **Object**
 
-A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams). Any parameters that are not specified will be inherited from the current state. This allows, for example, going to a sibling state that shares parameters specified in a parent state.
+A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams). 
+
+Any parameters that are not specified will be inherited from currently defined parameters. This allows, for example, going to a sibling state that shares parameters specified in a parent state. Parameter inheritance only works between common ancestor states, I.e. transitioning to a sibling will get you the parameters for all parents, transitioning to a child will get you all current parameters, etc.
 
 ### `options`
 **Object**
