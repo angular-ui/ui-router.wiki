@@ -4,7 +4,7 @@ The goal is to eventually convince the angular core team to merge UI-Router into
 
 ### Here are some of the larger items that the ui-router team has on our roughly sketched out roadmap: 
 
-* Factor out/rewrite 'resolve' logic into a $resolve service that handles (1) inheritance from parent resolve(s) (2) dependencies within a single resolve
+* [x] Factor out/rewrite 'resolve' logic into a $resolve service that handles (1) inheritance from parent resolve(s) (2) dependencies within a single resolve
 * Have a separate $view service for defining what goes into ui-view tags. Will support an async interface along the lines of ```$view.load('myview', { template: ..., controller: ..., resolve: ... })```, but will also need to support a synchronous interface that $state can use after having called $resolve itself (so that all views relating to a state can be updated atomically). One major conceptual difficulty is that the naming of nested views (how they get turned into "qualified" names) is fairly intrinsically linked to the state hierarchy.
 * parameter handling needs to be revisited, to support reload=false per parameter and two-way binding between $stateParams and $location for those.
 * nice things like $state.sref() and ui-sref directive for auto-generating link urls. Already in progress. ([See #139](https://github.com/angular-ui/ui-router/issues/139))
