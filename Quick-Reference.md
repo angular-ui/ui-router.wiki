@@ -10,7 +10,7 @@
 * [transitionTo()](Quick-Reference#statetransitiontoto--toparams--updatelocation--options)
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
-* [href()](Quick-Reference#stateisstateorname) - *v0.0.2*
+* [href()](Quick-Reference##statehrefstateorname--params--options) - *v0.0.2*
 * [get()](Quick-Reference#stategetstatename) - *v0.0.2*
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
@@ -426,14 +426,38 @@ $stateProvider.state("home", {
 
 ## ui-sref
 
-A directive that binds a link to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute. Clicking the link will trigger a state transition with optional parameters. Examples:
+A directive that binds a link (<a> tag) to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method with `lossy` set to `true`. Clicking the link will trigger a state transition with optional parameters. Also lets middle-click, right-click, and ctrl-click be handled natively by browser.
 
+Usage:
+* `ui-sref='stateName'` - Navigate to state, no params.
+* `ui-sref='stateName({param: value, param: value})'` - Navigate to state, with params.
+
+**Example:**
+
+Template HTML:
 ```html
 <a ui-sref="home">Home</a> | <a ui-sref="about">About</a>
 
 <ul>
     <li ng-repeat="contact in contacts">
-        <a ui-sref="contacts.view({ id: contact.id })">{{ contact.name }}</a>
+        <a ui-sref="contacts.detail({ id: contact.id })">{{ contact.name }}</a>
+    </li>
+</ul>
+```
+
+Generated HTML (HTML5Mode Off):
+```html
+<a href="#/home" ui-sref="home">Home</a> | <a href="#/about" ui-sref="about">About</a>
+
+<ul>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/1" ui-sref="contacts.detail({ id: contact.id })">Joe</a>
+    </li>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/2" ui-sref="contacts.detail({ id: contact.id })">Alice</a>
+    </li>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/3" ui-sref="contacts.detail({ id: contact.id })">Bob</a>
     </li>
 </ul>
 ```
