@@ -183,7 +183,7 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-**Examples Diagram:**
+### Examples Diagram:
 
 * Green = Starting State
 * Yellow = Intermediary State
