@@ -17,7 +17,7 @@
 
 #### [$stateParams](Quick-Reference#stateparams-1)
 
-#### [$urlRouterProvider](Quick-Reference##urlrouterprovider)
+#### [$urlRouterProvider](Quick-Reference#urlrouterprovider)
 * [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
 * [otherwise()](Quick-Reference#urlrouterproviderotherwisepath)
 * [rule()](Quick-Reference#urlrouterproviderrulehandler)
