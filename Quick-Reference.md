@@ -147,9 +147,37 @@ Arbitrary data object, useful for custom configuration.
 
 # $state
 
-## $state.transitionTo(to, toParams, updateLocation)
+## $state.go(to [, toParams] [, options])
 
-Transitions to a new state. Useful as a programmatic way to transition between states. 
+Convenience method for transitioning to a new state. `$state.go` calls `transitionTo` internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
+
+### to
+**String** Absolute State Name or Relative State Path
+
+The name of the state that will be transitioned to **or** a relative state path. If the path starts with `^` or `.` then it is relative, otherwise it is absolute. 
+
+Some examples:
+* `$state.go('contact.detail')` will go to the 'contact.detail' state
+* `$state.go('^')` will go to a parent state.
+* `$state.go('^.sibling')` will go to a sibling state.
+* `$state.go('.child.grandchild')` will go to a grandchild state.
+
+### toParams
+**Object**
+
+A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams). Any parameters that are not specified will be inherited from the current state. This allows, for example, going to a sibling state that shares parameters specified in a parent state.
+
+### options
+**Object**
+
+If Object is passed, object is an options hash. The following options are supported:
+* `location` *boolean (default true)*, If `true` will update the url in the location bar.
+* `inherit` *boolean (default true)*, If `true` will inherit url parameters from current url.
+* `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^.^.parent'), defines which state to be relative from.
+
+## $state.transitionTo(to [, toParams] [, updateLocation|options])
+
+Low-level method for transitioning to a new state. `$state.go()` uses `transitionTo` internally. `$state.go` is recommended in most situations.
 
 ### to
 **String**
@@ -161,10 +189,15 @@ The name of the state that will be transitioned to.
 
 A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
 
-### updateLocation
-**Boolean** (defaults to `true`)
+### updateLocation | options
+**Boolean** or **Object**
 
-If `true` (default) it will update the url in the location bar, otherwise it will not.
+If Boolean is passed, then `true` (default) will update the url in the location bar.
+
+If Object is passed, object is an options hash. The following options are supported:
+* `location` *boolean (default true)*, If `true` will update the url in the location bar.
+* `inherit` *boolean (default false)*, If `true` will inherit url parameters from current url.
+* `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^.^.parent'), defines which state to be relative from.
 
 ## $state.includes(partialStateName)
 Returns **Boolean**
@@ -206,12 +239,14 @@ $state.is(contactDetailItemStateConfigObj); // returns true
 // Everything else would return false
 ```
 
-## $state.href(stateOrName, params)
+## $state.href(stateOrName [, params] [, options])
 Returns **String** Compiled URL
 
 A url generation method that returns the compiled url for the given state populated with the given params.
 
 e.g. `expect($state.href("about.person", { person: "bob" })).toEqual("/about/bob");`
+
+Note: returns `null` if no valid url can be constructed.
 
 ### stateOrName
 **String** or **Object**
@@ -223,7 +258,16 @@ The state name or state object you'd like to generate a url from.
 
 An object of parameter values to fill the state's required parameters.
 
+### options
+**Object**
+
+An options hash, the following options are available:
+* `lossy` *Boolean (default true)* If true, and if there is no url associated with the state provided in the first parameter, then the constructed href url will be built from the first navigable ancestor (aka ancestor with a valid url).
+
 ## $state.get(stateName)
+
+**Note:** May be `getConfig` depending on version.
+
 Returns **Object**
 
 A method for retrieving the configuration object for any state, by passing the name as a string.
