@@ -187,9 +187,9 @@ If Object is passed, object is an options hash. The following options are suppor
 * Yellow = Intermediary State
 * Blue = Final Destination State
 
-![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/StateGoExamples.png)
+(Enlarge)[https://raw.github.com/wiki/angular-ui/ui-router/StateGoExamples.png]
 
-![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/Tree.svg)
+![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/StateGoExamples.png)
 
 ## `$state.transitionTo(to, toParams [, options])`
 
