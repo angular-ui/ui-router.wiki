@@ -165,12 +165,12 @@ app.config(function($urlRouterProvider){
 
 #### `rule()` for custom url handling
 Parameters:
-* `handler` **Function** A function that takes in the $location as it's only argument. You are responsible for returning a valid path as a string.
+* `handler` **Function** A function that takes in the $injector and $location services as arguments. You are responsible for returning a valid path as a string.
 
 ```javascript
 app.config(function($urlRouterProvider){
     // Here's an example of how you might allow case insensitive urls
-    $urlRouterProvider.rule(function ($location) {
+    $urlRouterProvider.rule(function ($injector, $location) {
         var path = $location.path(), normalized = path.toLowerCase();
         if (path != normalized) return normalized;
     });
