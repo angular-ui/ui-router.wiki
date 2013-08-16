@@ -155,9 +155,9 @@ app.config(function($urlRouterProvider){
 If the handler is a function, it is injectable. It gets invoked if $location matches. You have the option of inject the match object as $match 
 
 The handler can return:
-    * falsy to indicate that the rule didn't match after all, then $urlRouter will continue trying to find another one that matches.
-    * a String, which is treated as a redirect and passed to $location.url()
-    * nothing or any truthy value tells $urlRouter that the url was handled
+* **falsy** to indicate that the rule didn't match after all, then $urlRouter will continue trying to find another one that matches.
+* a **String**, which is treated as a redirect and passed to $location.url()
+* **nothing** or any **truthy** value tells $urlRouter that the url was handled
 
 Here's the actual code that we use to register state's that have urls behind the scenes.
 ```javascript
