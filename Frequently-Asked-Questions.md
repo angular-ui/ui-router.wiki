@@ -187,9 +187,32 @@ $stateProvider
 
 ## Issue: My assets and templates are not loading
 
-This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library.
+This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library. This tree helps you decide what response to take.
 
-A solution that has worked for many is to add the following tag to your index.html head:
+### Decision Tree:
+
+**1)** _**Using Angular 1.1.5?**_
+
+---`Yes:` See solution below.
+
+---`No:` **2)** _**Using HTML5 urls?**_
+
+--------------`No:` No base tag needed.
+
+--------------`Yes:` **3)** _**Deploying to root?**_
+
+--------------------------`Yes:` No base tag needed.
+
+--------------------------`No:` See solution below.
+
+### Solution
+
+You'll need to either:
+
+1. **Use absolute anchor urls (preferred)**
+2. Add <base> tag to your index.html BUT all anchor urls will be broken for you :/
+
+If you've chosen #2, then add the following tag to your index.html head:
 ```
 <head>
     ...
