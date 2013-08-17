@@ -223,7 +223,7 @@ function Ctrl($state){
 }
 ```
 
-[Learn more](https://github.com/angular-ui/ui-router/wiki/_preview#inherited-custom-data) about how custom data properties are inherited down to child states.
+[Learn more](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-custom-data) about how custom data properties are inherited down to child states.
 
 ### onEnter and onExit callbacks
 There are also optional 'onEnter' and 'onExit' callbacks that get called when a state becomes active and inactive respectively. The callbacks also have access to all the resolved dependencies.
