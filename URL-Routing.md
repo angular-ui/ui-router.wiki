@@ -109,6 +109,9 @@ So the routes would become:
 
 ### $stateParams Service
 As you saw previously the $stateParams service is an object that will have one key per url parameter. The $stateParams is a perfect way to provide your controllers or other services with the individual parts of the navigated url.
+
+**Note:** When using the $stateParams service in a state controller, it will be scoped so only the relevant parameters defined in _that_ state are available on the service object.
+
 ```
 // If you had a url on your state of:
 url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
