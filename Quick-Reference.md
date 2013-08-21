@@ -5,7 +5,7 @@
   * [stateName](Quick-Reference#statename)
   * [stateConfig](Quick-Reference#stateconfig)
 
-#### [$urlRouterProvider](Quick-Reference#urlrouterprovider)
+#### [$urlRouterProvider](Quick-Reference#urlrouterprovider-1)
 * [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
 * [otherwise()](Quick-Reference#urlrouterproviderotherwisepath)
 * [rule()](Quick-Reference#urlrouterproviderrulehandler)
