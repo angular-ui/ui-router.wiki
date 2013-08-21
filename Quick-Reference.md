@@ -4,6 +4,15 @@
 * [state()](Quick-Reference#stateproviderstatestatename-stateconfig)
   * [stateName](Quick-Reference#statename)
   * [stateConfig](Quick-Reference#stateconfig)
+
+#### [$urlRouterProvider](Quick-Reference#urlrouterprovider)
+* [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
+* [otherwise()](Quick-Reference#urlrouterproviderotherwisepath)
+* [rule()](Quick-Reference#urlrouterproviderrulehandler)
+
+#### [Directives](Quick-Reference#directives)
+* [ui-view](Quick-Reference#ui-view)
+* [ui-sref](Quick-Reference#ui-sref) - *v0.0.2*
   
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.0.2*
@@ -16,15 +25,6 @@
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
 #### [$stateParams](Quick-Reference#stateparams-1)
-
-#### [$urlRouterProvider](Quick-Reference#urlrouterprovider)
-* [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
-* [otherwise()](Quick-Reference#urlrouterproviderotherwisepath)
-* [rule()](Quick-Reference#urlrouterproviderrulehandler)
-
-#### [Directives](Quick-Reference#directives)
-* [ui-view](Quick-Reference#ui-view)
-* [ui-sref](Quick-Reference#ui-sref) - *v0.0.2*
 
 #### [Events](Quick-Reference#events)
 
@@ -148,6 +148,157 @@ Arbitrary data object, useful for custom configuration.
 `data` Object
 
 [Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki#attach-custom-data-to-state-objects)
+
+***
+
+# $urlRouterProvider
+
+## `$urlRouterProvider.when(whenPath, toPath)`
+
+Redirects from one url to another.
+
+### `whenPath`
+**String** or **RegExp** or **UrlMatcher**
+
+The incoming path that you want to redirect.
+
+### `toPath`
+**String**
+
+The path you want to redirect your user to.
+
+[Learn more about `when()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#when-for-redirection)
+
+## `$urlRouterProvider.otherwise(path)`
+
+Handles invalid routes by redirecting to the `path` provided.
+
+### `path`
+**String**
+
+The path you want to redirect your user to.
+
+[Learn more about `otherwise()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#otherwise-for-invalid-routes)
+
+## `$urlRouterProvider.rule(handler)`
+
+For custom url handling.
+
+### `handler`
+**Function**
+
+A function that takes in the $location as it's only argument. You are responsible for returning a valid path as a string.
+
+[Learn more about `rule()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#rule-for-custom-url-handling)
+
+***
+
+# Directives
+
+The following directives are provided by the `ui.state` module.
+
+## ui-view
+
+The ui-view directive tells $state where to place your templates. A view can be unnamed or named. 
+```html
+<!-- Unnamed -->
+<div ui-view></div> 
+
+<!-- Named -->
+<div ui-view="viewName"></div>
+```
+
+You can only have **one** unnamed view within any template (or root html). If you are only using a single view and it is unnamed then you can populate it like so:
+```html
+<div ui-view></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    template: "<h1>HELLO!</h1>"
+})
+```
+The above is equivalent to specifying your view explicity, by name, in this case an empty name:
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "": {
+            template: "<h1>HELLO!</h1>"
+        }
+    }    
+})
+```
+But typically you'll only use the `views` property if you name your view or have more than one view in the same template. There's not really a compelling reason to name a view if its the only one, but you could if you wanted, like so:
+```html
+<div ui-view="main"></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "main": {
+            template: "<h1>HELLO!</h1>"
+        }
+    }    
+})
+```
+Really though, you'll use `views` to set up multiple views:
+```html
+<div ui-view></div>
+<div ui-view="chart"></div> 
+<div ui-view="data"></div> 
+```
+```javascript
+$stateProvider.state("home", {
+    views: {
+        "": {
+            template: "<h1>HELLO!</h1>"
+        },
+        "chart": {
+            template: "<chart_thing/>"
+        },
+        "data": {
+            template: "<data_thing/>"
+        }
+    }    
+})
+```
+
+## ui-sref
+
+A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
+
+Usage:
+* `ui-sref='stateName'` - Navigate to state, no params. `'stateName'` can be any valid absolute or relative state, following the same syntax rules as [`$state.go()`](Quick-Reference#stategoto--toparams--options)
+* `ui-sref='stateName({param: value, param: value})'` - Navigate to state, with params.
+
+**Example:**
+
+Template HTML:
+```html
+<a ui-sref="home">Home</a> | <a ui-sref="about">About</a>
+
+<ul>
+    <li ng-repeat="contact in contacts">
+        <a ui-sref="contacts.detail({ id: contact.id })">{{ contact.name }}</a>
+    </li>
+</ul>
+```
+
+Generated HTML (Html5Mode Off results in prepended '#'):
+```html
+<a href="#/home" ui-sref="home">Home</a> | <a href="#/about" ui-sref="about">About</a>
+
+<ul>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/1" ui-sref="contacts.detail({ id: contact.id })">Joe</a>
+    </li>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/2" ui-sref="contacts.detail({ id: contact.id })">Alice</a>
+    </li>
+    <li ng-repeat="contact in contacts">
+        <a href="#/contacts/3" ui-sref="contacts.detail({ id: contact.id })">Bob</a>
+    </li>
+</ul>
+```
 
 ***
 
@@ -321,160 +472,13 @@ Now you can access state within a template:
 </ul>
 ```
 
+***
+
 # $stateParams
 
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
-
-# $urlRouterProvider
-
-## `$urlRouterProvider.when(whenPath, toPath)`
-
-Redirects from one url to another.
-
-### `whenPath`
-**String** or **RegExp** or **UrlMatcher**
-
-The incoming path that you want to redirect.
-
-### `toPath`
-**String**
-
-The path you want to redirect your user to.
-
-[Learn more about `when()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#when-for-redirection)
-
-## `$urlRouterProvider.otherwise(path)`
-
-Handles invalid routes by redirecting to the `path` provided.
-
-### `path`
-**String**
-
-The path you want to redirect your user to.
-
-[Learn more about `otherwise()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#otherwise-for-invalid-routes)
-
-## `$urlRouterProvider.rule(handler)`
-
-For custom url handling.
-
-### `handler`
-**Function**
-
-A function that takes in the $location as it's only argument. You are responsible for returning a valid path as a string.
-
-[Learn more about `rule()`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#rule-for-custom-url-handling)
-
-***
-
-# Directives
-
-The following directives are provided by the `ui.state` module.
-
-## ui-view
-
-The ui-view directive tells $state where to place your templates. A view can be unnamed or named. 
-```html
-<!-- Unnamed -->
-<div ui-view></div> 
-
-<!-- Named -->
-<div ui-view="viewName"></div>
-```
-
-You can only have **one** unnamed view within any template (or root html). If you are only using a single view and it is unnamed then you can populate it like so:
-```html
-<div ui-view></div> 
-```
-```javascript
-$stateProvider.state("home", {
-    template: "<h1>HELLO!</h1>"
-})
-```
-The above is equivalent to specifying your view explicity, by name, in this case an empty name:
-```javascript
-$stateProvider.state("home", {
-    views: {
-        "": {
-            template: "<h1>HELLO!</h1>"
-        }
-    }    
-})
-```
-But typically you'll only use the `views` property if you name your view or have more than one view in the same template. There's not really a compelling reason to name a view if its the only one, but you could if you wanted, like so:
-```html
-<div ui-view="main"></div> 
-```
-```javascript
-$stateProvider.state("home", {
-    views: {
-        "main": {
-            template: "<h1>HELLO!</h1>"
-        }
-    }    
-})
-```
-Really though, you'll use `views` to set up multiple views:
-```html
-<div ui-view></div>
-<div ui-view="chart"></div> 
-<div ui-view="data"></div> 
-```
-```javascript
-$stateProvider.state("home", {
-    views: {
-        "": {
-            template: "<h1>HELLO!</h1>"
-        },
-        "chart": {
-            template: "<chart_thing/>"
-        },
-        "data": {
-            template: "<data_thing/>"
-        }
-    }    
-})
-```
-
-## ui-sref
-
-A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
-
-Usage:
-* `ui-sref='stateName'` - Navigate to state, no params. `'stateName'` can be any valid absolute or relative state, following the same syntax rules as [`$state.go()`](Quick-Reference#stategoto--toparams--options)
-* `ui-sref='stateName({param: value, param: value})'` - Navigate to state, with params.
-
-**Example:**
-
-Template HTML:
-```html
-<a ui-sref="home">Home</a> | <a ui-sref="about">About</a>
-
-<ul>
-    <li ng-repeat="contact in contacts">
-        <a ui-sref="contacts.detail({ id: contact.id })">{{ contact.name }}</a>
-    </li>
-</ul>
-```
-
-Generated HTML (Html5Mode Off results in prepended '#'):
-```html
-<a href="#/home" ui-sref="home">Home</a> | <a href="#/about" ui-sref="about">About</a>
-
-<ul>
-    <li ng-repeat="contact in contacts">
-        <a href="#/contacts/1" ui-sref="contacts.detail({ id: contact.id })">Joe</a>
-    </li>
-    <li ng-repeat="contact in contacts">
-        <a href="#/contacts/2" ui-sref="contacts.detail({ id: contact.id })">Alice</a>
-    </li>
-    <li ng-repeat="contact in contacts">
-        <a href="#/contacts/3" ui-sref="contacts.detail({ id: contact.id })">Bob</a>
-    </li>
-</ul>
-```
 
 ***
 
