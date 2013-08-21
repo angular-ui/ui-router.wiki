@@ -34,9 +34,9 @@
 # Module Configuration
 
 ### Configure your states in your module's config method. 
-Be sure to include `ui.state` as a module dependency.
+Be sure to include `ui.router` as a module dependency.
 ```javascript
-angular.module("myApp", ["ui.state"]).config(function($stateProvider){
+angular.module("myApp", ["ui.router"]).config(function($stateProvider){
     $stateProvider.state(stateName, stateConfig);
 })
 ```
