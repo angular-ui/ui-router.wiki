@@ -10,7 +10,7 @@
 * [transitionTo()](Quick-Reference#statetransitiontoto--toparams--updatelocation--options)
 * [includes()](Quick-Reference#stateincludespartialstatename)
 * [is()](Quick-Reference#stateisstateorname)
-* [href()](Quick-Reference##statehrefstateorname--params--options) - *v0.0.2*
+* [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.0.2*
 * [get()](Quick-Reference#stategetstatename) - *v0.0.2*
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
