@@ -440,10 +440,10 @@ $stateProvider.state("home", {
 
 ## ui-sref
 
-A directive that binds a link (`<a>` tag) to a given state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method with `lossy` set to `true`. Clicking the link will trigger a state transition with optional parameters. Also lets middle-click, right-click, and ctrl-click be handled natively by browser.
+A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
 
 Usage:
-* `ui-sref='stateName'` - Navigate to state, no params.
+* `ui-sref='stateName'` - Navigate to state, no params. `'stateName'` can be any valid absolute or relative state, following the same syntax rules as [`$state.go()`](Quick-Reference#stategoto--toparams--options)
 * `ui-sref='stateName({param: value, param: value})'` - Navigate to state, with params.
 
 **Example:**
@@ -459,7 +459,7 @@ Template HTML:
 </ul>
 ```
 
-Generated HTML (Html5Mode Off):
+Generated HTML (Html5Mode Off results in prepended '#'):
 ```html
 <a href="#/home" ui-sref="home">Home</a> | <a href="#/about" ui-sref="about">About</a>
 
