@@ -16,8 +16,8 @@
   
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.0.2*
-* [transitionTo()](Quick-Reference#statetransitiontoto--toparams--updatelocation--options)
-* [includes()](Quick-Reference#stateincludespartialstatename)
+* [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
+* [includes()](Quick-Reference#stateincludesstatename)
 * [is()](Quick-Reference#stateisstateorname)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.0.2*
 * [get()](Quick-Reference#stategetstatename) - *v0.0.2*
