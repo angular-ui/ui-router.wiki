@@ -368,12 +368,12 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## `$state.includes(partialStateName)`
+## `$state.includes(stateName)`
 Returns **Boolean**
 
-A method to determine if the current state includes partialStateName. 
+A method to determine if the current active state is equal to or is the child of the state `stateName`.
 
-### `partialStateName`
+### `stateName`
 **String**
 
 A partial name to be searched for within the current state name. For example, if you had the following states set up:
