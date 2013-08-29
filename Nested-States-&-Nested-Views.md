@@ -1,6 +1,14 @@
 [[◄ Back (State Manager)|Home]] `      ` [[Next (Multiple Named Views) ►|Multiple Named Views]]
 
-States can be nested within each other. You can specify nesting in several ways:
+### Methods for Nesting States
+
+States can be nested within each other. There are 3 ways of nesting states:
+
+1. Using 'dot notation'. For example `.state('contacts.list', {})`.
+2. Using the `parent` property with the parent name as **string**. For example: `parent: 'contacts'`
+3. Using the `parent` property with the parent **object**. For example `parent: contacts` (where 'contacts' is a stateObject)
+
+#### 1. Dot Notation
 
 You can use dot syntax to infer your hierarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
 ```javascript
@@ -8,6 +16,8 @@ $stateProvider
   .state('contacts', {})
   .state('contacts.list', {});
 ```
+
+#### 2. Parent Property using State Name String
 
 Alternately, you can specify the parent of a state via the `parent` property.
 ```javascript
@@ -18,7 +28,7 @@ $stateProvider
   });
 ```
 
-#### Object-based States
+#### 3. Object-based States
 If you aren't fond of using string-based states, you can also use object-based states. The `name` property goes _in_ the object and the `parent` property **must** be set on all child states, like this:
 
 ```javascript
@@ -44,6 +54,10 @@ $state.transitionTo(states.contacts);
 $state.current === states.contacts;
 $state.includes(states.contacts)
 ```
+
+### Naming Your States
+
+No two states can have the same name. When using dot notation the `parent` is inferred if it is not explicitly provided, but this doesn't change the state name. When not using dot notation, the `parent` must be explicitly provided, but you still cannot name any two states the same, for example you can't have two different states named "edit" even if they have different parents.
 
 ### Nested States & Views
 When the application is in a particular state—when a state is "active"—all of its ancestor states are implicitly active as well. Below, when the "contacts.list" state is active, the "contacts" state is implicitly active as well, because it's the parent state to "contacts.list". 
