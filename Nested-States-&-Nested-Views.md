@@ -8,7 +8,7 @@ States can be nested within each other. There are 3 ways of nesting states:
 2. Using the `parent` property with the parent name as **string**. For example: `parent: 'contacts'`
 3. Using the `parent` property with the parent **object**. For example `parent: contacts` (where 'contacts' is a stateObject)
 
-#### 1. Dot Notation
+#### Dot Notation
 
 You can use dot syntax to infer your hierarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
 ```javascript
@@ -17,7 +17,7 @@ $stateProvider
   .state('contacts.list', {});
 ```
 
-#### 2. Parent Property using State Name String
+#### Parent Property using State Name String
 
 Alternately, you can specify the parent of a state via the `parent` property.
 ```javascript
@@ -28,7 +28,7 @@ $stateProvider
   });
 ```
 
-#### 3. Object-based States
+#### Object-based States
 If you aren't fond of using string-based states, you can also use object-based states. The `name` property goes _in_ the object and the `parent` property **must** be set on all child states, like this:
 
 ```javascript
