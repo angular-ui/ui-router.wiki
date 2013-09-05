@@ -195,7 +195,7 @@ A function that takes in the $location as it's only argument. You are responsibl
 
 # Directives
 
-The following directives are provided by the `ui.state` module.
+The following directives are provided by the `ui.router` module.
 
 ## ui-view
 
