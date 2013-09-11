@@ -484,12 +484,18 @@ A service that is populated by the current state's parameters. Useful for inject
 
 # Events
 
-State Change Events
+### State Change Events
 
-All these events are fired at the `$rootScope` level.
+All these events are broadcast from the `$rootScope`.
 * `$stateChangeSuccess` - fired once the state transition is complete.
 * `$stateChangeStart` - fired when the transition begins.
 * `$stateChangeError` - fired when an error occurs during transition.
-* `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered)
 
 [Learn more about State Change Events](https://github.com/angular-ui/ui-router/wiki#state-change-events)
+
+### View Load Events
+
+* `$viewContentLoading` - fired once per view when the view begins loading (before DOM is rendered). Broadcast from `$rootScope`.
+* `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered). Emitted from view's `$scope`.
+
+[Learn more about View Load Events](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views#view-loading-event)
