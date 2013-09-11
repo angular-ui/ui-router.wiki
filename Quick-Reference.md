@@ -26,7 +26,7 @@
 
 #### [$stateParams](Quick-Reference#stateparams-1)
 
-#### [Events](Quick-Reference#events)
+#### [Events](Quick-Reference#events-1)
 
 #### ANYTHING MISSING? Please add it to this list to be documented.
 
