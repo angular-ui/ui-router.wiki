@@ -97,7 +97,7 @@ The animation class doesn't have to be "view" that's just an example. Then creat
 #### Demos
 
  * http://plnkr.co/edit/EmNvz8?p=preview
- * http://jsfiddle.net/fEbgM/25/
+ * http://jsfiddle.net/ST6bZ/
 
 ## How to: Configure your server to work with html5Mode
 
