@@ -109,9 +109,10 @@ Child states **DO** inherit the following from parent states:
 Nothing else is inherited (no controllers, templates, url, etc).
 
 #### Inherited Resolved Dependencies
-Child states will inherit resolved dependencies from parent state(s), which they can overwrite. You can then inject resolved dependencies into the controllers and resolve functions of child states.
 
-**Warning:** Feature is in progress. See [#73](https://github.com/angular-ui/ui-router/issues/73). Use [ResolveService](https://gist.github.com/MattWalker/6106393) workaround for now.
+New in version 0.2.0
+
+Child states will inherit resolved dependencies from parent state(s), which they can overwrite. You can then inject resolved dependencies into the controllers and resolve functions of child states.
 
 ```javascript
 $stateProvider.state('parent', {
