@@ -9,6 +9,7 @@
 
 **Popular Issues:**
 * [Issue: My assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
+* [Issue: Problems when using ng-view alongside ui-view](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
 
 ***
 
