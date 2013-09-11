@@ -236,3 +236,7 @@ Bugs that were solved by this solution: [89](https://github.com/angular-ui/ui-ro
 Other Resources:
 * See bug in core: [issues/2799](https://github.com/angular/angular.js/issues/2799)
 * Pull that fixes it: [pull/2969](https://github.com/angular/angular.js/pull/2969)
+
+## Issue: Problems when using ng-view alongside ui-view
+
+Don't do that.
