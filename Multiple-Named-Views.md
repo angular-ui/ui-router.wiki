@@ -143,23 +143,32 @@ $stateProvider
 
 You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for a developer :).
 
-### View Loading Event
+### View Load Events
+
+#### $viewContentLoading
 Once the view begins loading (before the DOM is rendered), the '$rootScope' broadcasts an event — '$viewContentLoading'. You can use this event to perform actions before the view is loaded.
+
+Event Args:
+- `event` - the event object
+- `options` - will be the view config object
 
 ```javascript
 var appController = function($scope){
-    $scope.$on('$viewContentLoading', function(){
+    $scope.$on('$viewContentLoading', function(event, options){
         console.log('View Content has Begun Loading');
     });
 };
 ```
 
-### View Loaded Event
+#### $viewContentLoaded
 Once the view is loaded (DOM is rendered), the '$scope' of the view emits an event — '$viewContentLoaded' — that can be captured by the view's scope and any parent of it until the '$rootScope'. You can use this event to perform actions on the view once the view content has been loaded.
+
+Event Args:
+- `event` - the event object
 
 ```javascript
 var viewController = function($scope){
-    $scope.$on('$viewContentLoaded', function(){
+    $scope.$on('$viewContentLoaded', function(event){
         console.log('View Content Loaded');
     });
 };
