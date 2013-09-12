@@ -12,15 +12,15 @@
 
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
-* [ui-sref](Quick-Reference#ui-sref) - *v0.0.2*
+* [ui-sref](Quick-Reference#ui-sref) - *v0.2.0*
   
 #### [$state](Quick-Reference#state-1)
-* [go()](Quick-Reference#stategoto--toparams--options) - *v0.0.2*
+* [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
 * [includes()](Quick-Reference#stateincludesstatename)
 * [is()](Quick-Reference#stateisstateorname)
-* [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.0.2*
-* [get()](Quick-Reference#stategetstatename) - *v0.0.2*
+* [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
+* [get()](Quick-Reference#stategetstatename) - *v0.2.0*
 * [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
@@ -80,7 +80,7 @@ The stateConfig object has the following acceptable properties. This is just a r
 ### `template`, `templateUrl`, `templateProvider`
 Three ways to set up your templates. Only use one per state (or view, see below)!
 
-`template` String HTML content
+`template` String HTML content, or function that returns an HTML string
 
 `templateUrl` String URL path to template file OR Function, returns URL path string
 
