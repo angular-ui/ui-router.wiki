@@ -149,6 +149,66 @@ Arbitrary data object, useful for custom configuration.
 
 [Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki#attach-custom-data-to-state-objects)
 
+## `$stateProvider.decorator([name][, decorator])`
+
+Allows you to extend (carefully) or override (at your own peril) the `stateBuilder` object used internally by `$stateProvider`. This can be used to add custom functionality to ui-router, for example inferring templateUrl based on the state name. 
+
+**Example:**
+```javascript
+// Override the internal 'views' builder with a function that takes the state
+// definition, and a reference to the internal function being overridden:
+$stateProvider.decorator('views', function(state, parent) {
+  var result = {}, views = parent(state);
+
+  angular.forEach(views, function(config, name) {
+    var autoName = (state.name + "." + name).replace(".", "/");
+    config.templateUrl = config.templateUrl || "/partials/" + autoName + ".html";
+    result[name] = config;
+  });
+  return result;
+});
+
+$stateProvider.state("home", {
+  views: {
+    "contact.list": { controller: "ListController" },
+    "contact.item": { controller: "ItemController" }
+  }
+});
+
+// ...
+
+$state.go("home");
+// Auto-populates list and item views with /partials/home/contact/list.html,
+// and /partials/home/contact/item.html, respectively.
+```
+
+### `name`
+**String**
+
+The name of the builder function to decorate. The builder functions that can be decorated are listed below. Though not all necessarily have a good use case for decoration, that is up to you to decide. To see the original code for each, see [state.js - lines 7-108](https://github.com/angular-ui/ui-router/blob/master/src/state.js#L7-L108).
+
+Existing builder functions and current return values:
+* `parent` - returns the parent state object.
+* `data` - returns state data, including any inherited data that is not overridden by own values (if any).
+* `url` - returns a [UrlMatcher](https://github.com/angular-ui/ui-router/wiki/URL-Routing#urlmatcherfactory-and-urlmatchers) or null.
+* `navigable` - returns closest ancestor state that has a URL (aka is navigable).
+* `params` - returns an array of state params that are ensured to be a super-set of parent's params.
+* `views` - returns a views object where each key is an absolute view name (i.e. "viewName@stateName") and each value is the config object (template, controller, resolve) for the view. Even when you don't use the `views` object explicitly on a state config, one is still created for you internally. So by decorating this builder function you have access to decorating `template` properties, `controller` properties and `resolve`.
+* `ownParams` - returns an array of params that belong to the state, not including any params defined by ancestor states.
+* `path` - returns the full path from the root down to this state. Needed for state activation.
+* `includes` - returns an object that includes every state that would pass a '$state.includes()' test.
+
+In addition, users can attach custom decorators, which will generate new properties within the state's internal definition. There is currently no clear use-case for this beyond accessing internal states (i.e. $state.$current), however, expect this to become increasingly relevant as we introduce additional meta-programming features.
+
+**Warning:** Decorators should not be interdependent because the order of execution of the builder functions in not determinable. Builder functions should only be dependent on the `state` definition object and `super` function.
+
+### `decorator`
+**Function**
+
+A function that is responsible for decorating the original builder function. The function receives two parameters:
+* `state` - The state config object.
+* `super` - The original builder function.
+
 ***
 
 # $urlRouterProvider
