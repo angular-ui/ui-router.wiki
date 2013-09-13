@@ -174,7 +174,7 @@ The path you want to redirect your user to.
 Handles invalid routes by redirecting to the `path` provided.
 
 ### `path`
-**String**
+**String | Function**
 
 The path you want to redirect your user to.
 
