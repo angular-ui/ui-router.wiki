@@ -149,38 +149,9 @@ Arbitrary data object, useful for custom configuration.
 
 [Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki#attach-custom-data-to-state-objects)
 
-## `$stateProvider.decorator([name][, decorator])`
+## `$sP.decorator([name][, decorator])`
 
 Allows you to extend (carefully) or override (at your own peril) the `stateBuilder` object used internally by `$stateProvider`. This can be used to add custom functionality to ui-router, for example inferring templateUrl based on the state name. 
-
-**Example:**
-```javascript
-// Override the internal 'views' builder with a function that takes the state
-// definition, and a reference to the internal function being overridden:
-$stateProvider.decorator('views', function(state, parent) {
-  var result = {}, views = parent(state);
-
-  angular.forEach(views, function(config, name) {
-    var autoName = (state.name + "." + name).replace(".", "/");
-    config.templateUrl = config.templateUrl || "/partials/" + autoName + ".html";
-    result[name] = config;
-  });
-  return result;
-});
-
-$stateProvider.state("home", {
-  views: {
-    "contact.list": { controller: "ListController" },
-    "contact.item": { controller: "ItemController" }
-  }
-});
-
-// ...
-
-$state.go("home");
-// Auto-populates list and item views with /partials/home/contact/list.html,
-// and /partials/home/contact/item.html, respectively.
-```
 
 ### `name`
 **String**
@@ -208,6 +179,35 @@ In addition, users can attach custom decorators, which will generate new propert
 A function that is responsible for decorating the original builder function. The function receives two parameters:
 * `state` - The state config object.
 * `super` - The original builder function.
+
+**Example Usage:**
+```javascript
+// Override the internal 'views' builder with a function that takes the state
+// definition, and a reference to the internal function being overridden:
+$stateProvider.decorator('views', function(state, parent) {
+  var result = {}, views = parent(state);
+
+  angular.forEach(views, function(config, name) {
+    var autoName = (state.name + "." + name).replace(".", "/");
+    config.templateUrl = config.templateUrl || "/partials/" + autoName + ".html";
+    result[name] = config;
+  });
+  return result;
+});
+
+$stateProvider.state("home", {
+  views: {
+    "contact.list": { controller: "ListController" },
+    "contact.item": { controller: "ItemController" }
+  }
+});
+
+// ...
+
+$state.go("home");
+// Auto-populates list and item views with /partials/home/contact/list.html,
+// and /partials/home/contact/item.html, respectively.
+```
 
 ***
 
