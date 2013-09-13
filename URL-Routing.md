@@ -136,7 +136,7 @@ There are several methods on $urlRouterProvider that make it useful to use direc
 
 #### `when()` for redirection
 Parameters:
-* `match` **String | RegExp | UrlMatcher** The incoming path that you want to redirect. 
+* `what` **String | RegExp | UrlMatcher** The incoming path that you want to redirect. 
 * `handler` **String | Function** The path you want to redirect your user to. 
 
 **`handler` as String**
@@ -173,13 +173,18 @@ $urlRouterProvider.when(state.url, ['$match', '$stateParams', function ($match, 
 
 #### `otherwise()` for invalid routes
 Parameters:
-* `path` **String** The path you want to redirect to
+* `path` **String | Function** The url path you want to redirect to or a function `rule` that returns the url path. The function version is passed two params: `$injector` and `$location`.
 
 ```javascript
 app.config(function($urlRouterProvider){
     // if the path doesn't match any of the urls you configured
     // otherwise will take care of routing the user to the specified url
     $urlRouterProvider.otherwise('/index');
+
+    // Example of using function rule as param
+    $urlRouterProvider.otherwise(function($injector, $location){
+        ... some advanced code...
+    });
 })
 ```
 
