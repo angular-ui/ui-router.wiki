@@ -4,7 +4,7 @@
 * [state()](Quick-Reference#stateproviderstatestatename-stateconfig)
   * [stateName](Quick-Reference#statename)
   * [stateConfig](Quick-Reference#stateconfig)
-* [decorator()](Quick-Reference#spdecoratorname-decorator)
+* [decorator()](Quick-Reference#spdecoratorname--decorator)
 
 #### [$urlRouterProvider](Quick-Reference#urlrouterprovider-1)
 * [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
