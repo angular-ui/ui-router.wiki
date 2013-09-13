@@ -498,4 +498,4 @@ All these events are broadcast from the `$rootScope`.
 * `$viewContentLoading` - fired once per view when the view begins loading (before DOM is rendered). Broadcast from `$rootScope`.
 * `$viewContentLoaded` - fired once per view when the view is loaded (after DOM is rendered). Emitted from view's `$scope`.
 
-[Learn more about View Load Events](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views#view-load-events)
+[Learn more about View Load Events](https://github.com/angular-ui/ui-router/wiki#view-load-events)
