@@ -150,9 +150,12 @@ Arbitrary data object, useful for custom configuration.
 
 [Learn more about attaching custom data to states](https://github.com/angular-ui/ui-router/wiki#attach-custom-data-to-state-objects)
 
-## `$sP.decorator([name][, decorator])`
+## `$sP.decorator(name [, decorator])`
 
-Allows you to extend (carefully) or override (at your own peril) the `stateBuilder` object used internally by `$stateProvider`. This can be used to add custom functionality to ui-router, for example inferring templateUrl based on the state name. 
+#### Usages
+
+* `decorator(name, decorator)` - Allows you to extend (carefully) or override (at your own peril) the `stateBuilder` object used internally by `$stateProvider`. This can be used to add custom functionality to ui-router, for example inferring templateUrl based on the state name. 
+* `decorator(name)` - Returns the current (original or decorated) builder function that matches `name`. 
 
 ### `name`
 **String**
