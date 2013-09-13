@@ -272,4 +272,22 @@ $scope.$on('$stateChangeError',
 function(event, toState, toParams, fromState, fromParams, error){ ... })
 ```
 
+### View Load Events
+
+* **$viewContentLoading** - fired once the view **begins** loading, **before** the DOM is rendered. The '$rootScope' broadcasts the event.
+```javascript
+$scope.$on('$viewContentLoading', 
+function(event, viewConfig){ 
+    // Access to all the view config properties.
+    // and one special property 'targetView'
+    // viewConfig.targetView 
+});
+```
+
+* **$viewContentLoaded** - fired once the view is **loaded**, **after** the DOM is rendered. The '$scope' of the view emits the event.
+```javascript
+$scope.$on('$viewContentLoaded', 
+function(event){ ... });
+```
+
 [[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
