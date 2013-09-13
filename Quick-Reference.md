@@ -499,13 +499,14 @@ An options hash, the following options are available:
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## `$state.get(stateName)`
-
-**Note:** May be `getConfig` depending on version.
+## `$state.get([stateName])`
 
 Returns **Object**
 
-A method for retrieving the configuration object for any state, by passing the name as a string.
+#### Usages
+
+* `get(stateName)` - A method for retrieving the configuration object for any state, by passing the name as a string.
+* `get()` - Returns an array of all state config objects. 
 
 ### `stateName`
 **String**
