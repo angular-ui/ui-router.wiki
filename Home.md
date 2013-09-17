@@ -266,6 +266,19 @@ function(event, toState, toParams, fromState, fromParams){
 $scope.$on('$stateChangeSuccess', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
+* **$stateNotFound** - fired when a requested state **cannot be found** using the provided state name during transition. The event is broadcast allowing any handlers a single chance to deal with the error (usually by lazy-loading the unfound state). A special `unfoundState` object is passed to the listener handler, you can see its three properties in the example.
+```javascript
+// somewhere, assume lazy.state has not been defined
+$state.go("lazy.state", {a:1, b:2}, {inherit:false});
+
+// somewhere else
+$scope.$on('$stateNotFound', 
+function(event, unfoundState, fromState, fromParams){ 
+    console.log(unfoundState.to); // "lazy.state"
+    console.log(unfoundState.toParams); // {a:1, b:2}
+    console.log(unfoundState.options); // {inherit:false} + default options
+})
+```
 * **$stateChangeError** - fired when an **error occurs** during transition.
 ```javascript
 $scope.$on('$stateChangeError', 
