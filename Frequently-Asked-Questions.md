@@ -1,15 +1,17 @@
 ### Table of Contents:
 
 **How Tos:**
-* [How to: Configure ui-router from multiple modules](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-ui-router-from-multiple-modules)
-* [How to: Open a dialog/modal at a certain state](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-open-a-dialogmodal-at-a-certain-state)
-* [How to: Animate ui-view with ng-animate](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
-* [How to: Configure your server to work with html5Mode](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
-* [How to: Set up a default/index child state](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
+* [How to: Configure ui-router from multiple modules](Frequently-Asked-Questions#how-to-configure-ui-router-from-multiple-modules)
+* [How to: Open a dialog/modal at a certain state](Frequently-Asked-Questions#how-to-open-a-dialogmodal-at-a-certain-state)
+* [How to: Animate ui-view with ng-animate](Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
+* [How to: Configure your server to work with html5Mode](Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
+* [How to: Set up a default/index child state](Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
+* [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
+
 
 **Popular Issues:**
-* [Issue: My assets and templates are not loading](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
-* [Issue: Problems when using ng-view alongside ui-view](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
+* [Issue: My assets and templates are not loading](Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
+* [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
 
 ***
 
