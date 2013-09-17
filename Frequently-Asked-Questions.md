@@ -186,7 +186,7 @@ $stateProvider
     .state('parent.index', {url: '/index'} )
 ```
 
-## How to: Lazy load states just in time
+## How to: Lazy load states
 
 How can I load/define a state right when a user attempts to navigate to it?
 
