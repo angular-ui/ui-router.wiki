@@ -261,7 +261,7 @@ function(event, toState, toParams, fromState, fromParams){
     // a 'transition prevented' error
 })
 ```
-* **$stateNotFound** - fired when a requested state **cannot be found** using the provided state name during transition. The event is broadcast allowing any handlers a single chance to deal with the error (usually by lazy-loading the unfound state). A special `unfoundState` object is passed to the listener handler, you can see its three properties in the example. Use event.preventDefault() to abort the transition (transitionTo() promise will be rejected with a 'transition aborted' error).
+* **$stateNotFound** - fired when a requested state **cannot be found** using the provided state name during transition. The event is broadcast allowing any handlers a single chance to deal with the error (usually by lazy-loading the unfound state). A special `unfoundState` object is passed to the listener handler, you can see its three properties in the example. Use `event.preventDefault()` to abort the transition (transitionTo() promise will be rejected with a 'transition aborted' error).
 ```javascript
 // somewhere, assume lazy.state has not been defined
 $state.go("lazy.state", {a:1, b:2}, {inherit:false});
