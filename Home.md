@@ -252,7 +252,7 @@ All these events are fired at the `$rootScope` level.
 $scope.$on('$stateChangeStart', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
-**Note:** This is the only state change event that can be prevented.
+**Note:** Use event.preventDefault() to prevent the transition from happening.
 ```javascript
 $scope.$on('$stateChangeStart', 
 function(event, toState, toParams, fromState, fromParams){ 
@@ -261,12 +261,7 @@ function(event, toState, toParams, fromState, fromParams){
     // a 'transition prevented' error
 })
 ```
-* **$stateChangeSuccess** - fired once the state transition is **complete**. 
-```javascript
-$scope.$on('$stateChangeSuccess', 
-function(event, toState, toParams, fromState, fromParams){ ... })
-```
-* **$stateNotFound** - fired when a requested state **cannot be found** using the provided state name during transition. The event is broadcast allowing any handlers a single chance to deal with the error (usually by lazy-loading the unfound state). A special `unfoundState` object is passed to the listener handler, you can see its three properties in the example.
+* **$stateNotFound** - fired when a requested state **cannot be found** using the provided state name during transition. The event is broadcast allowing any handlers a single chance to deal with the error (usually by lazy-loading the unfound state). A special `unfoundState` object is passed to the listener handler, you can see its three properties in the example. Use event.preventDefault() to abort the transition (transitionTo() promise will be rejected with a 'transition aborted' error).
 ```javascript
 // somewhere, assume lazy.state has not been defined
 $state.go("lazy.state", {a:1, b:2}, {inherit:false});
@@ -278,6 +273,11 @@ function(event, unfoundState, fromState, fromParams){
     console.log(unfoundState.toParams); // {a:1, b:2}
     console.log(unfoundState.options); // {inherit:false} + default options
 })
+```
+* **$stateChangeSuccess** - fired once the state transition is **complete**. 
+```javascript
+$scope.$on('$stateChangeSuccess', 
+function(event, toState, toParams, fromState, fromParams){ ... })
 ```
 * **$stateChangeError** - fired when an **error occurs** during transition.
 ```javascript
