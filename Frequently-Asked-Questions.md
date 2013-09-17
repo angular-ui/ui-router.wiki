@@ -193,6 +193,7 @@ $stateProvider
 How can I load/define a state right when a user attempts to navigate to it?
 
 Ed, please fill in info on:
+
 1. storing providers for later use
 2. showing how to use the $stateNotFound event
 3. how to set the retry promise on the event
