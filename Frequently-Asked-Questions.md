@@ -186,6 +186,16 @@ $stateProvider
     .state('parent.index', {url: '/index'} )
 ```
 
+## How to: Lazy load states just in time
+
+How can I load/define a state right when a user attempts to navigate to it?
+
+Ed, please fill in info on:
+1. storing providers for later use
+2. showing how to use the $stateNotFound event
+3. how to set the retry promise on the event
+4. how to define the unfoundState using stored provider and resolve the promise
+
 ## Issue: My assets and templates are not loading
 
 This may be related to a nasty issue where assets and templates are not loading. It showed up during Angular 1.1.5 and is a bug in the core library. This tree helps you decide what response to take.
