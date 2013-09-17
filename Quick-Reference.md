@@ -554,6 +554,7 @@ A service that is populated by the current state's parameters. Useful for inject
 All these events are broadcast from the `$rootScope`.
 * `$stateChangeSuccess` - fired once the state transition is complete.
 * `$stateChangeStart` - fired when the transition begins.
+* `$stateNotFound` - fired when a state cannot be found by its name.
 * `$stateChangeError` - fired when an error occurs during transition.
 
 [Learn more about State Change Events](https://github.com/angular-ui/ui-router/wiki#state-change-events)
