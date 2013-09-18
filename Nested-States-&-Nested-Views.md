@@ -183,6 +183,8 @@ Some examples of how you might use an abstract state are:
 * To run an `onEnter` or `onExit` function that may modify the application in someway.
 * Any combination of the above.
 
+**Remember:** Abstract states still need their own `<ui-view/>` for their children to plug into. So if you are using an abstract state just to prepend a url, set resolves/data, or run an onEnter/Exit function, then you'll additionally need to set `template: "<ui-view/>"`.
+
 #### Abstract State Usage Examples:
 
 **To prepend url to child state urls**
