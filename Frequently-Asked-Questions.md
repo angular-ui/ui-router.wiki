@@ -43,40 +43,30 @@ angular.module('feature1', ['application', ...]).config(function ($stateProvider
 
 How do I tell ui-router that I'd like a certain state to open a dialog or modal instead of swapping out ui-view templates?
 
-Here's an example of to do it using ui-bootstrap's [$dialog](https://github.com/angular-ui/bootstrap/blob/master/src/dialog/README.md) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the dialog is shown, then when its closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the dialog closes.
+Here's an example of to do it using ui-bootstrap's [$modal](http://angular-ui.github.io/bootstrap/#modal) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the modal is shown, then when its closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the modal closes.
 
 ```javascript
 $stateProvider.state("items.add", {
     url: "/add",
-    onEnter: function($stateParams, $state, $dialog, $resource) {
-
-        var Item = $resource(...);
-
-        $dialog.dialog({
-            keyboard: true,
+    onEnter: function($stateParams, $state, $modal, $resource) {
+        $modal.open({
             templateUrl: "items/add",
-            backdropClick: false,
-            dialogFade: true,
-            controller: ['$scope', function($scope) {
-
-                angular.extend($scope, {
-                    title: "Create new item",
-                    button: "Add",
-                    item: new Item(),
-                    $stateParams: $stateParams,
-                    $state: $state,
-                    save: function() {
-                        var self = $scope;
-
-                        this.item.$save(function() {
-                            self.$emit('items.refresh');
-                            $state.transitionTo('items');
-                        });
-                    }
+            resolve: {
+              item: function() { new Item(123).get(); }
+            },
+            controller: ['$scope', 'item', function($scope, item) {
+              $scope.dismiss = function() {
+                $scope.$dismiss();
+              };
+              
+              $scope.save = function() {
+                item.update().then(function() {
+                  $scope.$close(true);
                 });
+              };
             }]
-        }).open().then(function(result) {
-            if (!result) {
+        }).result.then(function(result) {
+            if (result) {
                 return $state.transitionTo("items");
             }
         });
