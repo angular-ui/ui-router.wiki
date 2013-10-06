@@ -126,7 +126,7 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 '/users/123/details/default/0?from=there&to=here'
 
 // Your $stateParams object would be
-{ id:'123', type:'default', repeat:'0', from='there', to='here' }
+{ id:'123', type:'default', repeat:'0', from:'there', to:'here' }
 ```
 
 ### $urlRouterProvider
