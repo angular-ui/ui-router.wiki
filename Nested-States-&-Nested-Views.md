@@ -64,6 +64,7 @@ When the application is in a particular state—when a state is "active"—all o
 
 Child states will load their templates into their parent's `ui-view`. 
 
+Full Plunkr Here: http://plnkr.co/edit/7FD5Wf?p=preview
 ```javascript
 $stateProvider
   .state('contacts', {
