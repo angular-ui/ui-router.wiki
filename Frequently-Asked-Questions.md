@@ -6,7 +6,8 @@
 * [How to: Animate ui-view with ng-animate](Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
 * [How to: Configure your server to work with html5Mode](Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
 * [How to: Set up a default/index child state](Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
-* [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
+* [How to: Lazy load states](#how-to-lazy-load-states)
+* [How to: Make trailing slash optional](Frequently-Asked-Questions#how-to-make-a-trailing-slash-optional-for-all-routes)
 
 
 **Popular Issues:**
@@ -188,6 +189,31 @@ Ed, please fill in info on:
 2. showing how to use the $stateNotFound event
 3. how to set the retry promise on the event
 4. how to define the unfoundState using stored provider and resolve the promise
+
+## How to: Make a trailing slash optional for all routes
+
+How can I have my routes be activated when the url contains either a trailing slash or not?
+
+Add this snippet to your module's config function. It creates a rule on $urlRouterProvider that maps all urls that are missing a trailing slash to the same url but with the trailing slash appended. 
+
+You'll need to specify all urls with a trailing slash if you use this method.
+```javascript
+// Deal with missing trailing slash
+$urlRouterProvider.rule(function($injector, $location) {
+    var path = $location.path(), search = $location.search();
+    if (path[path.length-1] !== '/') {
+        if (search === {}) {
+            return path + '/';
+        } else {
+            var params = [];
+            angular.forEach(search, function(v, k){
+                params.push(k + '=' + v);
+            });
+            return path + '/?' + params.join('&');
+        }
+    }
+});  
+```
 
 ## Issue: My assets and templates are not loading
 
