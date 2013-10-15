@@ -55,6 +55,9 @@ $state.current === states.contacts;
 $state.includes(states.contacts)
 ```
 
+### Registering States Order
+You can register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered.
+
 ### Naming Your States
 
 No two states can have the same name. When using dot notation the `parent` is inferred if it is not explicitly provided, but this doesn't change the state name. When not using dot notation, the `parent` must be explicitly provided, but you still cannot name any two states the same, for example you can't have two different states named "edit" even if they have different parents.
