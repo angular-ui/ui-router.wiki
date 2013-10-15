@@ -6,6 +6,7 @@
 * [How to: Animate ui-view with ng-animate](Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
 * [How to: Configure your server to work with html5Mode](Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
 * [How to: Set up a default/index child state](Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
+* [How to: Use require.js with ui-router](Frequently-Asked-Questions#how-to-use-requirejs-with-ui-router)
 * [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
 * [How to: Make trailing slash optional](Frequently-Asked-Questions#how-to-make-a-trailing-slash-optional-for-all-routes)
 
@@ -171,6 +172,12 @@ $stateProvider
     // url '/home/index'
     .state('parent.index', {url: '/index'} )
 ```
+
+## How to: Use Require.js with UI-Router
+
+How can I load ui-router with Require.js? Note: This is not lazy loading, for that see the section below.
+
+The answer to this FAQ can be found here: https://github.com/angular-ui/ui-router/issues/479#issuecomment-26232775
 
 ## How to: Lazy load states
 
