@@ -18,26 +18,19 @@
 
 ## How to: Configure ui-router from multiple modules
 
-How do I configure ui-router from multiple modules, it doesn't seem to get the same state provider?
-
-What often goes wrong is dependencies. E.g:
+With [#492](https://github.com/angular-ui/ui-router/pull/492) merged (v0.3.0), you can now register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered. Note: You still need to manage module dependencies.
 
 ```javascript
-angular.module('application', [...]).config(function ($stateProvider) {
-    $stateProvider
-        .state("feature1", { url : '/Feature1'...})
-        .state("feature2", { url : '/Feature2'...});
+angular.module('main', ['main.page1']).config(function($stateProvider) {
+    $stateProvider.state('main', {...})
 });
-angular.module('feature1', ['application', ...]).config(function ($stateProvider) {
-    $stateProvider
-        .state("feature1.home", {...})
-        .state("feature1.detail", {...});
+
+angular.module('main.page1', []).config(function($stateProvider) {
+    $stateProvider.state('main.page1', {...})
 });
 ```
 
-**Example:** http://plnkr.co/edit/WSmPX7JITGOsZ07L1UQP?p=preview
-
-**Note:** Remember only to declare dependencies once on module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
+**Note:** Remember only to declare dependencies once per module creation, so if you make several calls to `angular.module` for the same module, only the first should define dependencies.
 
 
 ## How To: Open a dialog/modal at a certain state
