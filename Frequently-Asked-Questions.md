@@ -6,7 +6,7 @@
 * [How to: Animate ui-view with ng-animate](Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
 * [How to: Configure your server to work with html5Mode](Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
 * [How to: Set up a default/index child state](Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
-* [How to: Lazy load states](#how-to-lazy-load-states)
+* [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
 * [How to: Make trailing slash optional](Frequently-Asked-Questions#how-to-make-a-trailing-slash-optional-for-all-routes)
 
 
