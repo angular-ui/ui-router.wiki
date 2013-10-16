@@ -128,7 +128,7 @@ $stateProvider.state('parent', {
       controller: function($scope, resA){
           $scope.resA = resA.value;
       }
-   });
+   })
    .state('parent.child', {
       resolve:{
          resB: function(resA){
