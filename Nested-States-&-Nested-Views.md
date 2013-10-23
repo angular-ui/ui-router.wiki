@@ -159,8 +159,7 @@ $stateProvider.state('parent', {
       }
    });
 
-$rootScope.$on('$stateChangeStart', 
-function(event, toState, toParams, fromState, fromParams){ 
+$rootScope.$on('$stateChangeStart', function(event, toState){ 
     var greeting = toState.data.customData1 + " " + toState.data.customData2;
     console.log(greeting);
 
