@@ -94,6 +94,17 @@ $stateProvider.state('contacts', {
 })
 ```
 
+Or for more advanced needs you can use the controllerProvider to dynamically return a controller function or string for you:
+```javascript
+$stateProvider.state('contacts', {
+  template: ...,
+  controller: function($stateParams) {
+      var ctrlName = $stateParams.type + "Controller";
+      return ctrlName;
+  }
+})
+```
+
 Controllers can use the $scope.on() method to listen for events fired by state transitions.
 
 Controllers are instantiated on an as-needed basis, when their corresponding scopes are created, i.e. when the user manually navigates to a state via a URL, $stateProvider will load the correct template into the view, then bind the controller to the template's scope.
