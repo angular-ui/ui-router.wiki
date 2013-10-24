@@ -89,10 +89,12 @@ Three ways to set up your templates. Only use one per state (or view, see below)
 
 [Learn more about state templates](https://github.com/angular-ui/ui-router/wiki#templates)
 
-### `controller`
+### `controller`, `controllerProvider`
 A controller paired to the state
 
 `controller` Function OR name as String
+
+`controllerProvider` Function (injectable), returns the actual controller function or string.
 
 [Learn more about controllers](https://github.com/angular-ui/ui-router/wiki#controllers)
 
