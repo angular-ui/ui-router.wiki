@@ -436,10 +436,10 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 
-## `$state.includes(stateName)`
+## `$state.includes(stateName[, params])`
 Returns **Boolean**
 
-A method to determine if the current active state is equal to or is the child of the state `stateName`.
+A method to determine if the current active state is equal to or is the child of the state `stateName`. If any params are passed then they will be tested for a match as well. Not all the parameters need to be passed, just the ones you'd like to test for equality.
 
 ### `stateName`
 **String**
@@ -458,10 +458,20 @@ So, e.g. if you were within `contacts.details.item` then:
 * `$state.includes("contacts.list"); // returns false` 
 * `$state.includes("about"); // returns false` 
 
-## `$state.is(stateOrName)`
+### `params`
+**Object**
+
+An param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
+
+Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
+* `$state.includes("contacts.detail", {id: 1}); // returns true`
+* `$state.includes("contacts.detail.item", {item:'address'}); // returns true`
+* `$state.includes("contacts", {bogus:'gnarly'}); // returns false`
+
+## `$state.is(stateOrName[, params])`
 Returns **Boolean**
 
-Similar to includes, but only checks for the full state name.
+Similar to includes, but only checks for the full state name. If params is supplied then it will be tested for strict equality against the current active params object, so all params must match with none missing and no extras.
 
 ### `stateOrName`
 **String** or **Object**
@@ -475,6 +485,15 @@ $state.is("contact.details.item"); // returns true
 $state.is(contactDetailItemStateConfigObj); // returns true
 // Everything else would return false
 ```
+
+### `params`
+**Object**
+
+An param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
+
+Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
+* `$state.includes("contacts.detail.item.edit", {id: 1, item: 'address'}); // returns true`
+* Everything else returns `false`
 
 ## `$state.href(stateOrName [, params] [, options])`
 Returns **String** Compiled URL
