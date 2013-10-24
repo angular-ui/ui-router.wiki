@@ -73,6 +73,15 @@ $stateProvider.state('contacts', {
   }
 })
 ```
+If you'd like your `<ui-view>` to have some default content before its populated by a state activation, you can do that as well. The contents will be replaced as soon as a state is activated and populates the ui-view with a template.
+```html
+<body>
+    <ui-view>
+        <i>Some content will load here!</i>
+    </ui-view>
+</body>
+```
+
 ### Controllers
 You can assign a controller to your template. **Warning:** The controller will **not** be instantiated if template is not defined. 
 
