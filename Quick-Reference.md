@@ -439,7 +439,7 @@ If Object is passed, object is an options hash. The following options are suppor
 ## `$state.includes(stateName [, params])`
 Returns **Boolean**
 
-A method to determine if the current active state is equal to or is the child of the state `stateName`. If any params are passed then they will be tested for a match as well. Not all the parameters need to be passed, just the ones you'd like to test for equality.
+A method to determine if the current active state is equal to or is the child of the state `stateName`. If any `params` are passed then they will be tested for a match as well. Not all the parameters need to be passed, just the ones you'd like to test for equality.
 
 ### `stateName`
 **String**
@@ -461,7 +461,7 @@ So, e.g. if you were within `contacts.details.item` then:
 ### `params`
 **Object**
 
-An param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
+A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
 
 Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
 * `$state.includes("contacts.detail", {id: 1}); // returns true`
@@ -471,7 +471,7 @@ Let's say the current active state was `"contacts.details.item.edit"` activated 
 ## `$state.is(stateOrName [, params])`
 Returns **Boolean**
 
-Similar to includes, but only checks for the full state name. If params is supplied then it will be tested for strict equality against the current active params object, so all params must match with none missing and no extras.
+Similar to includes, but only checks for the full state name. If `params` is supplied then it will be tested for strict equality against the current active params object, so all params must match with none missing and no extras.
 
 ### `stateOrName`
 **String** or **Object**
@@ -489,7 +489,7 @@ $state.is(contactDetailItemStateConfigObj); // returns true
 ### `params`
 **Object**
 
-An param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
+A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
 
 Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
 * `$state.includes("contacts.detail.item.edit", {id: 1, item: 'address'}); // returns true`
