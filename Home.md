@@ -76,7 +76,7 @@ $stateProvider.state('contacts', {
 ### Controllers
 You can assign a controller to your template. **Warning:** The controller will **not** be instantiated if template is not defined. 
 
-You set your controller like this:
+You set your `controller` like this:
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{title}}</h1>',
@@ -86,7 +86,7 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Or if you already have a controller defined on the module, like this:
+Or if you already have a `controller` defined on the module, like this:
 ```javascript
 $stateProvider.state('contacts', {
   template: ...,
@@ -94,11 +94,11 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Or for more advanced needs you can use the controllerProvider to dynamically return a controller function or string for you:
+Or for more advanced needs you can use the `controllerProvider` to dynamically return a controller function or string for you:
 ```javascript
 $stateProvider.state('contacts', {
   template: ...,
-  controller: function($stateParams) {
+  controllerProvider: function($stateParams) {
       var ctrlName = $stateParams.type + "Controller";
       return ctrlName;
   }
