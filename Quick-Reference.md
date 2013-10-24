@@ -376,7 +376,7 @@ You can also use relative state paths within `ui-sref`, just like the relative p
 
 ## `$state.go(to [, toParams] [, options])`
 
-Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
+Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current, notify: true }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
 
 ### `to`
 **String** Absolute State Name or Relative State Path
@@ -400,9 +400,10 @@ Any parameters that are not specified will be inherited from currently defined p
 **Object**
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *Boolean (default true)*, If `true` will update the url in the location bar.
+* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, false will not. If string "replace", will update url and also replace last history record.
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
+* `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
 
 ### Examples Diagram:
 
@@ -434,9 +435,10 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 If Boolean is passed, then `true` (default) will update the url in the location bar.
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *Boolean (default true)*, If `true` will update the url in the location bar.
+* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, false will not. If string "replace", will update url and also replace last history record.
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
+* `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
 
 ## `$state.includes(stateName [, params])`
 Returns **Boolean**
