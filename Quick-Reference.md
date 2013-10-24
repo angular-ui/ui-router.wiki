@@ -18,8 +18,8 @@
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
-* [includes()](Quick-Reference#stateincludesstatename)
-* [is()](Quick-Reference#stateisstateorname)
+* [includes()](Quick-Reference#stateincludesstatename--params)
+* [is()](Quick-Reference#stateisstateorname--params)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
 * [get()](Quick-Reference#stategetstatename) - *v0.2.0*
 * [current](Quick-Reference#statecurrent)
