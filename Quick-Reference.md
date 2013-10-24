@@ -364,6 +364,10 @@ Generated HTML (Html5Mode Off results in prepended '#'):
 </ul>
 ```
 
+**A note on relative ui-sref targets:**
+
+You can also use relative state paths within `ui-sref`, just like the relative paths passed to [`state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#examples-diagram). You just need to be aware that the path is relative to the state that the link lives in, in other words the state that loaded the template containing the link.
+
 ***
 
 # $state
