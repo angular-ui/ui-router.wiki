@@ -400,7 +400,7 @@ Any parameters that are not specified will be inherited from currently defined p
 **Object**
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, false will not. If string "replace", will update url and also replace last history record.
+* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, if `false` will not. If string `"replace"`, will update url and also replace last history record.
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
@@ -435,7 +435,7 @@ A map of the parameters that will be sent to the state, will populate [$statePar
 If Boolean is passed, then `true` (default) will update the url in the location bar.
 
 If Object is passed, object is an options hash. The following options are supported:
-* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, false will not. If string "replace", will update url and also replace last history record.
+* `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, if `false` will not. If string `"replace"`, will update url and also replace last history record.
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
