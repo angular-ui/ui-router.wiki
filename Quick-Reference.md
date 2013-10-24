@@ -452,11 +452,14 @@ A partial name to be searched for within the current state name. For example, if
 * about
 
 So, e.g. if you were within `contacts.details.item` then:
-* `$state.includes("contacts"); // returns true` 
-* `$state.includes("contacts.details"); // returns true` 
-* `$state.includes("contacts.details.item"); // returns true` 
-* `$state.includes("contacts.list"); // returns false` 
-* `$state.includes("about"); // returns false` 
+
+```javascript
+$state.includes("contacts"); // returns true
+$state.includes("contacts.details"); // returns true
+$state.includes("contacts.details.item"); // returns true
+$state.includes("contacts.list"); // returns false
+$state.includes("about"); // returns false
+```
 
 ### `params`
 **Object**
@@ -464,9 +467,12 @@ So, e.g. if you were within `contacts.details.item` then:
 A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
 
 Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
-* `$state.includes("contacts.detail", {id: 1}); // returns true`
-* `$state.includes("contacts.detail.item", {item:'address'}); // returns true`
-* `$state.includes("contacts", {bogus:'gnarly'}); // returns false`
+
+```javascript
+$state.includes("contacts.detail", {id: 1}); // returns true
+$state.includes("contacts.detail.item", {item:'address'}); // returns true
+$state.includes("contacts", {bogus:'gnarly'}); // returns false
+```
 
 ## `$state.is(stateOrName [, params])`
 Returns **Boolean**
@@ -492,8 +498,11 @@ $state.is(contactDetailItemStateConfigObj); // returns true
 A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
 
 Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
-* `$state.includes("contacts.detail.item.edit", {id: 1, item: 'address'}); // returns true`
-* Everything else returns `false`
+
+```javascript
+$state.includes("contacts.detail.item.edit", {id: 1, item: 'address'}); // returns true
+// Everything else returns `false`
+```
 
 ## `$state.href(stateOrName [, params] [, options])`
 Returns **String** Compiled URL
