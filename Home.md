@@ -103,6 +103,14 @@ $stateProvider.state('contacts', {
 })
 ```
 
+Or use controllerAs syntax if preferred:
+```javascript
+$stateProvider.state('contacts', {
+  template: ...,
+  controller: 'ContactsCtrl as contact'
+})
+```
+
 Or for more advanced needs you can use the `controllerProvider` to dynamically return a controller function or string for you:
 ```javascript
 $stateProvider.state('contacts', {
