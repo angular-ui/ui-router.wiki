@@ -300,6 +300,7 @@ function(event, unfoundState, fromState, fromParams){
     console.log(unfoundState.to); // "lazy.state"
     console.log(unfoundState.toParams); // {a:1, b:2}
     console.log(unfoundState.options); // {inherit:false} + default options
+    event.retry = true // set retry to true to attempt the transition once more
 })
 ```
 * **$stateChangeSuccess** - fired once the state transition is **complete**. 
