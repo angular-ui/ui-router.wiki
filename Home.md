@@ -200,7 +200,7 @@ $stateProvider.state('myState', {
       },
 
       // The controller waits for every one of the above items to be
-      // completely resolved before insantiation. For example, the
+      // completely resolved before instantiation. For example, the
       // controller will not instatiate until promiseObj's promise has 
       // been resolved. Then those objects are injected into the controller
       // and available for use.  
