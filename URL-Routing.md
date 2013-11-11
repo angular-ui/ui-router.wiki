@@ -1,6 +1,6 @@
 [[◄ Back (Multiple Named Views)|Multiple Named Views]] `      ` [[Next (The Components) ►|The Components]]
 
-Most states in your application will probably have a url associated with them. URL Routing was not an after thought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
+Most states in your application will probably have a url associated with them. URL Routing was not an afterthought to the state mechanics, but was figured into the design from the beginning (all while keeping states separate from url routing) 
 
 Here's how you set a basic url.
 ```javascript
