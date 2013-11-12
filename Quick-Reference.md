@@ -543,7 +543,7 @@ Returns **Object**
 #### Usages
 
 * `get(stateName)` - A method for retrieving the configuration object for any state, by passing the name as a string.
-* `get()` - Returns an array of all state config objects. 
+* `get()` - `v0.3.0` - Returns an array of all state config objects. 
 
 ### `stateName`
 **String**
