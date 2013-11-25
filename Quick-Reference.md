@@ -465,7 +465,7 @@ $state.includes("contacts.list"); // returns false
 $state.includes("about"); // returns false
 ```
 
-### `params` *(v0.3)*
+### `params` <small>*(v0.3)*</small>
 **Object**
 
 A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
@@ -496,7 +496,7 @@ $state.is(contactDetailItemStateConfigObj); // returns true
 // Everything else would return false
 ```
 
-### `params` *(v0.3)*
+### `params` <small>*(v0.3)*</small>
 **Object**
 
 A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
