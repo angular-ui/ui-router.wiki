@@ -569,8 +569,8 @@ angular.module("myApp").run(function ($rootScope, $state, $stateParams) {
 Now you can access state within a template:
 ```html
 <ul class="nav">
-    <li ng-class="{ 'active': $state.includes('contacts') }"><a href="#/contacts">Contacts</a></li>
-    <li ng-class="{ 'active': $state.includes('about') }"><a href="#/about">About</a></li>
+    <li ng-class="{ active: $state.includes('contacts') }"><a href="#/contacts">Contacts</a></li>
+    <li ng-class="{ active: $state.includes('about') }"><a href="#/about">About</a></li>
 </ul>
 ```
 
