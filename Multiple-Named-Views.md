@@ -25,13 +25,13 @@ The property keys on `views` should match your view names, like so:
 $stateProvider
   .state('report', {
     views: {
-      'filters': { ... templates, controllers, resolve, etc ... },
+      'filters': { ... templates and/or controllers ... },
       'tabledata': {},
       'graph': {},
     }
   })
 ```
-Then each view in `views` can set up its own templates, controllers, and resolve data.
+Then each view in `views` can set up its own templates (template, templateUrl, templateProvider) and controllers (controller, controllerProvider).
 ```javascript
 $stateProvider
   .state('report',{
