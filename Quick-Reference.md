@@ -126,7 +126,7 @@ Use the views property to set up multiple views. If you don't need multiple view
 
 `views` Object
 * keys - {string} name of ui-view
-* view config - {object} view configuration object can set up its own [templates](https://github.com/angular-ui/ui-router/wiki#the-simplest-form-of-state), [controllers](https://github.com/angular-ui/ui-router/wiki#controllers) and [resolve](https://github.com/angular-ui/ui-router/wiki#resolve) data.
+* view config - {object} view configuration object can set up its own [templates] and (https://github.com/angular-ui/ui-router/wiki#the-simplest-form-of-state) [controllers].
 
 [Learn more about multiple named views](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views)
 
@@ -170,14 +170,14 @@ Existing builder functions and current return values:
 * `url` - returns a [UrlMatcher](https://github.com/angular-ui/ui-router/wiki/URL-Routing#urlmatcherfactory-and-urlmatchers) or null.
 * `navigable` - returns closest ancestor state that has a URL (aka is navigable).
 * `params` - returns an array of state params that are ensured to be a super-set of parent's params.
-* `views` - returns a views object where each key is an absolute view name (i.e. "viewName@stateName") and each value is the config object (template, controller, resolve) for the view. Even when you don't use the `views` object explicitly on a state config, one is still created for you internally. So by decorating this builder function you have access to decorating `template` properties, `controller` properties and `resolve`.
+* `views` - returns a views object where each key is an absolute view name (i.e. "viewName@stateName") and each value is the config object (template, controller) for the view. Even when you don't use the `views` object explicitly on a state config, one is still created for you internally. So by decorating this builder function you have access to decorating `template` and `controller` properties.
 * `ownParams` - returns an array of params that belong to the state, not including any params defined by ancestor states.
 * `path` - returns the full path from the root down to this state. Needed for state activation.
 * `includes` - returns an object that includes every state that would pass a '$state.includes()' test.
 
 In addition, users can attach custom decorators, which will generate new properties within the state's internal definition. There is currently no clear use-case for this beyond accessing internal states (i.e. $state.$current), however, expect this to become increasingly relevant as we introduce additional meta-programming features.
 
-**Warning:** Decorators should not be interdependent because the order of execution of the builder functions in not determinable. Builder functions should only be dependent on the `state` definition object and `super` function.
+**Warning:** Decorators should not be interdependent because the order of execution of the builder functions in nondeterministic. Builder functions should only be dependent on the `state` definition object and `super` function.
 
 ### `decorator`
 **Function**
