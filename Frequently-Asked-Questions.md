@@ -197,23 +197,35 @@ How can I have my routes be activated when the url contains either a trailing sl
 Add this snippet to your module's config function. It creates a rule on $urlRouterProvider that maps all urls that are missing a trailing slash to the same url but with the trailing slash appended. 
 
 You'll need to specify all urls with a trailing slash if you use this method.
+
 ```javascript
-// Deal with missing trailing slash
-$urlRouterProvider.rule(function($injector, $location) {
-    var path = $location.path(), search = $location.search();
-    if (path[path.length-1] !== '/') {
-        if (search === {}) {
-            return path + '/';
-        } else {
-            var params = [];
-            angular.forEach(search, function(v, k){
-                params.push(k + '=' + v);
-            });
-            return path + '/?' + params.join('&');
-        }
-    }
-});  
+    $urlRouterProvider.rule(function($injector, $location) {
+      var path = $location.path()
+        // Note: misnomer. This returns a query object, not a search string
+        , search = $location.search()
+        , params
+        ;
+
+      // check to see if the path already ends in '/'
+      if (path[path.length - 1] === '/') {
+        return;
+      }
+
+      // If there was no search string / query params, return with a `/`
+      if (Object.keys(search).length === 0) {
+        return path + '/';
+      }
+
+      // Otherwise build the search string and return a `/?` prefix
+      params = [];
+      angular.forEach(search, function(v, k){
+        params.push(k + '=' + v);
+      });
+      return path + '/?' + params.join('&');
+    });
 ```
+
+**Note**: All routes in `app/scripts/app.js` must be redefined with trailing `/`. This means that routes such as `/things/:id` become `/things/:id/` as well.
 
 ## Issue: My assets and templates are not loading
 
