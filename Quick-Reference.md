@@ -14,7 +14,8 @@
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
 * [ui-sref](Quick-Reference#ui-sref) - *v0.2.0*
-  
+* [ui-sref-active](Quick-Reference#ui-sref-active) - *v0.3.0*
+
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
@@ -369,6 +370,43 @@ Generated HTML (Html5Mode Off results in prepended '#'):
 **A note on relative ui-sref targets:**
 
 You can also use relative state paths within `ui-sref`, just like the relative paths passed to [`state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#examples-diagram). You just need to be aware that the path is relative to the state that the link lives in, in other words the state that loaded the template containing the link.
+
+***
+
+## ui-sref-active
+
+A directive working alongside [ui-sref](Quick-Reference#ui-sref) to add classes to an element when the related `ui-sref` directive's state is active, and removing them when it is inactive. The primary use-case is to simplify the special appearance of navigation menus relying on ui-sref, by having the "active" state's menu button appear different, distinguishing it from the inactive menu items.
+
+Usage:
+* `ui-sref-active='class1 class2 class3'` - classes "class1", "class2", and "class3" are each added to the directive element when the related `ui-sref`'s state is active, and removed when it is inactive.
+
+**example**
+
+Given the following template,
+
+```html
+<ul>
+  <li ui-sref-active="active" class="item">
+    <a href ui-sref="app.user({user: 'bilbobaggins'})">@bilbobaggins</a>
+  </li>
+  <!-- ... -->
+</ul>
+```
+
+when the app state is "app.user", and contains the state parameter "user" with value "bilbobaggins",
+the resulting HTML will appear as
+
+```html
+<ul>
+  <li ui-sref-active="active" class="item active">
+    <a ui-sref="app.user({user: 'bilbobaggins'})" href="/users/bilbobaggins">@bilbobaggins</a>
+  </li>
+  <!-- ... -->
+</ul>
+```
+
+The class name is interpolated once during the directives link time (any further changes to the interpolated
+value are ignored). Multiple classes may be specified in a space-separated format.
 
 ***
 
