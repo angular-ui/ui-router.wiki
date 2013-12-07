@@ -371,16 +371,14 @@ Generated HTML (Html5Mode Off results in prepended '#'):
 
 You can also use relative state paths within `ui-sref`, just like the relative paths passed to [`state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#examples-diagram). You just need to be aware that the path is relative to the state that the link lives in, in other words the state that loaded the template containing the link.
 
-***
-
-## ui-sref-active
+## ui-sref-active `v0.3.0`
 
 A directive working alongside [ui-sref](Quick-Reference#ui-sref) to add classes to an element when the related `ui-sref` directive's state is active, and removing them when it is inactive. The primary use-case is to simplify the special appearance of navigation menus relying on ui-sref, by having the "active" state's menu button appear different, distinguishing it from the inactive menu items.
 
 Usage:
 * `ui-sref-active='class1 class2 class3'` - classes "class1", "class2", and "class3" are each added to the directive element when the related `ui-sref`'s state is active, and removed when it is inactive.
 
-**example**
+**Example:**
 
 Given the following template,
 
