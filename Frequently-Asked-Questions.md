@@ -8,7 +8,8 @@
 * [How to: Set up a default/index child state](Frequently-Asked-Questions#how-to-set-up-a-defaultindex-child-state)
 * [How to: Use require.js with ui-router](Frequently-Asked-Questions#how-to-use-requirejs-with-ui-router)
 * [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
-* [How to: Make trailing slash optional](Frequently-Asked-Questions#how-to-make-a-trailing-slash-optional-for-all-routes)
+* [How to: Make trailing slash optional](#how-to-make-a-trailing-slash-optional-for-all-routes)
+* [How to: Create rules to prevent access to a state](Frequently-Asked-Questions#how-to-create-rules-to-prevent-access-to-a-state)
 
 
 **Popular Issues:**
@@ -226,6 +227,34 @@ You'll need to specify all urls with a trailing slash if you use this method.
 ```
 
 **Note**: All routes in `app/scripts/app.js` must be redefined with trailing `/`. This means that routes such as `/things/:id` become `/things/:id/` as well.
+
+## How to: Create rules to prevent access to a state
+
+How can I have my states guarded by some logic that determines if a user is allowed to access that state? What if I also want to redirect them based on that logic?
+
+Example: Uses the `data` object on the state config to define a rule function that will run logic against the user (here using an example service called $currentUser). The `$stateChangeStart` handler catches all state transition and performs this rule check before allowing the transition, potentially blocking it and/or redirecting to a different state.
+
+```javascript
+app.config(function($stateProvider) {
+  $stateProvider.state('privatePage', {
+    data: {
+      rule: function(user) {
+        // ...
+      }
+  });
+});
+app.run(function($rootScope, $state, $currentUser) {
+  $rootScope.$on('$stateChangeStart', function(e, to) {
+    if (!angular.isFunction(to.data.rule)) return;
+    var result = to.data.rule($currentUser);
+
+    if (result && result.to) {
+      e.preventDefault();
+      $state.transitionTo(to, result.params);
+    }
+  });
+});
+```
 
 ## Issue: My assets and templates are not loading
 
