@@ -19,6 +19,7 @@
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
+* [reload()](Quick-Reference#statereload)
 * [includes()](Quick-Reference#stateincludesstatename--params)
 * [is()](Quick-Reference#stateisstateorname--params)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
@@ -411,6 +412,7 @@ value are ignored). Multiple classes may be specified in a space-separated forma
 # $state
 
 ## `$state.go(to [, toParams] [, options])`
+Returns a **Promise** representing the state of the transition.
 
 Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current, notify: true }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
 
@@ -440,6 +442,7 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
+* `reload` *Boolean (default false)*, If `true` will force transition even if the state or params have not changed, aka a reload of the same state.
 
 ### Examples Diagram:
 
@@ -452,6 +455,7 @@ If Object is passed, object is an options hash. The following options are suppor
 ![Go Examples](https://raw.github.com/wiki/angular-ui/ui-router/StateGoExamples.png)
 
 ## `$state.transitionTo(to, toParams [, options])`
+Returns a **Promise** representing the state of the transition.
 
 Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) is recommended in most situations.
 
@@ -475,6 +479,16 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
+* `reload` *Boolean (default false)*, If `true` will force transition even if the state or params have not changed, aka a reload of the same state.
+
+
+## `$state.reload()`
+Returns **null**
+
+A method that force reloads the current state. All resolves are re-resolved, events are not re-fired, and controllers reinstantiated (bug with controllers reinstantiating right now, fixing soon). 
+
+This is just an alias for `$state.transitionTo($state.current, $stateParams, { reload: true, inherit: false, notify: false });`
+
 
 ## `$state.includes(stateName [, params])`
 Returns **Boolean**
