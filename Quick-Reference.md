@@ -469,12 +469,10 @@ The name of the state that will be transitioned to.
 
 A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
 
-### `updateLocation` or `options`
-**Boolean** or **Object**
+### `options`
+**Object**
 
-If Boolean is passed, then `true` (default) will update the url in the location bar.
-
-If Object is passed, object is an options hash. The following options are supported:
+Object is an options hash. The following options are supported:
 * `location` *Boolean or "replace" (default true)*, If `true` will update the url in the location bar, if `false` will not. If string `"replace"`, will update url and also replace last history record.
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
