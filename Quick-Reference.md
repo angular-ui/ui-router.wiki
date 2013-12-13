@@ -19,7 +19,7 @@
 #### [$state](Quick-Reference#state-1)
 * [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
 * [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
-* [reload()](Quick-Reference#statereload)
+* [reload()](Quick-Reference#statereload)- *v0.2.5*
 * [includes()](Quick-Reference#stateincludesstatename--params)
 * [is()](Quick-Reference#stateisstateorname--params)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
@@ -487,7 +487,12 @@ Returns **null**
 
 A method that force reloads the current state. All resolves are re-resolved, events are not re-fired, and controllers reinstantiated (bug with controllers reinstantiating right now, fixing soon). 
 
-This is just an alias for `$state.transitionTo($state.current, $stateParams, { reload: true, inherit: false, notify: false });`
+This is just an alias for:
+```javascript
+$state.transitionTo($state.current, $stateParams, { 
+      reload: true, inherit: false, notify: false 
+    });
+```
 
 
 ## `$state.includes(stateName [, params])`
