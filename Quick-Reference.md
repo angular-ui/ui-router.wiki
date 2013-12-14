@@ -24,10 +24,10 @@
 * [is()](Quick-Reference#stateisstateorname--params)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
 * [get()](Quick-Reference#stategetstatename) - *v0.2.0*
-* [current](#statecurrent)
+* [current](Quick-Reference#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
-#### [$urlRouter](#urlrouter-1)
+#### [$urlRouter](Quick-Reference#urlrouter-1)
 * [sync()](Quick-Reference#urlroutersync) - *v0.2.5*
 
 #### [$stateParams](Quick-Reference#stateparams-1)
