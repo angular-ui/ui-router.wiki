@@ -27,7 +27,7 @@
 * [current](#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
 
-#### [$urlRouter](#urlrouter)
+#### [$urlRouter](#urlrouter-1)
 * [sync()](Quick-Reference#urlroutersync) - *v0.2.5*
 
 #### [$stateParams](Quick-Reference#stateparams-1)
