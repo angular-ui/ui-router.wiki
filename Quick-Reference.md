@@ -33,8 +33,8 @@
 #### [$stateParams](Quick-Reference#stateparams-1)
 
 #### [Filters](Quick-Reference#filters-1)
-* [isState](Quick-Reference#isstate-1)
-* [includedByState](Quick-Reference#includedbystate-1)
+* [isState](Quick-Reference#isstate) - *v0.2.5*
+* [includedByState](Quick-Reference#includedbystate) - *v0.2.5*
 
 #### [Events](Quick-Reference#events-1)
 
@@ -671,11 +671,11 @@ A service that is populated by the current state's parameters. Useful for inject
 
 # Filters
 
-## isState
+## `isState`
 
 `"stateName" | isState` - Translates to `$state.is("stateName")`
 
-## includedByState
+## `includedByState`
 
 `"stateName" | includedByState` - Translates to `$state.includes("stateName")`
 
