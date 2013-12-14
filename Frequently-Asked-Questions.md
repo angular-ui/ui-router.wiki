@@ -10,6 +10,7 @@
 * [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
 * [How to: Make trailing slash optional](#how-to-make-a-trailing-slash-optional-for-all-routes)
 * [How to: Create rules to prevent access to a state](Frequently-Asked-Questions#how-to-create-rules-to-prevent-access-to-a-state)
+* [How to: Prevent to prevent nested ui-sref objects from all firing/triggering](Frequently-Asked-Questions#how-to-create-rules-to-prevent-access-to-a-state)
 
 
 **Popular Issues:**
@@ -254,6 +255,15 @@ app.run(function($rootScope, $state, $currentUser) {
     }
   });
 });
+```
+
+## How to: Prevent to prevent nested ui-sref objects from all firing/triggering
+
+In some cases you'll want to nest elements that both (or more) contain a ui-sref attribute. If you click the deepest nested element it will trigger all the ui-srefs by default. To stop propogation do the following:
+```html
+    <div ui-sref="root.child" ng-click="$event.stopPropagation()">
+        Child-detail
+    </div>
 ```
 
 ## Issue: My assets and templates are not loading
