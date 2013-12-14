@@ -32,6 +32,10 @@
 
 #### [$stateParams](Quick-Reference#stateparams-1)
 
+#### [Filters](Quick-Reference#filters-1)
+* [isState](Quick-Reference#isstate-1)
+* [includedByState](Quick-Reference#includedbystate-1)
+
 #### [Events](Quick-Reference#events-1)
 
 #### ANYTHING MISSING? Please add it to this list to be documented.
@@ -662,6 +666,18 @@ angular.module('app', ['ui.router']);
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
+
+***
+
+# Filters
+
+## isState
+
+`"stateName" | isState` - Translates to `$state.is("stateName")`
+
+## includedByState
+
+`"stateName" | includedByState` - Translates to `$state.includes("stateName")`
 
 ***
 
