@@ -17,6 +17,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 
 
 **Popular Issues:**
+* [Issue: My templates are not appearing / loading / showing](#issue-my-templates-are-not-appearing--loading--showing)
 * [Issue: My assets and templates are not loading](Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
 * [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
 
@@ -268,6 +269,12 @@ In some cases you'll want to nest elements that both (or more) contain a ui-sref
         Child-detail
     </div>
 ```
+
+## Issue: My templates are not appearing / loading / showing
+
+It is *very* common to forget to place a `<ui-view/>` in the parent state's template. If you are not using the more advanced `views` property than a template will always, by default, attempt to populate the ui-view in the parent state (for root states, this means index.html).
+
+Often its easy to remember to put the `<ui-view/>` in index.html but then when you start creating your template partials and declaring nested states, you will forget that your partials also need a `<ui-view/>` too if they will be loading a template from a child state.
 
 ## Issue: My assets and templates are not loading
 
