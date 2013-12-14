@@ -17,7 +17,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 
 
 **Popular Issues:**
-* [Issue: My templates are not appearing / loading / showing](#issue-my-templates-are-not-appearing--loading--showing)
+* [Issue: My templates are not appearing / loading / showing](Frequently-Asked-Questions#issue-my-templates-are-not-appearing--loading--showing)
 * [Issue: My assets and templates are not loading](Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
 * [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
 
