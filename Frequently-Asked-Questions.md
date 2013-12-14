@@ -10,7 +10,7 @@
 * [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
 * [How to: Make trailing slash optional](#how-to-make-a-trailing-slash-optional-for-all-routes)
 * [How to: Create rules to prevent access to a state](Frequently-Asked-Questions#how-to-create-rules-to-prevent-access-to-a-state)
-* [How to: Prevent nested ui-sref objects from all firing/triggering](Frequently-Asked-Questions#how-to-prevent-to-prevent-nested-ui-sref-objects-from-all-firingtriggering)
+* [How to: Prevent nested ui-sref objects from all firing/triggering](Frequently-Asked-Questions#how-to-prevent-nested-ui-sref-objects-from-all-firingtriggering)
 
 
 **Popular Issues:**
