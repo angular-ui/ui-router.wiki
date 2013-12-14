@@ -1,6 +1,9 @@
 ### Table of Contents:
 
 **How Tos:**
+
+How Tos are solutions to common problems. They aren't necessarily the only solution to the problem but typically stemmed from a discussion in an issues thread, where we didn't want to add a new feature but realized it may not be clear how to achieve a certain functionality.
+
 * [How to: Configure ui-router from multiple modules](Frequently-Asked-Questions#how-to-configure-ui-router-from-multiple-modules)
 * [How to: Open a dialog/modal at a certain state](Frequently-Asked-Questions#how-to-open-a-dialogmodal-at-a-certain-state)
 * [How to: Animate ui-view with ng-animate](Frequently-Asked-Questions#how-to-animate-ui-view-with-ng-animate)
