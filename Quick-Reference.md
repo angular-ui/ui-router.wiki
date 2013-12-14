@@ -24,8 +24,11 @@
 * [is()](Quick-Reference#stateisstateorname--params)
 * [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
 * [get()](Quick-Reference#stategetstatename) - *v0.2.0*
-* [current](Quick-Reference#statecurrent)
+* [current](#statecurrent)
 * [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
+
+#### [$urlRouter](#urlrouter)
+* [sync()](Quick-Reference#urlroutersync) - *v0.2.5*
 
 #### [$stateParams](Quick-Reference#stateparams-1)
 
@@ -627,6 +630,29 @@ Now you can access state within a template:
     <li ng-class="{ active: $state.includes('contacts') }"><a href="#/contacts">Contacts</a></li>
     <li ng-class="{ active: $state.includes('about') }"><a href="#/about">About</a></li>
 </ul>
+```
+
+***
+
+# $urlRouter
+
+## `$urlRouter.sync()`
+Returns **null**.
+
+Triggers an update; the same update that happens when the address bar url changes, aka $locationChangeSuccess. This method is useful when you need to use `preventDefault()` on the `$locationChangeSuccess` event, perform some custom logic (route protection, auth, config, redirection, etc) and then finally proceed with the transition by calling `$urlRouter.sync()`. 
+
+```javascript
+angular.module('app', ['ui.router']);
+  .run(function($rootScope, $urlRouter) {
+    $rootScope.$on('$locationChangeSuccess', function(evt) {
+      // Halt state change from even starting
+      evt.preventDefault();
+      // Perform custom logic
+      var meetsRequirement = /* ... */
+      // Continue with the update and state transition if logic allows
+      if (meetsRequirement) $urlRouter.sync();
+    });
+  });
 ```
 
 ***
