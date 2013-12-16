@@ -277,12 +277,12 @@ All these events are fired at the `$rootScope` level.
 
 * **$stateChangeStart** - fired when the transition **begins**.
 ```javascript
-$scope.$on('$stateChangeStart', 
+$rootScope.$on('$stateChangeStart', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
 **Note:** Use event.preventDefault() to prevent the transition from happening.
 ```javascript
-$scope.$on('$stateChangeStart', 
+$rootScope.$on('$stateChangeStart', 
 function(event, toState, toParams, fromState, fromParams){ 
     event.preventDefault(); 
     // transitionTo() promise will be rejected with 
@@ -304,12 +304,12 @@ function(event, unfoundState, fromState, fromParams){
 ```
 * **$stateChangeSuccess** - fired once the state transition is **complete**. 
 ```javascript
-$scope.$on('$stateChangeSuccess', 
+$rootScope.$on('$stateChangeSuccess', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
 * **$stateChangeError** - fired when an **error occurs** during transition.
 ```javascript
-$scope.$on('$stateChangeError', 
+$rootScope.$on('$stateChangeError', 
 function(event, toState, toParams, fromState, fromParams, error){ ... })
 ```
 
