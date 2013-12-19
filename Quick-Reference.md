@@ -665,6 +665,8 @@ angular.module('app', ['ui.router']);
 
 A service that is populated by the current state's parameters. Useful for injecting into your own controllers or services to access the parameters. It will have one key per url parameter.
 
+**Note:** it must be injected into a controller directly attached to the desired state
+
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
 
 ***
