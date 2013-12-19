@@ -255,7 +255,9 @@ app.run(function($rootScope, $state, $currentUser) {
 
     if (result && result.to) {
       e.preventDefault();
-      $state.transitionTo(to, result.params);
+      // Optionally set option.notify to false if you don't want 
+      // to retrigger another $stateChangeStart event
+      $state.go(to, result.params, {notify: false});
     }
   });
 });
