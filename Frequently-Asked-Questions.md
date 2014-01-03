@@ -20,6 +20,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 * [Issue: My templates are not appearing / loading / showing](Frequently-Asked-Questions#issue-my-templates-are-not-appearing--loading--showing)
 * [Issue: My assets and templates are not loading](Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
 * [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
+* [Issue: JavaScript errors don't throw within resolve functions](Frequently-Asked-Questions#issue-javascript-errors-dont-throw-within-resolve-functions)
 
 ***
 
@@ -333,3 +334,11 @@ Other Resources:
 ## Issue: Problems when using ng-view alongside ui-view
 
 Don't do that.
+
+## Issue: JavaScript errors don't throw within `resolve` functions
+
+If you are having issues where a trivial error wasn't being caught because it was happening within the resolve function of a state, this is actually the intended behavior of promises per the [spec](http://wiki.commonjs.org/wiki/Promises/A). 
+
+>If the callback throws an error, the returned promise will be moved to failed state.
+
+The promise is rejected with the error. Additionally the [$stateChangeError](https://github.com/angular-ui/ui-router/wiki#state-change-events) event is triggered. It's very important to always set up your $stateChangeError handler early in the project to avoid headaches.
