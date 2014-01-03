@@ -307,7 +307,7 @@ function(event, unfoundState, fromState, fromParams){
 $rootScope.$on('$stateChangeSuccess', 
 function(event, toState, toParams, fromState, fromParams){ ... })
 ```
-* **$stateChangeError** - fired when an **error occurs** during transition.
+* **$stateChangeError** - fired when an **error occurs** during transition. It's important to note that if you have any errors in your `resolve` functions (javascript errors, non-existent services, etc) they will not throw traditionally. You must listen for this $stateChangeError event to catch ALL errors.
 ```javascript
 $rootScope.$on('$stateChangeError', 
 function(event, toState, toParams, fromState, fromParams, error){ ... })
