@@ -33,8 +33,8 @@
 #### [$stateParams](Quick-Reference#stateparams-1)
 
 #### [Filters](Quick-Reference#filters-1)
-* [isState](Quick-Reference#isstate) - *v0.2.5*
-* [includedByState](Quick-Reference#includedbystate) - *v0.2.5*
+* [isState](Quick-Reference#isstate) - *(v0.3)*
+* [includedByState](Quick-Reference#includedbystate) - *(v0.3)*
 
 #### [Events](Quick-Reference#events-1)
 
@@ -672,7 +672,7 @@ A service that is populated by the current state's parameters. Useful for inject
 ***
 
 # Filters
-
+Handy filters to use together with other angular.js directives (`ng-class`, `ng-if`.. and so on).
 ## `isState`
 
 `"stateName" | isState` - Translates to `$state.is("stateName")`
