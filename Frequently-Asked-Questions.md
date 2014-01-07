@@ -80,7 +80,40 @@ $stateProvider.state("items.add", {
 
 How do I add animation effects to the ui-view templates that are loaded?
 
-Make sure you are using the latest unstable version of Angular (1.1.5 as of writing this, 1.1.4 had a totally different syntax that won't work with this example).
+> #### Please note that animation support for angular 1.2.* new syntax is still in development. 
+> There is a dedicated branch called `angular-1.2` that is a work in progress (as of 1/6/2014). That means if you need animation support you'll have to use the release file from THAT branch and will be missing features that may have been added to `master` after the creation of the `angular-1.2` branch. If you need all the features of `master` *and* `angular-1.2` you'll have to `git merge` them and do a `grunt:build`.
+>
+> Looks like the `angular-1.2` branch is gone... I'll update docs when I figure out where it went... :/
+
+#### Angular 1.2+ animation syntax
+
+**HTML**
+```html
+<div ui-view class="ngPartialSlideReveal"></div>
+```
+
+**CSS**
+```css
+.ngPartialSlideReveal.ng-enter {
+  -webkit-transition: 0.5s linear all;
+  -moz-transition: 0.5s linear all;
+  -o-transition: 0.5s linear all;
+  transition: 0.5s linear all;
+  opacity: 0.5;
+  position: relative;
+  opacity: 0;
+  top: 10px;
+}
+
+.ngPartialSlideReveal.ng-enter-active {
+  top: 0;
+  opacity: 1;
+}
+```
+
+#### Angular 1.1.5 animation syntax (using ng-animate directive)
+
+Make sure you are using the 1.1.5 version of Angular. It's not the newest angular but this is for devs who may be stuck with that version (Note: 1.1.4 had a totally different syntax that won't work with this example).
 
 Add `ng-animate="'view'"` to your ui-view:
 ```html
@@ -89,10 +122,7 @@ Add `ng-animate="'view'"` to your ui-view:
 
 The animation class doesn't have to be "view" that's just an example. Then create a view-enter, view-enter-active, view-leave, and view-leave-active class styles in your css.  The "-enter" class will be used to set up the animations and the "-enter-active" will be used as the end point of the animation.
 
-#### Demos
-
- * http://plnkr.co/edit/EmNvz8?p=preview
- * http://jsfiddle.net/ST6bZ/
+**Plunkr:** http://plnkr.co/edit/EmNvz8?p=preview
 
 ## How to: Configure your server to work with html5Mode
 
