@@ -153,6 +153,19 @@ When you have html5Mode enabled, the `#` character will no longer be used in you
 </VirtualHost>
 ```
 
+**Nginx Rewrites**
+```nginx
+server {
+    server_name my-app;
+
+    root /path/to/app;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
 **Express Rewrites**
 
 ```javascript
