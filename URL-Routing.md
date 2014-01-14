@@ -129,22 +129,9 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 { id:'123', type:'default', repeat:'0', from:'there', to:'here' }
 ```
 
-#### Two Important `$stateParams` Gotchas
+#### Important `$stateParams` Gotcha
 
-1. The `$stateParams` object is only populated after the state is activated and *all* dependencies are resolved. This means you won't have access to it in state `resolve` functions. Use `$state.current.params` instead.
-```javascript
-$stateProvider.state('contacts.detail', {  
-   resolve: { 
-      someResolve: function($state){ 
-         //*** We cannot use $stateParams here, the service is not ready ***//
-         //*** Use $state.current.params instead ***//
-         return $state.current.params.contactId + "!" 
-      }; 
-   },
-   // ...
-})
-```
-2. In state controllers, the `$stateParams` object will only contain the params that were registered with that state. So you will not see params registered on other states, including ancestors.
+In state controllers, the `$stateParams` object will only contain the params that were registered with that state. So you will not see params registered on other states, including ancestors.
 ```javascript
 $stateProvider.state('contacts.detail', {
    url: '/contacts/:contactId',   
