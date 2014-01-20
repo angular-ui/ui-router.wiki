@@ -211,11 +211,16 @@ Parameters:
 * `handler` **Function** A function that takes in the $injector and $location services as arguments. You are responsible for returning a valid path as a string.
 
 ```javascript
-app.config(function($urlRouterProvider){
-    // Here's an example of how you might allow case insensitive urls
-    $urlRouterProvider.rule(function ($injector, $location) {
+app.config(function ($urlRouterProvider) {
+   // Here's an example of how you might allow case insensitive urls
+   $urlRouterProvider.rule(function ($injector, $location) {
+       //what this function returns will be set as the $location.url
         var path = $location.path(), normalized = path.toLowerCase();
-        if (path != normalized) return normalized;
+        if (path != normalized) {
+            //instead of returning a new url string, I'll just change the $location.path directly so I don't have to worry about constructing a new url string and so a new state change is not triggered
+            $location.replace().path(normalized);
+        }
+        // because we've returned nothing, no state change occurs
     });
 })
 ```
