@@ -80,36 +80,61 @@ $stateProvider.state("items.add", {
 
 How do I add animation effects to the ui-view templates that are loaded?
 
-> #### Please note that animation support for angular 1.2.* new syntax is still in development. 
-> There is a dedicated branch called `angular-1.2` that is a work in progress (as of 1/6/2014). That means if you need animation support you'll have to use the release file from THAT branch and will be missing features that may have been added to `master` after the creation of the `angular-1.2` branch. If you need all the features of `master` *and* `angular-1.2` you'll have to `git merge` them and do a `grunt:build`.
->
-> Looks like the `angular-1.2` branch is gone... I'll update docs when I figure out where it went... :/
-
 #### Angular 1.2+ animation syntax
+
+This is just one example of how you can do it. I had to set the ui-view container to be position relative as well as set the ui-view to be position absolute to obtain the effect I wanted, but those are not required depending on the effect you are trying to achieve.
 
 **HTML**
 ```html
-<div ui-view class="ngPartialSlideReveal"></div>
+<div class="row">
+   <div class="span12 ui-view-container">
+      <div class="well" ui-view></div>        
+   </div>
+</div> 
 ```
 
 **CSS**
 ```css
-.ngPartialSlideReveal.ng-enter {
-  -webkit-transition: 0.5s linear all;
-  -moz-transition: 0.5s linear all;
-  -o-transition: 0.5s linear all;
-  transition: 0.5s linear all;
-  opacity: 0.5;
-  position: relative;
-  opacity: 0;
-  top: 10px;
+[ui-view].ng-enter, [ui-view].ng-leave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  -webkit-transition:all .5s ease-in-out;
+	-moz-transition:all .5s ease-in-out;
+	-o-transition:all .5s ease-in-out;
+	transition:all .5s ease-in-out;
 }
 
-.ngPartialSlideReveal.ng-enter-active {
-  top: 0;
+[ui-view].ng-enter {
+  opacity: 0;
+  -webkit-transform:scale3d(0.5, 0.5, 0.5);
+  -moz-transform:scale3d(0.5, 0.5, 0.5);
+  transform:scale3d(0.5, 0.5, 0.5);
+}
+
+[ui-view].ng-enter-active {
   opacity: 1;
+  -webkit-transform:scale3d(1, 1, 1);
+  -moz-transform:scale3d(1, 1, 1);
+  transform:scale3d(1, 1, 1);
+}
+
+[ui-view].ng-leave {
+  opacity: 1; 
+  -webkit-transform:translate3d(0, 0, 0);
+  -moz-transform:translate3d(0, 0, 0);
+  transform:translate3d(0, 0, 0);
+}
+
+[ui-view].ng-leave-active {
+  opacity: 0;
+  -webkit-transform:translate3d(100px, 0, 0);
+  -moz-transform:translate3d(100px, 0, 0);
+  transform:translate3d(100px, 0, 0);
 }
 ```
+
+**Plunkr:** http://plnkr.co/edit/NsZhDL?p=preview
 
 #### Angular 1.1.5 animation syntax (using ng-animate directive)
 
