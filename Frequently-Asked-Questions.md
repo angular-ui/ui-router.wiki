@@ -84,6 +84,8 @@ How do I add animation effects to the ui-view templates that are loaded?
 
 This is just one example of how you can do it. I had to set the ui-view container to be position relative as well as set the ui-view to be position absolute to obtain the effect I wanted, but those are not required depending on the effect you are trying to achieve.
 
+**Plunkr:** http://plnkr.co/edit/NsZhDL?p=preview
+
 **HTML**
 ```html
 <div class="row">
@@ -134,11 +136,12 @@ This is just one example of how you can do it. I had to set the ui-view containe
 }
 ```
 
-**Plunkr:** http://plnkr.co/edit/NsZhDL?p=preview
 
 #### Angular 1.1.5 animation syntax (using ng-animate directive)
 
 Make sure you are using the 1.1.5 version of Angular. It's not the newest angular but this is for devs who may be stuck with that version (Note: 1.1.4 had a totally different syntax that won't work with this example).
+
+**Plunkr:** http://plnkr.co/edit/EmNvz8?p=preview
 
 Add `ng-animate="'view'"` to your ui-view:
 ```html
@@ -146,8 +149,6 @@ Add `ng-animate="'view'"` to your ui-view:
 ```
 
 The animation class doesn't have to be "view" that's just an example. Then create a view-enter, view-enter-active, view-leave, and view-leave-active class styles in your css.  The "-enter" class will be used to set up the animations and the "-enter-active" will be used as the end point of the animation.
-
-**Plunkr:** http://plnkr.co/edit/EmNvz8?p=preview
 
 ## How to: Configure your server to work with html5Mode
 
