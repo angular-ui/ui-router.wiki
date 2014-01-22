@@ -141,6 +141,10 @@ $stateProvider.state('parent', {
       }
 ```
 
+**NOTE**: 
+ - The `resolve` keyword MUST be relative to `state` not `views`
+ - The `resolve` keys MUST be injected intro child states if you want to wait for them to be resolved
+
 #### Inherited Custom Data
 Child states will inherit data properties from parent state(s), which they can overwrite. 
 
