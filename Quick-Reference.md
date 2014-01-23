@@ -33,6 +33,8 @@
 
 #### [$stateParams](Quick-Reference#stateparams-1)
 
+#### [$uiViewScroll](Quick-Reference#uiviewscroll-1)
+
 #### [Filters](Quick-Reference#filters-1)
 * [isState](Quick-Reference#isstate) - *(v0.3)*
 * [includedByState](Quick-Reference#includedbystate) - *(v0.3)*
@@ -340,7 +342,9 @@ $stateProvider.state("home", {
 
 ## autoscroll
 
-An attribute directive used on the `ui-view` element directive. It allows you to set the scroll behavior of the browser window when a view is populated.
+An attribute directive used on the `ui-view` element directive. It allows you to set the scroll behavior of the browser window when a view is populated. By default, `$anchorScroll` is overridden by ui-router's custom scroll service, `$uiViewScroll`. This custom service let's you scroll ui-view elements into view when they are populated during a state activation. 
+
+*Note: To revert back to old `$anchorScroll` functionality, call `$uiViewScrollProvider.useAnchorScroll()`.*
 
 Usage:
 * `<ui-view autoscroll[='expression']/>` - Add `autoscroll` attr to `ui-view` element. Optionally use an expression to determine if the scroll is on or off. 
@@ -694,6 +698,17 @@ A service that is populated by the current state's parameters. Useful for inject
 **Note:** it must be injected into a controller directly attached to the desired state
 
 [Learn more about $stateParams](https://github.com/angular-ui/ui-router/wiki/URL-Routing#stateparams-service)
+
+***
+
+# $uiViewScroll
+
+A small service that handles the scrolling behind the scenes for the [`autoscroll`](Quick-Reference#autoscroll) attribute directive. You can also use it if you'd like.
+
+When called with a jqLite element, it scrolls the element into view (after a `$timeout` so the DOM has time to refresh). If you prefer to rely on `$anchorScroll` to scroll the view to the anchor, this can be enabled by calling `$uiViewScrollProvider.useAnchorScroll()`.
+
+Usage:
+* `$uiViewScroll(elem)` - will scroll `elem` into view
 
 ***
 
