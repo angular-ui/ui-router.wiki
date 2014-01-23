@@ -13,6 +13,7 @@
 
 #### [Directives](Quick-Reference#directives)
 * [ui-view](Quick-Reference#ui-view)
+* [autoscroll](Quick-Reference#autoscroll)
 * [ui-sref](Quick-Reference#ui-sref) - *v0.2.0*
 * [ui-sref-active](Quick-Reference#ui-sref-active) - *v0.2.6*
 
