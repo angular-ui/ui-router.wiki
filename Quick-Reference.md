@@ -337,6 +337,31 @@ $stateProvider.state("home", {
 })
 ```
 
+## autoscroll
+
+An attribute directive used on the `ui-view` element directive. It allows you to set the scroll behavior of the browser window when a view is populated.
+
+Usage:
+* `<ui-view autoscroll[='expression']/>` - Add `autoscroll` attr to `ui-view` element. Optionally use an expression to determine if the scroll is on or off. 
+
+**Examples:**
+
+```html
+<!-- If autoscroll unspecified, then scroll ui-view into view 
+    (Note: this default behavior is under review and may be reversed) -->
+<ui-view/>
+
+<!-- If autoscroll present with no expression,
+     then scroll ui-view into view -->
+<ui-view autoscroll/>
+
+<!-- If autoscroll present with valid expression,
+     then scroll ui-view into view if expression evaluates to true -->
+<ui-view autoscroll='true'/>
+<ui-view autoscroll='false'/>
+<ui-view autoscroll='scopeVariable'/>
+```
+
 ## ui-sref
 
 A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
