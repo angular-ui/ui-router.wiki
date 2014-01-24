@@ -1,45 +1,45 @@
-#### [Module Configuration](Quick-Reference#configure-your-states-in-your-modules-config-method)
+#### [Module Configuration](#wiki-configure-your-states-in-your-modules-config-method)
 
-#### [$stateProvider](Quick-Reference#stateprovider-1)
-* [state()](Quick-Reference#stateproviderstatestatename-stateconfig)
-  * [stateName](Quick-Reference#statename)
-  * [stateConfig](Quick-Reference#stateconfig)
-* [decorator()](Quick-Reference#spdecoratorname--decorator)
+#### [$stateProvider](#wiki-stateprovider-1)
+* [state()](#wiki-stateproviderstatestatename-stateconfig)
+  * [stateName](#wiki-statename)
+  * [stateConfig](#wiki-stateconfig)
+* [decorator()](#wiki-spdecoratorname--decorator)
 
-#### [$urlRouterProvider](Quick-Reference#urlrouterprovider-1)
-* [when()](Quick-Reference#urlrouterproviderwhenwhenpath-topath)
-* [otherwise()](Quick-Reference#urlrouterproviderotherwisepath)
-* [rule()](Quick-Reference#urlrouterproviderrulehandler)
+#### [$urlRouterProvider](#wiki-urlrouterprovider-1)
+* [when()](#wiki-urlrouterproviderwhenwhenpath-topath)
+* [otherwise()](#wiki-urlrouterproviderotherwisepath)
+* [rule()](#wiki-urlrouterproviderrulehandler)
 
-#### [Directives](Quick-Reference#directives)
-* [ui-view](Quick-Reference#ui-view)
-* [autoscroll](Quick-Reference#autoscroll)
-* [ui-sref](Quick-Reference#ui-sref) - *v0.2.0*
-* [ui-sref-active](Quick-Reference#ui-sref-active) - *v0.2.6*
+#### [Directives](#wiki-directives)
+* [ui-view](#wiki-ui-view)
+* [autoscroll](#wiki-autoscroll)
+* [ui-sref](#wiki-ui-sref) - *v0.2.0*
+* [ui-sref-active](#wiki-ui-sref-active) - *v0.2.6*
 
-#### [$state](Quick-Reference#state-1)
-* [go()](Quick-Reference#stategoto--toparams--options) - *v0.2.0*
-* [transitionTo()](Quick-Reference#statetransitiontoto-toparams--options)
-* [reload()](Quick-Reference#statereload)- *v0.2.5*
-* [includes()](Quick-Reference#stateincludesstatename--params)
-* [is()](Quick-Reference#stateisstateorname--params)
-* [href()](Quick-Reference#statehrefstateorname--params--options) - *v0.2.0*
-* [get()](Quick-Reference#stategetstatename) - *v0.2.0*
-* [current](Quick-Reference#statecurrent)
-* [note: using $state within templates](Quick-Reference#note-about-using-state-within-a-template)
+#### [$state](#wiki-state-1)
+* [go()](#wiki-stategoto--toparams--options) - *v0.2.0*
+* [transitionTo()](#wiki-statetransitiontoto-toparams--options)
+* [reload()](#wiki-statereload)- *v0.2.5*
+* [includes()](#wiki-stateincludesstatename--params)
+* [is()](#wiki-stateisstateorname--params)
+* [href()](#wiki-statehrefstateorname--params--options) - *v0.2.0*
+* [get()](#wiki-stategetstatename) - *v0.2.0*
+* [current](#wiki-statecurrent)
+* [note: using $state within templates](#wiki-note-about-using-state-within-a-template)
 
-#### [$urlRouter](Quick-Reference#urlrouter-1)
-* [sync()](Quick-Reference#urlroutersync) - *v0.2.5*
+#### [$urlRouter](#wiki-urlrouter-1)
+* [sync()](#wiki-urlroutersync) - *v0.2.5*
 
-#### [$stateParams](Quick-Reference#stateparams-1)
+#### [$stateParams](#wiki-stateparams-1)
 
-#### [$uiViewScroll](Quick-Reference#uiviewscroll-1)
+#### [$uiViewScroll](#wiki-uiviewscroll-1)
 
-#### [Filters](Quick-Reference#filters-1)
-* [isState](Quick-Reference#isstate) - *(v0.3)*
-* [includedByState](Quick-Reference#includedbystate) - *(v0.3)*
+#### [Filters](#wiki-filters-1)
+* [isState](#wiki-isstate) - *(v0.3)*
+* [includedByState](#wiki-includedbystate) - *(v0.3)*
 
-#### [Events](Quick-Reference#events-1)
+#### [Events](#wiki-events-1)
 
 #### ANYTHING MISSING? Please add it to this list to be documented.
 
@@ -97,7 +97,7 @@ Three ways to set up your templates. Only use one per state (or view, see below)
 
 `templateUrl` String URL path to template file OR Function, returns URL path string
 
-`templateProvider` 	Function, returns HTML content string
+`templateProvider`  Function, returns HTML content string
 
 [Learn more about state templates](https://github.com/angular-ui/ui-router/wiki#templates)
 
@@ -120,14 +120,14 @@ A map of dependencies which should be injected into the controller
 [Learn more about resolve](https://github.com/angular-ui/ui-router/wiki#resolve)
 
 ### `url`
-A url with optional parameters. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
+A url with optional parameters. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/#wiki-transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams) service will be populated with any parameters that were passed.
 
 `url` String
 
 [Learn more about url routing with states](https://github.com/angular-ui/ui-router/wiki/URL-Routing)
 
 ### `params`
-An array of parameter names or regular expressions. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams) service will be populated with any parameters that were passed.
+An array of parameter names or regular expressions. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/#wiki-transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams) service will be populated with any parameters that were passed.
 
 `params` Array
 
@@ -342,7 +342,7 @@ $stateProvider.state("home", {
 
 ## autoscroll
 
-An attribute directive used on the `ui-view` element directive. It allows you to set the scroll behavior of the browser window when a view is populated. By default, `$anchorScroll` is overridden by ui-router's custom scroll service, [`$uiViewScroll`](Quick-Reference#uiviewscroll-1). This custom service let's you scroll ui-view elements into view when they are populated during a state activation. 
+An attribute directive used on the `ui-view` element directive. It allows you to set the scroll behavior of the browser window when a view is populated. By default, `$anchorScroll` is overridden by ui-router's custom scroll service, [`$uiViewScroll`](#wiki-uiviewscroll-1). This custom service let's you scroll ui-view elements into view when they are populated during a state activation. 
 
 *Note: To revert back to old `$anchorScroll` functionality, call `$uiViewScrollProvider.useAnchorScroll()`.*
 
@@ -369,10 +369,10 @@ Usage:
 
 ## ui-sref
 
-A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](Quick-Reference#statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
+A directive that binds a link (`<a>` tag) to a state. If the state has an associated URL, the directive will automatically generate & update the `href` attribute via the [`$state.href()`](#wiki-statehrefstateorname--params--options) method. Clicking the link will trigger a state transition with optional parameters. Also middle-clicking, right-clicking, and ctrl-clicking on the link will be handled natively by the browser.
 
 Usage:
-* `ui-sref='stateName'` - Navigate to state, no params. `'stateName'` can be any valid absolute or relative state, following the same syntax rules as [`$state.go()`](Quick-Reference#stategoto--toparams--options)
+* `ui-sref='stateName'` - Navigate to state, no params. `'stateName'` can be any valid absolute or relative state, following the same syntax rules as [`$state.go()`](#wiki-stategoto--toparams--options)
 * `ui-sref='stateName({param: value, param: value})'` - Navigate to state, with params.
 
 **Example:**
@@ -407,11 +407,11 @@ Generated HTML (Html5Mode Off results in prepended '#'):
 
 **A note on relative ui-sref targets:**
 
-You can also use relative state paths within `ui-sref`, just like the relative paths passed to [`state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#examples-diagram). You just need to be aware that the path is relative to the state that the link lives in, in other words the state that loaded the template containing the link.
+You can also use relative state paths within `ui-sref`, just like the relative paths passed to [`state.go()`](https://github.com/angular-ui/ui-router/wiki/#wiki-examples-diagram). You just need to be aware that the path is relative to the state that the link lives in, in other words the state that loaded the template containing the link.
 
 ## ui-sref-active
 
-A directive working alongside [ui-sref](Quick-Reference#ui-sref) to add classes to an element when the related `ui-sref` directive's state is active, and removing them when it is inactive. The primary use-case is to simplify the special appearance of navigation menus relying on ui-sref, by having the "active" state's menu button appear different, distinguishing it from the inactive menu items.
+A directive working alongside [ui-sref](#wiki-ui-sref) to add classes to an element when the related `ui-sref` directive's state is active, and removing them when it is inactive. The primary use-case is to simplify the special appearance of navigation menus relying on ui-sref, by having the "active" state's menu button appear different, distinguishing it from the inactive menu items.
 
 Usage:
 * `ui-sref-active='class1 class2 class3'` - classes "class1", "class2", and "class3" are each added to the directive element when the related `ui-sref`'s state is active, and removed when it is inactive.
@@ -451,7 +451,7 @@ value are ignored). Multiple classes may be specified in a space-separated forma
 ## `$state.go(to [, toParams] [, options])`
 Returns a **Promise** representing the state of the transition.
 
-Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current, notify: true }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
+Convenience method for transitioning to a new state. `$state.go` calls [`$state.transitionTo`](https://github.com/angular-ui/ui-router/wiki/#wiki-statetransitiontoto--toparams--updatelocationoptions) internally but automatically sets options to `{ location: true, inherit: true, relative: $state.$current, notify: true }`. This allows you to easily use an absolute or relative `to` path and specify only the parameters you'd like to update (while letting unspecified parameters inherit from the current state.
 
 ### `to`
 **String** Absolute State Name or Relative State Path
@@ -467,7 +467,7 @@ Some examples:
 ### `toParams`
 **Object**
 
-A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams). 
+A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams). 
 
 Any parameters that are not specified will be inherited from currently defined parameters. This allows, for example, going to a sibling state that shares parameters specified in a parent state. Parameter inheritance only works between common ancestor states, I.e. transitioning to a sibling will get you the parameters for all parents, transitioning to a child will get you all current parameters, etc.
 
@@ -495,7 +495,7 @@ If Object is passed, object is an options hash. The following options are suppor
 ## `$state.transitionTo(to, toParams [, options])`
 Returns a **Promise** representing the state of the transition.
 
-Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stategoto--toparams--options) is recommended in most situations.
+Low-level method for transitioning to a new state. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/#wiki-stategoto--toparams--options) uses `transitionTo` internally. [`$state.go()`](https://github.com/angular-ui/ui-router/wiki/#wiki-stategoto--toparams--options) is recommended in most situations.
 
 ### `to`
 **String**
@@ -505,7 +505,7 @@ The name of the state that will be transitioned to.
 ### `toParams`
 **Object**
 
-A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateparams).
+A map of the parameters that will be sent to the state, will populate [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams).
 
 ### `options`
 **Object**
@@ -647,7 +647,7 @@ Returns **State Object**
 
 A reference to the state's config object. However you passed it in. Useful for accessing custom data.
 
-[Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#stateconfig) 
+[Learn More about the state config object](https://github.com/angular-ui/ui-router/wiki/#wiki-stateconfig) 
 
 ## Note: About using `$state` within a template
 Since its very common to access $state in your templates, you need to bind $state to $rootScope (or any other accessible scope) to access it from a template/view. Typically you can do this on module run:
@@ -703,7 +703,7 @@ A service that is populated by the current state's parameters. Useful for inject
 
 # $uiViewScroll
 
-A small service that handles the scrolling behind the scenes for the [`autoscroll`](Quick-Reference#autoscroll) attribute directive. You can also use it if you'd like.
+A small service that handles the scrolling behind the scenes for the [`autoscroll`](#wiki-autoscroll) attribute directive. You can also use it if you'd like.
 
 When called with a jqLite element, it scrolls the element into view (after a `$timeout` so the DOM has time to refresh). If you prefer to rely on `$anchorScroll` to scroll the view to the anchor, this can be enabled by calling `$uiViewScrollProvider.useAnchorScroll()`.
 
