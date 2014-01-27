@@ -25,7 +25,7 @@ $stateProvider.state('contacts', {
 ```
 
 #### Where does the template get inserted?
-When a state is activated, its templates are automatically inserted into the `ui-view` of its parent state's template. If it's a top-level state—which contacts is because it has no parent state–then its parent template is index.html.
+When a state is activated, its templates are automatically inserted into the `ui-view` of its parent state's template. If it's a top-level state—which 'contacts' is because it has no parent state–then its parent template is index.html.
 
 Right now, the 'contacts' state won't ever be activated. So let's see how we can activate a state. 
 
@@ -127,7 +127,7 @@ Controllers can use the $scope.on() method to listen for events fired by state t
 Controllers are instantiated on an as-needed basis, when their corresponding scopes are created, i.e. when the user manually navigates to a state via a URL, $stateProvider will load the correct template into the view, then bind the controller to the template's scope.
 
 #### Resolve
-You can use resolve to provide your controller with content or data that is custom to the state. Resolve is an optional map of dependencies which should be injected into the controller. 
+You can use `resolve` to provide your controller with content or data that is custom to the state. `resolve` is an optional map of dependencies which should be injected into the controller. 
 
 If any of these dependencies are promises, they will be resolved and converted to a value **before** the controller is instantiated and the $routeChangeSuccess event is fired. 
 
@@ -201,7 +201,7 @@ $stateProvider.state('myState', {
 
       // The controller waits for every one of the above items to be
       // completely resolved before instantiation. For example, the
-      // controller will not instatiate until promiseObj's promise has 
+      // controller will not instantiate until promiseObj's promise has 
       // been resolved. Then those objects are injected into the controller
       // and available for use.  
       controller: function($scope, simpleObj, promiseObj, promiseObj2, translations, translations2, greeting){
