@@ -157,6 +157,9 @@ Callback functions for when a state is entered and exited. Good way to trigger a
 
 [Learn more about state callbacks](https://github.com/angular-ui/ui-router/wiki#onenter-and-onexit-callbacks)
 
+### `reloadOnSearch` *v0.2.5* 
+Boolean (default true). If false will not retrigger the same state just because a search/query parameter has changed. Useful for when you'd like to modify $location.search() without triggering a reload.
+
 ### `data`
 Arbitrary data object, useful for custom configuration.
 
@@ -479,7 +482,6 @@ If Object is passed, object is an options hash. The following options are suppor
 * `inherit` *Boolean (default true)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default $state.$current)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
-* `reloadOnSearch` `v0.2.5` *Boolean (default true)*, If `false` will not retrigger the same state just because a search/query parameter has changed. Useful for when you'd like to modify $location.search() without triggering a reload.
 * `reload` `v0.2.5` *Boolean (default false)*, If `true` will force transition even if the state or params have not changed, aka a reload of the same state. It differs from reloadOnSearch because you'd use this when you want to force a reload when *everything* is the same, including search params.
 
 ### Examples Diagram:
@@ -515,7 +517,6 @@ Object is an options hash. The following options are supported:
 * `inherit` *Boolean (default false)*, If `true` will inherit url parameters from current url.
 * `relative` *stateObject (default null)*, When transitioning with relative path (e.g '^'), defines which state to be relative from.
 * `notify` *Boolean (default true)*, If `true` will broadcast $stateChangeStart and $stateChangeSuccess events.
-* `reloadOnSearch` `v0.2.5` *Boolean (default true)*, If `false` will not retrigger the same state just because a search/query parameter has changed. Useful for when you'd like to modify $location.search() without triggering a reload.
 * `reload` `v0.2.5` *Boolean (default false)*, If `true` will force transition even if the state or params have not changed, aka a reload of the same state. It differs from reloadOnSearch because you'd use this when you want to force a reload when *everything* is the same, including search params.
 
 
