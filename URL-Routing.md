@@ -167,7 +167,7 @@ app.config(function($urlRouterProvider){
     $urlRouterProvider.when('', '/index');
 
     // You can also use regex for the match parameter
-    $urlRouterProvider.when('/aspx/i', '/index');
+    $urlRouterProvider.when(/aspx/i, '/index');
 })
 ```
 
