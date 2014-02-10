@@ -198,22 +198,22 @@ Some examples of how you might use an abstract state are:
 ```javascript
 $stateProvider
     .state('contacts', {
-        abstract: true, 
-	url: '/contacts',
+        abstract: true,
+        url: '/contacts',
 
         // Note: abstract still needs a ui-view for its children to populate.
         // You can simply add it inline here.
         template: '<ui-view/>'
     })
     .state('contacts.list', {
-	// url will become '/contacts/list'
+        // url will become '/contacts/list'
         url: '/list'
-	//...more
+        //...more
     })
     .state('contacts.detail', {
-	// url will become '/contacts/detail'
+        // url will become '/contacts/detail'
         url: '/detail',
-	//...more
+        //...more
     })
 ```
 
