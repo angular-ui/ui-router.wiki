@@ -1,3 +1,12 @@
+***
+
+> ##DEPRECATED WIKI PAGE!
+
+> ###Use the shiny new ngdocs! http://angular-ui.github.io/ui-router/site
+
+***
+
+
 #### [Module Configuration](#wiki-configure-your-states-in-your-modules-config-method)
 
 #### [$stateProvider](#wiki-stateprovider-1)
