@@ -6,7 +6,7 @@
 * [[The Components]]
 
 **Reference Docs**
-* [[API Quick Reference|http://angular-ui.github.io/ui-router/site]]
+* [[API Reference|http://angular-ui.github.io/ui-router/site]]
 * [[Sample App|http://angular-ui.github.io/ui-router/sample]]
 * [[FAQ|Frequently Asked Questions]]
 * [[Blog Posts & Forks]]
