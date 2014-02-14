@@ -2,7 +2,9 @@
 
 > ##DEPRECATED WIKI PAGE!
 
-> ###Use the shiny new ngdocs! http://angular-ui.github.io/ui-router/site
+> ###Use the shiny new ngdocs! 
+
+> ###http://angular-ui.github.io/ui-router/site
 
 ***
 
