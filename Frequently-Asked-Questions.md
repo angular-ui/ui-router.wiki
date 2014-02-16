@@ -27,7 +27,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 
 ## How to: Configure ui-router from multiple modules
 
-With [#492](https://github.com/angular-ui/ui-router/pull/492) merged (v0.3.0), you can now register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered. Note: You still need to manage module dependencies.
+With [#492](https://github.com/angular-ui/ui-router/pull/492) merged (v0.2.8), you can now register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered. Note: You still need to manage module dependencies.
 
 ```javascript
 angular.module('main', ['main.page1']).config(function($stateProvider) {
