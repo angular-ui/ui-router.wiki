@@ -58,6 +58,9 @@ $state.includes(states.contacts)
 ### Registering States Order
 You can register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered.
 
+### Parent MUST Exist
+If you register only a single state, like `parent.substate`, you MUST define a state called `parent` at some point, or else no states will be registered. The state `parent.substate` will get queued until `parent` is defined. You will not see any errors if you do this, so be careful that you define the parent in order for the child to get properly registered.
+
 ### Naming Your States
 
 No two states can have the same name. When using dot notation the `parent` is inferred if it is not explicitly provided, but this doesn't change the state name. When not using dot notation, the `parent` must be explicitly provided, but you still cannot name any two states the same, for example you can't have two different states named "edit" even if they have different parents.
