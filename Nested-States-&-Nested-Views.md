@@ -37,7 +37,7 @@ var contacts = {
     templateUrl: 'contacts.html'
 }
 var contactsList = { 
-    name: 'list',      //mandatory
+    name: 'contacts.list',      //mandatory. This counter-intuitive requirement addressed in issue #368
     parent: contacts,  //mandatory
     templateUrl: 'contacts.list.html'
 }
