@@ -110,8 +110,8 @@ function MainCtrl($state){
 #### What Do Child States Inherit From Parent States?
 
 Child states **DO** inherit the following from parent states:
-* [Resolved dependencies via `resolve`](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-resolved-dependencies)
-* [Custom `data` properties](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#inherited-custom-data)
+* [Resolved dependencies via `resolve`](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#wiki-inherited-resolved-dependencies)
+* [Custom `data` properties](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#wiki-inherited-custom-data)
 
 Nothing else is inherited (no controllers, templates, url, etc).
 
