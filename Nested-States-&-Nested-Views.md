@@ -5,8 +5,9 @@
 States can be nested within each other. There are 3 ways of nesting states:
 
 1. Using 'dot notation'. For example `.state('contacts.list', {})`.
-2. Using the `parent` property with the parent name as **string**. For example: `parent: 'contacts'`
-3. Using the `parent` property with the parent **object**. For example `parent: contacts` (where 'contacts' is a stateObject)
+2. Use the [ui-router.stateHelper](https://github.com/marklagendijk/ui-router.stateHelper) to build states from a nested state tree. *Courtesy of @marklagendijk.*
+3. Using the `parent` property with the parent name as **string**. For example: `parent: 'contacts'`
+4. Using the `parent` property with the parent **object**. For example `parent: contacts` (where 'contacts' is a stateObject)
 
 #### Dot Notation
 
@@ -15,6 +16,42 @@ You can use dot syntax to infer your hierarchy to the $stateProvider. Below, `co
 $stateProvider
   .state('contacts', {})
   .state('contacts.list', {});
+```
+
+#### stateHelper module
+
+This is a 3rd party module created by @marklagendijk. So you have to include it in **addition** to ui-router. [Visit the stateHelper repo to learn more](https://github.com/marklagendijk/ui-router.stateHelper)
+
+```javascript
+angular.module('myApp', ['ui.router', 'ui.router.stateHelper'])
+  .config(function(stateHelperProvider){
+    stateHelperProvider.setNestedState({
+      name: 'root',
+      templateUrl: 'root.html',
+      children: [
+        {
+          name: 'contacts',
+          templateUrl: 'contacts.html',
+          children: [
+            {
+              name: 'list',
+              templateUrl: 'contacts.list.html'
+            }
+          ]
+        },
+        {
+          name: 'products',
+          templateUrl: 'products.html',
+          children: [
+            {
+              name: 'list',
+              templateUrl: 'products.list.html'
+            }
+          ]
+        }
+      ]
+    });
+  });
 ```
 
 #### Parent Property using State Name String
@@ -37,7 +74,7 @@ var contacts = {
     templateUrl: 'contacts.html'
 }
 var contactsList = { 
-    name: 'contacts.list',      //mandatory. This counter-intuitive requirement addressed in issue #368
+    name: 'contacts.list', //mandatory. This counter-intuitive requirement addressed in issue #368
     parent: contacts,  //mandatory
     templateUrl: 'contacts.list.html'
 }
