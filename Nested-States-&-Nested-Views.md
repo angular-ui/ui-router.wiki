@@ -2,7 +2,7 @@
 
 ### Methods for Nesting States
 
-States can be nested within each other. There are 3 ways of nesting states:
+States can be nested within each other. There are several ways of nesting states:
 
 1. Using 'dot notation'. For example `.state('contacts.list', {})`.
 2. Use the [ui-router.stateHelper](https://github.com/marklagendijk/ui-router.stateHelper) to build states from a nested state tree. *Courtesy of @marklagendijk.*
