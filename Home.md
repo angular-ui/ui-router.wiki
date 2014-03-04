@@ -49,7 +49,7 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Instead of writing the template inline you can load a partial. **This is probably how you'll set templates most of the time.**
+Instead of writing the template inline you can load a partial. (This is probably how you'll set templates most of the time.)
 ```javascript
 $stateProvider.state('contacts', {
   templateUrl: 'contacts.html'
