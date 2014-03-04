@@ -55,7 +55,7 @@ $stateProvider.state('contacts', {
   templateUrl: 'contacts.html'
 })
 ```
-templateUrl can also be a function that returns a url. It takes one preset parameter, stateParams, which is not injected. 
+`templateUrl` can also be a function that returns a url. It takes one preset parameter, stateParams, which is not injected. 
 ```javascript
 $stateProvider.state('contacts', {
   templateUrl: function (stateParams){
