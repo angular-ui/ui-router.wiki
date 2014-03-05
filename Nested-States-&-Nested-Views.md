@@ -263,7 +263,7 @@ $stateProvider
     .state('contacts', {
         abstract: true,
         templateURL: 'contacts.html'
-    )
+    })
     .state('contacts.list', {
         // loaded into ui-view of parent's template
         templateUrl: 'contacts.list.html'
