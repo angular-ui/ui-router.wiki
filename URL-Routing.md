@@ -54,7 +54,11 @@ url: "/contacts/{contactId:[0-9]{1,8}}"
  * `'/files/*path'` - Ditto. Special syntax for catch all.
 
 
-**Warning:** Don't put capturing parentheses into your regex patterns, the UrlMatcher in ui-router adds those itself around the entire regex. You're effectively introducing a second capture group for the same parameter, which trips up the numbering in the child URL. You can use non-capturing groups though, i.e. (?:...) is fine.
+**Warning:**
+ * Don't put capturing parentheses into your regex patterns, the UrlMatcher in ui-router adds those itself around the entire regex. You're effectively introducing a second capture group for the same parameter, which trips up the numbering in the child URL. You can use non-capturing groups though, i.e. (?:...) is fine.
+ * Regular expression can't include forward slashes as that's route segment delimiter
+ * Route parameters with regular expressions can't be optional or greedy
+
 
 #### Query Parameters
 You can also specify parameters as query parameters, following a '?':
