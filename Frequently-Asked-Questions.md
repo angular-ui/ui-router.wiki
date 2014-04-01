@@ -242,6 +242,20 @@ app.listen(3006); //the port you want to use
 
 Also, read this great tutorial about [Angular + Express](http://briantford.com/blog/angular-express.html)
 
+**ASP.Net C# Rewrites**
+
+In Global.asax
+
+```C#
+private const string ROOT_DOCUMENT = "/default.aspx";
+
+protected void Application_BeginRequest( Object sender, EventArgs e )
+{
+	string url = Request.Url.LocalPath;
+	if ( !System.IO.File.Exists( Context.Server.MapPath( url ) ) )
+		Context.RewritePath( ROOT_DOCUMENT );
+}
+```
 ## How to: Set up a default/index child state
 
 When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
