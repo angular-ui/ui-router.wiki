@@ -2,6 +2,6 @@ Full backwards compatibility with $routeProvider is **not** a primary goal this 
 
 ##ui.router.compat module
 
-The `ui.compat` module should be used when you are migrating an existing angular application over to ui-router and you do not want to replace the current instances of `ng-view` and `$route`. `ui.router.compat` defines its own versions of `ng-view` and `$route`. They will behave just like the originals, but behind the scenes they will now be using ui-router internals. Then you can use `$state` and `ui-view` in new parts of your migrated application.
+The `ui.router.compat` module should be used when you are migrating an existing angular application over to ui-router and you do not want to replace the current instances of `ng-view` and `$route`. `ui.router.compat` defines its own versions of `ng-view` and `$route`. They will behave just like the originals, but behind the scenes they will now be using ui-router internals. Then you can use `$state` and `ui-view` in new parts of your migrated application.
 
 **Note:** The `ui.router.compat` module has `ui.router.state` as a dependency. So you are essentially loading the `ui.router.state` module and then `ui.router.compat` adds an compatibility layer on top of it that redefines `ng-view` and `$route/$routeProvider`.
