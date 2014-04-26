@@ -387,7 +387,7 @@ In some cases you'll want to nest elements that both (or more) contain a ui-sref
 
 ## Issue: My templates are not appearing / loading / showing
 
-It is *very* common to forget to place a `<ui-view/>` in the parent state's template. If you are not using the more advanced `views` property than a template will always, by default, attempt to populate the ui-view in the parent state (for root states, this means index.html).
+It is *very* common to forget to place a `<ui-view/>` in the parent state's template. If you are not using the more advanced `views` property then a template will always, by default, attempt to populate the ui-view in the parent state (for root states, this means index.html).
 
 Often its easy to remember to put the `<ui-view/>` in index.html but then when you start creating your template partials and declaring nested states, you will forget that your partials also need a `<ui-view/>` too if they will be loading a template from a child state.
 
