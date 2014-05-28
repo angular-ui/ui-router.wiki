@@ -296,7 +296,7 @@ function(event, toState, toParams, fromState, fromParams){
 $state.go("lazy.state", {a:1, b:2}, {inherit:false});
 
 // somewhere else
-$scope.$on('$stateNotFound', 
+$rootScope.$on('$stateNotFound', 
 function(event, unfoundState, fromState, fromParams){ 
     console.log(unfoundState.to); // "lazy.state"
     console.log(unfoundState.toParams); // {a:1, b:2}
