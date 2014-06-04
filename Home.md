@@ -186,7 +186,7 @@ $stateProvider.state('myState', {
              // Assume that getLang is a service method
              // that uses $http to fetch some translations.
              // Also assume our url was "/:lang/home".
-             translations.getLang($stateParams.lang);
+             return translations.getLang($stateParams.lang);
          },
 
          // Example showing returning of custom made promise
