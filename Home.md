@@ -58,8 +58,8 @@ $stateProvider.state('contacts', {
 `templateUrl` can also be a function that returns a url. It takes one preset parameter, stateParams, which is not injected. 
 ```javascript
 $stateProvider.state('contacts', {
-  templateUrl: function (stateParams){
-    return '/partials/contacts.' + stateParams.filterBy + '.html';
+  templateUrl: function ($stateParams){
+    return '/partials/contacts.' + $stateParams.filterBy + '.html';
   }
 })
 ```
