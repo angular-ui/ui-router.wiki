@@ -150,6 +150,28 @@ $stateProvider.state('contacts.detail', {
    }
 })
 ```
+Instead, use a resolve statement in the parent controller.
+
+```javascript
+$stateProvider.state('contacts.detail', {
+   url: '/contacts/:contactId',   
+   controller: function($stateParams){
+      $stateParams.contactId  //*** Exists! ***//
+   },
+   resolve:{
+      contactId: ['$stateParams', function($stateParams){
+          return $stateParams.contactId;
+      }
+}).state('contacts.detail.subitem', {
+   url: '/item/:itemId', 
+   controller: function($stateParams, contactId){
+      contactId //*** Exists! ***//
+      $stateParams.itemId //*** Exists! ***//  
+   }
+})
+
+
+```
 
 ### $urlRouterProvider
 $urlRouterProvider has the responsibility of watching $location. When $location changes it runs through a list of rules one by one until a match is found. $urlRouterProvider is used behind the scenes anytime you specify a `url` in a state configuration. All urls are compiled into a UrlMatcher object (see $urlMatcherFactory below).
