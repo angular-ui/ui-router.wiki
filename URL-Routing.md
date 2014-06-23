@@ -150,7 +150,7 @@ $stateProvider.state('contacts.detail', {
    }
 })
 ```
-Instead, use a resolve statement in the parent controller.
+Instead, use a resolve statement in the parent route.
 
 ```javascript
 $stateProvider.state('contacts.detail', {
