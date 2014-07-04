@@ -302,12 +302,15 @@ The answer to this FAQ can be found here: https://github.com/angular-ui/ui-route
 
 How can I load/define a state right when a user attempts to navigate to it?
 
-Ed, please fill in info on:
+Take a look at [Sticky States](http://christopherthielen.github.io/ui-router-extras/#/future) by UI-Router-Extras.
 
-1. storing providers for later use
-2. showing how to use the $stateNotFound event
-3. how to set the retry promise on the event
-4. how to define the unfoundState using stored provider and resolve the promise
+## How to: Make parallel states, aka sticky states, aka tabs
+
+Take a look at [Future States](http://christopherthielen.github.io/ui-router-extras/#/sticky) by UI-Router-Extras.
+
+## How to: Retain a states state, scope, and scroll position
+
+Take a look at [Deep State Redirect](http://christopherthielen.github.io/ui-router-extras/#/dsr) by UI-Router-Extras.
 
 ## How to: Make a trailing slash optional for all routes
 
