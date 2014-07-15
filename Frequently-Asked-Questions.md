@@ -323,30 +323,20 @@ Add this snippet to your module's config function. It creates a rule on $urlRout
 You'll need to specify all urls with a trailing slash if you use this method.
 
 ```javascript
-    $urlRouterProvider.rule(function($injector, $location) {
-      var path = $location.path()
-        // Note: misnomer. This returns a query object, not a search string
-        , search = $location.search()
-        , params
-        ;
+$urlRouterProvider.rule(function ($injector, $location) {
+    var path = $location.url();
 
-      // check to see if the path already ends in '/'
-      if (path[path.length - 1] === '/') {
+    // check to see if the path already has a slash where it should be
+    if (path[path.length - 1] === '/' || path.indexOf('/?') > -1) {
         return;
-      }
+    }
 
-      // If there was no search string / query params, return with a `/`
-      if (Object.keys(search).length === 0) {
-        return path + '/';
-      }
+    if (path.indexOf('?') > -1) {
+        return path.replace('?', '/?');
+    }
 
-      // Otherwise build the search string and return a `/?` prefix
-      params = [];
-      angular.forEach(search, function(v, k){
-        params.push(k + '=' + v);
-      });
-      return path + '/?' + params.join('&');
-    });
+    return path + '/';
+});
 ```
 
 **Note**: All routes in `app/scripts/app.js` must be redefined with trailing `/`. This means that routes such as `/things/:id` become `/things/:id/` as well.
