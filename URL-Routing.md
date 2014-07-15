@@ -161,7 +161,8 @@ $stateProvider.state('contacts.detail', {
    resolve:{
       contactId: ['$stateParams', function($stateParams){
           return $stateParams.contactId;
-      }
+      }]
+   }
 }).state('contacts.detail.subitem', {
    url: '/item/:itemId', 
    controller: function($stateParams, contactId){
