@@ -304,11 +304,11 @@ The answer to this FAQ can be found here: https://github.com/angular-ui/ui-route
 
 How can I load/define a state right when a user attempts to navigate to it?
 
-Take a look at [Sticky States](http://christopherthielen.github.io/ui-router-extras/#/future) by UI-Router-Extras.
+Take a look at [Future States](http://christopherthielen.github.io/ui-router-extras/#/future) by UI-Router-Extras.
 
 ## How to: Make parallel states, aka sticky states, aka tabs
 
-Take a look at [Future States](http://christopherthielen.github.io/ui-router-extras/#/sticky) by UI-Router-Extras.
+Take a look at [Sticky States](http://christopherthielen.github.io/ui-router-extras/#/sticky) by UI-Router-Extras.
 
 ## How to: Retain a states state, scope, and scroll position
 
