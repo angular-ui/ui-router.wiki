@@ -53,7 +53,7 @@ Here's an example of to do it using ui-bootstrap's [$modal](http://angular-ui.gi
 ```javascript
 $stateProvider.state("items.add", {
     url: "/add",
-    onEnter: function($stateParams, $state, $modal, $resource) {
+    onEnter: ['$stateParams', '$state', '$modal', '$resource', function($stateParams, $state, $modal, $resource) {
         $modal.open({
             templateUrl: "items/add",
             resolve: {
@@ -75,7 +75,7 @@ $stateProvider.state("items.add", {
                 return $state.transitionTo("items");
             }
         });
-    }
+    }]
 });
 ```
 
