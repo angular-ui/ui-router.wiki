@@ -2,7 +2,7 @@
 
 ##### This In-Depth Guide will take you through all aspects of the UI-Router and its components and options. If you just need a quick reference guide visit the [API Reference](http://angular-ui.github.io/ui-router/site)
 
-## State Manager
+## State Manager.
 
 The new $stateProvider works similar to Angular's v1 router, but it focuses purely on state. 
 * A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
