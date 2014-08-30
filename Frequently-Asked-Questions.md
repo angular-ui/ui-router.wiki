@@ -269,10 +269,14 @@ Let's say you have the following states:
 
 You want that when the user tries to go to 'parent', it will automatically go to 'parent.index'.
 
-1. First, add a property to the `'parent'` state of `abstract:true`. You want to set this since this state will never be activated directly, users will always go to one of it's child states instead.
+1. First, add a property to the `'parent'` state of `abstract:true`. You want to set this since this state will never be activated directly, users will always go to one of it's child states instead. You must also specify a template containing a `<ui-view/>` directive, which will be populated with the child state's template.
 ```javascript
 // url '/home', but you'll never see this state directly
-.state('parent', {url: '/home', abstract: true} )
+.state('parent', {
+    url: '/home',
+    abstract: true,
+    template: '<ui-view/>'
+} )
 ```
 
 2. Then do **one** of the following:
@@ -280,7 +284,7 @@ You want that when the user tries to go to 'parent', it will automatically go to
 * Give the `'parent.index'` state an empty url. This will make it match the same url as it's parent state url, because it appends nothing to the parent url.
 ```javascript
 $stateProvider
-    .state('parent', {url: '/home', abstract: true} )
+    .state('parent', {url: '/home', abstract: true, template: '<ui-view/>'} )
     // ALSO url '/home', overriding its parent's activation
     .state('parent.index', {url: ''} )
 ```
@@ -289,7 +293,7 @@ $stateProvider
 ```javascript
 $urlRouterProvider.when('/home', '/home/index');
 $stateProvider
-    .state('parent', {url: '/home', abstract: true} )
+    .state('parent', {url: '/home', abstract: true, template: '<ui-view/>'} )
     // url '/home/index'
     .state('parent.index', {url: '/index'} )
 ```
