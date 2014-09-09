@@ -129,7 +129,7 @@ Controllers are instantiated on an as-needed basis, when their corresponding sco
 #### Resolve
 You can use `resolve` to provide your controller with content or data that is custom to the state. `resolve` is an optional map of dependencies which should be injected into the controller. 
 
-If any of these dependencies are promises, they will be resolved and converted to a value **before** the controller is instantiated and the $routeChangeSuccess event is fired. 
+If any of these dependencies are promises, they will be resolved and converted to a value **before** the controller is instantiated and the $stateChangeSuccess event is fired. 
 
 The `resolve` property is a map object. The map object contains key/value pairs of:
 * key – {string}: a name of a dependency to be injected into the controller.
