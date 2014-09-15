@@ -369,7 +369,7 @@ app.run(function($rootScope, $state, $currentUser) {
       e.preventDefault();
       // Optionally set option.notify to false if you don't want 
       // to retrigger another $stateChangeStart event
-      $state.go(to, result.params, {notify: false});
+      $state.go(result.to, result.params, {notify: false});
     }
   });
 });
