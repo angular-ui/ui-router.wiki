@@ -316,7 +316,7 @@ function(event, toState, toParams, fromState, fromParams, error){ ... })
 
 ### View Load Events
 
-* **$viewContentLoading** - fired once the view **begins** loading, **before** the DOM is rendered. The '$scope' broadcasts the event.
+* **$viewContentLoading** - fired once the view **begins** loading, **before** the DOM is rendered. The '$rootScope' broadcasts the event.
 ```javascript
 $scope.$on('$viewContentLoading', 
 function(event, viewConfig){ 
