@@ -103,7 +103,18 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Or use controllerAs syntax if preferred:
+Alternatively using the controllerAs syntax the above become:
+```javascript
+$stateProvider.state('contacts', {
+  template: '<h1>{{title}}</h1>',
+  controller: function(){
+    this.title = 'My Contacts';
+  },
+  controllerAs: 'contact'
+})
+```
+and
+
 ```javascript
 $stateProvider.state('contacts', {
   template: ...,
