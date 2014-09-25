@@ -133,7 +133,7 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Controllers can use the $scope.on() method to listen for events fired by state transitions.
+Controllers can use the $scope.$on() method to listen for events fired by state transitions.
 
 Controllers are instantiated on an as-needed basis, when their corresponding scopes are created, i.e. when the user manually navigates to a state via a URL, $stateProvider will load the correct template into the view, then bind the controller to the template's scope.
 
