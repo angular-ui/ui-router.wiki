@@ -1,0 +1,1 @@
+In stateprovider which one execute first config function or run function
