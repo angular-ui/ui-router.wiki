@@ -329,7 +329,7 @@ function(event, toState, toParams, fromState, fromParams, error){ ... })
 
 * **$viewContentLoading** - fired once the view **begins** loading, **before** the DOM is rendered. The '$rootScope' broadcasts the event.
 ```javascript
-$scope.$on('$viewContentLoading', 
+$rootScope.$on('$viewContentLoading', 
 function(event, viewConfig){ 
     // Access to all the view config properties.
     // and one special property 'targetView'
