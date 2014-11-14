@@ -183,7 +183,7 @@ $stateProvider.state('parent', {
 
 **NOTE**: 
  - The `resolve` keyword MUST be relative to `state` not `views` (in case you use multiple views).
- - The `resolve` keys MUST be injected into the child states if you want to wait for the promises to be resolved before instantiating the childs.
+ - The `resolve` keys MUST be injected into the child states if you want to wait for the promises to be resolved before instantiating the children.
 
 #### Inherited Custom Data
 Child states will inherit data properties from parent state(s), which they can overwrite. 
