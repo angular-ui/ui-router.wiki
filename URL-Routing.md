@@ -24,7 +24,7 @@ $stateProvider
         templateUrl: 'contacts.detail.html',
         controller: function ($stateParams) {
             // If we got here from a url of /contacts/42
-            expect($stateParams).toBe({contactId: 42});
+            expect($stateParams).toBe({contactId: "42"});
         }
     })
 ```
@@ -39,6 +39,7 @@ url: "/contacts/{contactId}"
  * `'/hello/'` - Matches only if the path is exactly '/hello/'. There is no special treatment for trailing slashes, and patterns have to match the entire path, not just a prefix.
  * `'/user/:id'` - Matches '/user/bob' or '/user/1234!!!' or even '/user/' but not '/user' or '/user/bob/details'. The second path segment will be captured as the parameter 'id'.
  * `'/user/{id}'` - Same as the previous example, but using curly brace syntax.
+ * `'/user/{id:int}'` - The param is interpreted as Integer.
 
 #### Regex Parameters
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
