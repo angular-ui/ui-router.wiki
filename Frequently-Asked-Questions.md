@@ -325,7 +325,7 @@ How can I have my routes be activated when the url contains either a trailing sl
 Set [strictMode](http://angular-ui.github.io/ui-router/site/#/api/ui.router.util.$urlMatcherFactory#methods_strictmode) to false in your config block:
 
 ```javscript
-$urlMatcherFactoryProvider.strictMode( false )
+$urlMatcherFactoryProvider.strictMode(false)
 ```
 
 For older version of ui-router, add this snippet to your module's config function. It creates a rule on $urlRouterProvider that maps all urls that are missing a trailing slash to the same url but with the trailing slash appended. 
