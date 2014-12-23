@@ -9,6 +9,6 @@ _Warning: The content found in these links are not necessarily the opinions or r
 * [Timing Multiple $resource Resolves in ngRoute and ui-router] (http://phillippuleo.com/articles/angularjs-timing-multiple-resource-resolves-ngroute-and-ui-router)
 
 ### Forks & Code
-* [angular-couch-potato: Lazy-Load and Register Components in AngularJS Applications](https://github.com/stu-salsbury/angular-couch-potato)
+* [angular-couch-potato: Lazy-Load and Register Components in AngularJS Applications](https://github.com/laurelnaiad/angular-couch-potato)
 * [angular-detour: StatesTree-version of ui-router, runtime editing, json importing, more](https://github.com/afterglowtech/angular-detour)
 * [ui-router Goto for AngularJS](https://github.com/mgonto/mgo-ui-router-goto) **NOTE:** [ui-sref](https://github.com/angular-ui/ui-router/wiki/Quick-Reference#ui-sref) in v0.0.2 does the same thing.
