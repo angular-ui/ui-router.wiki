@@ -572,7 +572,7 @@ $state.includes("about"); // returns false
 ### `params` <small>*(v0.3)*</small>
 **Object**
 
-A param object, e.g. `{sectionId: section.id)}`, that you'd like to test against the current active state.
+A param object, e.g. `{sectionId: section.id}`, that you'd like to test against the current active state.
 
 Let's say the current active state was `"contacts.details.item.edit"` activated by a url of "/contacts/1/address/edit", where `1` populates the `:id` param and `'address'` populates the `:item` param. So then:
 
