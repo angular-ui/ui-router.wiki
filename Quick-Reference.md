@@ -138,9 +138,9 @@ A url with optional parameters. When a state is navigated or [transitioned](http
 [Learn more about url routing with states](https://github.com/angular-ui/ui-router/wiki/URL-Routing)
 
 ### `params`
-An array of parameter names or regular expressions. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/#wiki-transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams) service will be populated with any parameters that were passed.
+A map which optionally configures parameters declared in the url, or defines additional non-url parameters. Only use this within a state if you are not using `url`. Otherwise you can specify your parameters within the url. When a state is navigated or [transitioned](https://github.com/angular-ui/ui-router/wiki/#wiki-transitiontoto-toparams-updatelocation) to, the [$stateParams](https://github.com/angular-ui/ui-router/wiki/#wiki-stateparams) service will be populated with any parameters that were passed.
 
-`params` Array
+`params` Object
 
 [Learn more about parameters (examples are shown in url form, but they work just the same here)](https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-parameters)
 
