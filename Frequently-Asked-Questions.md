@@ -223,25 +223,6 @@ server {
 </system.webServer>
 ```
 
-**IIS / IIS Express Global.asax.cs**
-```C#
-namespace YourApplication 
-{
-    class Global : System.Web.HttpApplication
-    {
-
-        protected void Application_BeginRequest(object sender, EventArgs e)
-        {
-            string url = Request.Url.LocalPath;
-            if (!System.IO.File.Exists(Context.Server.MapPath(url)))
-                Context.RewritePath("/index.html");
-        }
-
-    }
-}
-
-```
-
 **Express Rewrites**
 
 ```javascript
