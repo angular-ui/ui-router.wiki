@@ -70,10 +70,8 @@ $stateProvider.state("items.add", {
                 });
               };
             }]
-        }).result.then(function(result) {
-            if (result) {
-                return $state.transitionTo("items");
-            }
+        }).result.finally(function() {
+            $state.go('^');
         });
     }]
 });
