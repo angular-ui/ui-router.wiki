@@ -458,6 +458,11 @@ the resulting HTML will appear as
 The class name is interpolated once during the directives link time (any further changes to the interpolated
 value are ignored). Multiple classes may be specified in a space-separated format.
 
+Use `ui-sref-opts` directive to pass options to `$state.go()`. Example:
+
+```html
+<a ui-sref="home" ui-sref-opts="{reload: true}">Home</a>
+```
 ***
 
 # $state
