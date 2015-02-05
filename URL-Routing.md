@@ -41,6 +41,11 @@ url: "/contacts/{contactId}"
  * `'/user/{id}'` - Same as the previous example, but using curly brace syntax.
  * `'/user/{id:int}'` - The param is interpreted as Integer.
 
+
+**Note:**
+ * Parameter names may contain only word characters (latin letters, digits, and underscore) and must be unique within the pattern (across both path and search parameters).
+
+
 #### Regex Parameters
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
 ```javascript
