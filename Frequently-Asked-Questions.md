@@ -100,12 +100,9 @@ This is just one example of how you can do it. I had to set the ui-view containe
 ```css
 /* Have to set height explicity on ui-view 
 to prevent collapsing during animation*/
-.well[ui-view]{
- height: 65px; 
-}
-
 .ui-view-container {
   position: relative;
+  height: 65px;
 }
 
 [ui-view].ng-enter, [ui-view].ng-leave {
