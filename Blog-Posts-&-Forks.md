@@ -7,6 +7,7 @@ _Warning: The content found in these links are not necessarily the opinions or r
 * [AngularJS State Management with ui-router](http://txt.fliglio.com/2013/05/angularjs-state-management-with-ui-router/)
 * [AngularUI Router as the infrastructure of a large scale app](http://lgorithms.blogspot.com/2013/07/angularui-router-as-infrastructure-of.html)
 * [Timing Multiple $resource Resolves in ngRoute and ui-router] (http://phillippuleo.com/articles/angularjs-timing-multiple-resource-resolves-ngroute-and-ui-router)
+* [Diving deep into the AngularUI Router](http://www.ng-newsletter.com/posts/angular-ui-router.html)
 
 ### Forks & Code
 * [angular-couch-potato: Lazy-Load and Register Components in AngularJS Applications](https://github.com/laurelnaiad/angular-couch-potato)
