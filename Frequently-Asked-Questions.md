@@ -24,6 +24,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 * [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
 * [Issue: JavaScript errors don't throw within resolve functions](Frequently-Asked-Questions#issue-javascript-errors-dont-throw-within-resolve-functions)
 * [Issue: `TypeError: Attempted to assign to readonly property` when running `grunt` tests](Frequently-Asked-Questions#issue-typeerror-attempted-to-assign-to-readonly-property-when-running-grunt-tests)
+* [Issue: Firefox is throwing a `b.shift is not a fuction error`](Frequently-Asked-Questions#issue-firefox-is-throwing-a-bshift-is-not-a-fuction-error-other-browsers-are-operating-normally)
 
 ***
 
@@ -458,4 +459,5 @@ The promise is rejected with the error. Additionally the [$stateChangeError](htt
 ## Issue: `TypeError: Attempted to assign to readonly property` when running `grunt` tests
 You were probably running PhantomJS >= 1.9.2 and the script under test is producing DOM exceptions. Please refer to https://github.com/angular/angular.js/commit/7e916455b36dc9ca4d4afc1e44cade90006d00e3 and fix your angular-mock.js .
 
-## Issue: Firefox is throwing a `b.shift is not a fuction error`, other browser are operating normally. This occurs when you have a state named `watch`. Use a different name for your state.
+## Issue: Firefox is throwing a `b.shift is not a fuction error`, other browsers are operating normally.
+This occurs when you have a state named `watch`. Use a different name for your state.
