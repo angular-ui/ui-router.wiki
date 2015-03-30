@@ -457,3 +457,5 @@ The promise is rejected with the error. Additionally the [$stateChangeError](htt
 
 ## Issue: `TypeError: Attempted to assign to readonly property` when running `grunt` tests
 You were probably running PhantomJS >= 1.9.2 and the script under test is producing DOM exceptions. Please refer to https://github.com/angular/angular.js/commit/7e916455b36dc9ca4d4afc1e44cade90006d00e3 and fix your angular-mock.js .
+
+## Issue: Firefox is throwing a `b.shift is not a fuction error`, other browser are operating normally. This occurs when you have a state named `watch`. Use a different name for your state.
