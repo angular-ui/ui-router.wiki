@@ -246,6 +246,8 @@ Parameters:
 ```javascript
 app.config(function ($urlRouterProvider) {
    // Here's an example of how you might allow case insensitive urls
+   // Note that this is an example, and you may also use 
+   // $urlMatcherFactory.caseInsensitive(true); for a similar result.
    $urlRouterProvider.rule(function ($injector, $location) {
        //what this function returns will be set as the $location.url
         var path = $location.path(), normalized = path.toLowerCase();
