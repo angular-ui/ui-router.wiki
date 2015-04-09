@@ -19,6 +19,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 
 
 **Popular Issues:**
+* [Issue: I'm getting a blank screen, and there are NO errors!](Frequently-Asked-Questions#issue-im-getting-a-blank-screen-and-there-are-no-errors)
 * [Issue: My templates are not appearing / loading / showing](Frequently-Asked-Questions#issue-my-templates-are-not-appearing--loading--showing)
 * [Issue: My assets and templates are not loading](Frequently-Asked-Questions#issue-my-assets-and-templates-are-not-loading)
 * [Issue: Problems when using ng-view alongside ui-view](Frequently-Asked-Questions#issue-problems-when-using-ng-view-alongside-ui-view)
@@ -385,6 +386,18 @@ In some cases you'll want to nest elements that both (or more) contain a ui-sref
         Child-detail
     </div>
 ```
+
+## Issue: I'm getting a blank screen, and there are NO errors!
+
+UI.Router intentionally does not log errors out of the box. Add the following to your app in order to get some verbosity:
+
+```
+app.run(($rootScope) => {
+  $rootScope.$on("$stateChangeError", console.log.bind(console));
+});
+```
+
+If you're wondering why the errors aren't logged by default, see [Issue: JavaScript errors don't throw within resolve functions](Frequently-Asked-Questions#issue-javascript-errors-dont-throw-within-resolve-functions)
 
 ## Issue: My templates are not appearing / loading / showing
 
