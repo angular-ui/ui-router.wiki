@@ -1,4 +1,4 @@
-[[◄ Back (Nested States & Nested Views)|Nested States & Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
+[[◄ Back (Nested States & Nested Views)|Nested States and Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
 
 You can name your views so that you can have more than one `ui-view` per template. Let's say you had an application state that needed to dynamically populate a graph, some table data and filters for the table like this:
 
@@ -143,4 +143,4 @@ $stateProvider
 
 You can see how this ability to not only set multiple views within the same state but ancestor states could become a veritable playground for a developer :).
 
-[[◄ Back (Nested States & Nested Views)|Nested States & Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
+[[◄ Back (Nested States & Nested Views)|Nested States and Nested Views]] `      ` [[Next (URL Routing) ►|URL Routing]]
