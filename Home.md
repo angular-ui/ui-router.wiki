@@ -1,4 +1,4 @@
-[[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
+[[Next (Nested States & Nested Views) ►|Nested States and Nested Views]]
 
 ##### This In-Depth Guide will take you through all aspects of the UI-Router and its components and options. If you just need a quick reference guide visit the [API Reference](http://angular-ui.github.io/ui-router/site)
 
@@ -343,4 +343,4 @@ $scope.$on('$viewContentLoaded',
 function(event){ ... });
 ```
 
-[[Next (Nested States & Nested Views) ►|Nested States & Nested Views]]
+[[Next (Nested States & Nested Views) ►|Nested States and Nested Views]]
