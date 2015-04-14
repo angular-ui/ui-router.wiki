@@ -1,6 +1,6 @@
 **In-Depth Guide**
 * [[State Manager|Home]]
-* [[Nested States & Nested Views]]
+* [[Nested States and Nested Views]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
 * [[The Components]]
@@ -10,4 +10,4 @@
 * [[API Reference|http://angular-ui.github.io/ui-router/site]]
 * [[Sample App|http://angular-ui.github.io/ui-router/sample]]
 * [[FAQ|Frequently Asked Questions]]
-* [[Blog Posts & Forks]]
+* [[Blog Posts and Forks]]
