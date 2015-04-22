@@ -96,7 +96,7 @@ $state.includes(states.contacts)
 You can register states in any order and across modules. You can register children before the parent state exists. It will queue them up and once the parent state is registered then the child will be registered.
 
 ### Parent MUST Exist
-If you register only a single state, like `contacts.list`, you MUST define a state called `contacts` at some point, or else no states will be registered. The state `contacts.list` will get queued until `contacts` is defined. You will not see any errors if you do this, so be careful that you define the parent in order for the child to get properly registered.
+If you register only a single state, like `contacts.list`, you MUST define a state called `contacts` at some point, or else no states will be registered. The state `contacts.list` will not get queued until `contacts` is defined. You will not see any errors if you do this, so be careful that you define the parent in order for the child to get properly registered.
 
 ### Naming Your States
 
