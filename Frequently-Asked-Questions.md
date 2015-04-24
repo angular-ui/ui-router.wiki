@@ -50,7 +50,7 @@ angular.module('main.page1', []).config(function($stateProvider) {
 
 How do I tell ui-router that I'd like a certain state to open a dialog or modal instead of swapping out ui-view templates?
 
-Here's an example of to do it using ui-bootstrap's [$modal](http://angular-ui.github.io/bootstrap/#modal) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the modal is shown, then when its closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the modal closes.
+Here's an example of to do it using ui-bootstrap's [$modal](http://angular-ui.github.io/bootstrap/#modal) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the modal is shown, then when it's closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the modal closes.
 
 ```javascript
 $stateProvider.state("items.add", {
@@ -278,7 +278,7 @@ You want that when the user tries to go to 'parent', it will automatically go to
 
 2. Then do **one** of the following:
 
-* Give the `'parent.index'` state an empty url. This will make it match the same url as it's parent state url, because it appends nothing to the parent url.
+* Give the `'parent.index'` state an empty url. This will make it match the same url as its parent state url, because it appends nothing to the parent url.
 ```javascript
 $stateProvider
     .state('parent', {url: '/home', abstract: true, template: '<ui-view/>'} )
@@ -403,7 +403,7 @@ If you're wondering why the errors aren't logged by default, see [Issue: JavaScr
 
 It is *very* common to forget to place a `<ui-view/>` in the parent state's template. If you are not using the more advanced `views` property then a template will always, by default, attempt to populate the ui-view in the parent state (for root states, this means index.html).
 
-Often its easy to remember to put the `<ui-view/>` in index.html but then when you start creating your template partials and declaring nested states, you will forget that your partials also need a `<ui-view/>` too if they will be loading a template from a child state.
+Often it's easy to remember to put the `<ui-view/>` in index.html but then when you start creating your template partials and declaring nested states, you will forget that your partials also need a `<ui-view/>` too if they will be loading a template from a child state.
 
 ## Issue: My assets and templates are not loading
 
