@@ -266,7 +266,7 @@ Let's say you have the following states:
 
 You want that when the user tries to go to 'parent', it will automatically go to 'parent.index'.
 
-1. First, add a property to the `'parent'` state of `abstract:true`. You want to set this since this state will never be activated directly, users will always go to one of it's child states instead. You must also specify a template containing a `<ui-view/>` directive, which will be populated with the child state's template.
+1. First, add a property to the `'parent'` state of `abstract:true`. You want to set this since this state will never be activated directly, users will always go to one of its child states instead. You must also specify a template containing a `<ui-view/>` directive, which will be populated with the child state's template.
 ```javascript
 // url '/home', but you'll never see this state directly
 .state('parent', {
