@@ -1,5 +1,5 @@
 ## Update 2015-05-18 
-This functionality seems to be long gone (sometime prior to 0.2.10). If you're trying to migrate from ngRoute to ui-router, it looks like you're on your own!
+This functionality seems to be [long gone](https://github.com/angular-ui/ui-router/issues/66#issuecomment-49115929) (sometime prior to 0.2.10). If you're trying to migrate from ngRoute to ui-router, it looks like you're on your own!
 
 ## Overview
 
