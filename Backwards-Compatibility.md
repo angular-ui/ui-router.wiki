@@ -1,3 +1,8 @@
+## Update 2015-05-18 
+This functionality seems to be long gone (sometime prior to 0.2.10). If you're trying to migrate from ngRoute to ui-router, it looks like you're on your own!
+
+## Overview
+
 Full backwards compatibility with $routeProvider is **not** a primary goal this project. However, we are trying to have a clear migration path from $routeProvider to $stateProvider, and to use compatible terminology where this is possible and makes sense. At this point, most features of $routeProvider cleanly map to a sub-set of $stateProvider functionality, so that providing a compatibility shim that allows applications to be migrated bit by bit is feasible.
 
 ##ui.router.compat module
