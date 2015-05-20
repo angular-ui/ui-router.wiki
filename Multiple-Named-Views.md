@@ -47,7 +47,7 @@ $stateProvider
       'graph': {
         templateUrl: 'report-graph.html',
         controller: function($scope){ ... controller stuff just for graph view ... }
-      },
+      }
     }
   })
 ```
