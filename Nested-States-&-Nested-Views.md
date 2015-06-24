@@ -218,7 +218,7 @@ Keep in mind that scope properties only inherit down the state chain if the view
 It is [entirely possible](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views#view-names---relative-vs-absolute-names) that you have nested states whose templates populate ui-views at various non-nested locations within your site. In this scenario you cannot expect to access the scope variables of parent state views within the views of children states.
 
 ### Abstract States
-An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to. It is activated implicitly when one of its descendants are activated.
+An abstract state can have child states but cannot get activated itself. An 'abstract' state is simply a state that can't be transitioned to. It is activated implicitly when one of its descendants are activated.
 
 Some examples of how you might use an abstract state are:
 * To prepend a [`url`](https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-routing-for-nested-states) to all child state urls.
