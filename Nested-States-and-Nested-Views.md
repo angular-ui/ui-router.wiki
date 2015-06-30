@@ -25,7 +25,7 @@ This is a 3rd party module created by @marklagendijk. So you have to include it 
 ```javascript
 angular.module('myApp', ['ui.router', 'ui.router.stateHelper'])
   .config(function(stateHelperProvider){
-    stateHelperProvider.setNestedState({
+    stateHelperProvider.state({
       name: 'root',
       templateUrl: 'root.html',
       children: [
