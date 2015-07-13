@@ -150,7 +150,7 @@ Child states **DO** inherit the following from parent states:
 * [Resolved dependencies via `resolve`](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#wiki-inherited-resolved-dependencies)
 * [Custom `data` properties](https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#wiki-inherited-custom-data)
 
-Nothing else is inherited (no controllers, templates, url, etc).
+Nothing else is inherited (no controllers, templates, url, etc). However, children of [abstract states](https://github.com/angular-ui/ui-router/wiki/Nested-States-and-Nested-Views#abstract-states) do inherit the [`url` property of their parent as a prefix of their own `url`](https://github.com/angular-ui/ui-router/wiki/Nested-States-and-Nested-Views#abstract-state-usage-examples).
 
 #### Inherited Resolved Dependencies
 
