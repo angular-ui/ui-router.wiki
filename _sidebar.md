@@ -1,5 +1,5 @@
 **In-Depth Guide**
-* [[State M anager|Home]]
+* [[State Manager|Home]]
 * [[Nested States and Nested Views]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
