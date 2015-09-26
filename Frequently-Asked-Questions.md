@@ -26,6 +26,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 * [Issue: JavaScript errors don't throw within resolve functions](Frequently-Asked-Questions#issue-javascript-errors-dont-throw-within-resolve-functions)
 * [Issue: `TypeError: Attempted to assign to readonly property` when running `grunt` tests](Frequently-Asked-Questions#issue-typeerror-attempted-to-assign-to-readonly-property-when-running-grunt-tests)
 * [Issue: Firefox is throwing a `b.shift is not a fuction error`](Frequently-Asked-Questions#issue-firefox-is-throwing-a-bshift-is-not-a-fuction-error-other-browsers-are-operating-normally)
+* [Issue: What is the difference between `$state.params` and `$stateParams`?](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#issue-what-is-the-difference-between-stateparams-and-stateparams)
 
 ***
 
