@@ -474,3 +474,6 @@ You were probably running PhantomJS >= 1.9.2 and the script under test is produc
 
 ## Issue: Firefox is throwing a `b.shift is not a function` error, other browsers are operating normally.
 This occurs when you have a state named `watch`. Use a different name for your state.
+
+## Issue: What is the difference between `$state.params` and `$stateParams`?
+`$state.params` is a global representing the current state parameters for the current state, whereas `$stateParams` is a special local injectable that is created for each resolve or controller and populated only with the params for the particular state.
