@@ -14,7 +14,7 @@ A state in its simplest form can be added like this (typically within module.con
 ```html
 <!-- in index.html -->
 <body ng-controller="MainCtrl">
-<section ui-view></section>
+  <section ui-view></section>
 </body>
 ```
 ```javascript
