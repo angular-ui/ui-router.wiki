@@ -103,7 +103,7 @@ $stateProvider.state('contacts', {
 })
 ```
 
-Alternatively using the "controller as" syntax the above become:
+Alternatively using the "controller as" syntax the above becomes:
 ```javascript
 $stateProvider.state('contacts', {
   template: '<h1>{{contact.title}}</h1>',
