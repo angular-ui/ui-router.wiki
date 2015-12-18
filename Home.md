@@ -271,7 +271,7 @@ $stateProvider.state("contacts", {
   template: '<h1>{{title}}</h1>',
   resolve: { title: 'My Contacts' },
   controller: function($scope, title){
-    $scope.title = 'My Contacts';
+    $scope.title = title;
   },
   onEnter: function(title){
     if(title){ ... do something ... }
