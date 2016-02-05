@@ -289,12 +289,12 @@ All these events are fired at the `$rootScope` level.
 * **$stateChangeStart** - fired when the transition **begins**.
 ```javascript
 $rootScope.$on('$stateChangeStart', 
-function(event, toState, toParams, fromState, fromParams){ ... })
+function(event, toState, toParams, fromState, fromParams, options){ ... })
 ```
 **Note:** Use event.preventDefault() to prevent the transition from happening.
 ```javascript
 $rootScope.$on('$stateChangeStart', 
-function(event, toState, toParams, fromState, fromParams){ 
+function(event, toState, toParams, fromState, fromParams, options){ 
     event.preventDefault(); 
     // transitionTo() promise will be rejected with 
     // a 'transition prevented' error
