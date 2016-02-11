@@ -46,6 +46,18 @@ url: "/contacts/{contactId}"
  * Parameter names may contain only word characters (latin letters, digits, and underscore) and must be unique within the pattern (across both path and search parameters).
 
 
+#### Using Parameters in Links
+
+To create a link that passes parameters, use the state name like a function and pass it an object with parameter names as keys. The proper `href` will be generated. 
+
+For example, using the above state which specified a `contactId` parameter, create a link like so:
+```
+<a ui-sref="contacts.detail({contactId: id})">View Contact</a>
+```
+
+The value for `id` can be anything in scope.
+
+
 #### Regex Parameters
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
 ```javascript
