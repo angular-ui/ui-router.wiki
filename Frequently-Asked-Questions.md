@@ -393,7 +393,7 @@ In some cases you'll want to nest elements that both (or more) contain a ui-sref
 UI.Router intentionally does not log console debug errors out of the box. Add the following to your app in order to get some verbosity, and make debugging a hell of a lot easier:
 
 ```
-app.run(($rootScope) => {
+app.run(function($rootScope) {
   $rootScope.$on("$stateChangeError", console.log.bind(console));
 });
 ```
