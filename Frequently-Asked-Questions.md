@@ -12,7 +12,7 @@ How Tos are solutions to common problems. They aren't necessarily the only solut
 * [How to: Use require.js with ui-router](Frequently-Asked-Questions#how-to-use-requirejs-with-ui-router)
 * [How to: Lazy load states](Frequently-Asked-Questions#how-to-lazy-load-states)
 * [How to: Make states work with tabs](Frequently-Asked-Questions#how-to-make-parallel-states-aka-sticky-states-aka-tabs)
-* [How to: Retain a states state](Frequently-Asked-Questions#how-to-retain-a-states-state-scope-and-scroll-position)
+* [How to: Retain a state's state](Frequently-Asked-Questions#how-to-retain-a-states-state-scope-and-scroll-position)
 * [How to: Make trailing slash optional](#how-to-make-a-trailing-slash-optional-for-all-routes)
 * [How to: Create rules to prevent access to a state](Frequently-Asked-Questions#how-to-create-rules-to-prevent-access-to-a-state)
 * [How to: Prevent nested ui-sref objects from all firing/triggering](Frequently-Asked-Questions#how-to-prevent-nested-ui-sref-objects-from-all-firingtriggering)
@@ -312,7 +312,7 @@ Take a look at [Future States](http://christopherthielen.github.io/ui-router-ext
 
 Take a look at [Sticky States](http://christopherthielen.github.io/ui-router-extras/#/sticky) by UI-Router-Extras.
 
-## How to: Retain a states state, scope, and scroll position
+## How to: Retain a state's state, scope, and scroll position
 
 Take a look at [Deep State Redirect](http://christopherthielen.github.io/ui-router-extras/#/dsr) by UI-Router-Extras.
 
