@@ -57,7 +57,6 @@ For example, using the above state which specified a `contactId` parameter, crea
 
 The value for `id` can be anything in scope.
 
-
 #### Regex Parameters
 A bonus to using curly brackets is the ability to set a Regular Expression rule for the parameter:
 ```javascript
@@ -88,6 +87,28 @@ If you need to have more than one, separate them with an '&':
 ```javascript
 url: "/contacts?myParam1&myParam2"
 // will match to url of "/contacts?myParam1=value1&myParam2=wowcool"
+```
+
+### Using Parameters without Specifying Them in State URLs
+You still can specify what parameters to receive even though the parameters don't appear in the url. You need to add a new field params in the state and create links as specified in Using Parameters in Links
+
+For example, you have the state.
+```javascript
+.state('contacts', {
+        url: "/contacts",
+        params: {
+            param1: null
+        }
+        templateUrl: 'contacts.html'
+    })
+```
+The link you create is 
+```
+<a ui-sref="contacts({param1: value1})">View Contacts</a>
+```
+Or can you pass them to $state.go() too.
+```
+$state.go('contacts', {param1: value1})
 ```
 
 ### URL Routing for Nested States
