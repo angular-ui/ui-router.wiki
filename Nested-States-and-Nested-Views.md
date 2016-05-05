@@ -232,8 +232,8 @@ $stateProvider.state('myState', {
   views: {
     'foo@myState': {
       templateUrl: 'mystate-foo.html',
-      controller: function($scope, resA, resFoo){ 
-        /* has access to resA and resFoo,
+      controller: function($scope, resMyState, resFoo){ 
+        /* has access to resMyState and resFoo,
            but *not* resBar */ 
       },
       resolve: {
@@ -244,8 +244,8 @@ $stateProvider.state('myState', {
     },
     'bar@myState': {
       templateUrl: 'mystate-bar.html',
-      controller: function($scope, resA, resBar){ 
-        /* has access to resA and resBar,
+      controller: function($scope, resMyState, resBar){ 
+        /* has access to resMyState and resBar,
            but *not* resFoo */ 
       },
       resolve: {
