@@ -217,6 +217,47 @@ Keep in mind that scope properties only inherit down the state chain if the view
 
 It is [entirely possible](https://github.com/angular-ui/ui-router/wiki/Multiple-Named-Views#view-names---relative-vs-absolute-names) that you have nested states whose templates populate ui-views at various non-nested locations within your site. In this scenario you cannot expect to access the scope variables of parent state views within the views of children states.
 
+#### View Inherited Resolved Dependencies
+
+Views **may** inherit resolved dependencies from the state that they belong to,
+but **may not** inherit those of their sibling views.
+
+```javascript
+$stateProvider.state('myState', {
+  resolve:{
+     resMyState:  function(){
+        return { value: 'mystate' };
+     }
+  },
+  views: {
+    'foo@myState': {
+      templateUrl: 'mystate-foo.html',
+      controller: function($scope, resA, resFoo){ 
+        /* has access to resA and resFoo,
+           but *not* resBar */ 
+      },
+      resolve: {
+        resFoo: function() {
+          return { value: 'foo' };
+        }
+      },
+    },
+    'bar@myState': {
+      templateUrl: 'mystate-bar.html',
+      controller: function($scope, resA, resBar){ 
+        /* has access to resA and resBar,
+           but *not* resFoo */ 
+      },
+      resolve: {
+        resBar: function() {
+          return { value: 'bar' };
+        },
+      },
+    },
+  },
+});
+```
+
 ### Abstract States
 An abstract state can have child states but can not get activated itself. An 'abstract' state is simply a state that can't be transitioned to. It is activated implicitly when one of its descendants are activated.
 
