@@ -460,7 +460,7 @@ Other Resources:
 
 ## Issue: Problems when using ng-view alongside ui-view
 
-Don't do that.
+Don't do that.You can use some thing like ng-include to assemble your page.
 
 ## Issue: JavaScript errors don't throw within `resolve` functions
 
