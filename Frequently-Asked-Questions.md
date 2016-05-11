@@ -147,6 +147,8 @@ to prevent collapsing during animation*/
 }
 ```
 
+Another forward、go back animation [demo](http://run.plnkr.co/plunks/3cBugxsAglHHpt9XAkMp/) :  http://plnkr.co/edit/3cBugxsAglHHpt9XAkMp
+
 
 #### Angular 1.1.5 animation syntax (using ng-animate directive)
 
