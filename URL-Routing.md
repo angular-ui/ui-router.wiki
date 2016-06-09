@@ -98,7 +98,7 @@ For example, you have the state.
         url: "/contacts",
         params: {
             param1: null
-        }
+        },
         templateUrl: 'contacts.html'
     })
 ```
