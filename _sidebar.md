@@ -1,9 +1,6 @@
 **In-Depth Guide**
 * [[State Manager|Home]]
-* [[Nested States and Nested;'
-;'
-;'
- Views]]
+* [[Nested States and Nested Views]]
 * [[Multiple Named Views]]
 * [[URL Routing]]
 * [[The Components]]
