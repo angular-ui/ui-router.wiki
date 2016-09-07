@@ -296,7 +296,7 @@ app.config(function ($urlRouterProvider) {
 ### $urlMatcherFactory and UrlMatchers
 Defines the syntax for url patterns and parameter placeholders. This factory service is used behind the scenes by $urlRouterProvider to cache compiled UrlMatcher objects, instead of having to re-parse url patterns on every location change. Most users will not need to use $urlMatcherFactory directly, however it could be useful to craft a UrlMatcher object and pass it as the url to the state config. 
 
-Please refer to the comment documentation within the [$urlMatcherFactory file](https://github.com/angular-ui/ui-router/blob/master/src/urlMatcherFactory.js) to learn more.
+Please refer to the comment documentation within the [$urlMatcherFactory file](https://github.com/angular-ui/ui-router/blob/master/src/url/urlMatcherFactory.ts) to learn more.
 
 ```javascript
 var urlMatcher = $urlMatcherFactory.compile("/home/:id?param1");
