@@ -258,6 +258,20 @@ protected void Application_BeginRequest( Object sender, EventArgs e )
 		Context.RewritePath( ROOT_DOCUMENT );
 }
 ```
+
+**Java EE**
+
+In web.xml
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.0" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd">
+	<error-page>
+		<error-code>404</error-code>
+		<location>/</location>
+	</error-page>
+</web-app>
+```
+
 ## How to: Set up a default/index child state
 
 When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
