@@ -70,12 +70,12 @@ If you aren't fond of using string-based states, you can also use object-based s
 
 ```javascript
 var contacts = { 
-    name: 'contacts',  //mandatory
+    name: 'contacts',
     templateUrl: 'contacts.html'
 }
 var contactsList = { 
-    name: 'contacts.list', //mandatory. This counter-intuitive requirement addressed in issue #368
-    parent: contacts,  //mandatory
+    name: 'list',
+    parent: contacts,
     templateUrl: 'contacts.list.html'
 }
 
@@ -100,7 +100,7 @@ If you register only a single state, like `contacts.list`, you MUST define a sta
 
 ### Naming Your States
 
-No two states can have the same name. When using dot notation the `parent` is inferred if it is not explicitly provided, but this doesn't change the state name. When not using dot notation, the `parent` must be explicitly provided, but you still cannot name any two states the same, for example you can't have two different states named "edit" even if they have different parents.
+No two states can have the same name. When using dot notation the `parent` is inferred, but this doesn't change the name of the state. When explicitly providing a parent using the `parent` property, state names still must be unique. For example, you can't have two different states named "edit" even if they have different parents.  
 
 ### Nested States & Views
 When the application is in a particular state—when a state is "active"—all of its ancestor states are implicitly active as well. Below, when the "contacts.list" state is active, the "contacts" state is implicitly active as well, because it's the parent state to "contacts.list". 
