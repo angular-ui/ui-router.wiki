@@ -5,12 +5,21 @@
 ## State Manager.
 
 The new `$stateProvider` works similar to Angular's v1 router, but it focuses purely on state. 
+
+`$stateProvider`的作用与Angular（V1）的router类似，但它仅关注状态。
+
 * A state corresponds to a "place" in the application in terms of the overall UI and navigation. 
+* 在应用程序中，根据总体的UI和导航，一个状态对应某个“位置”。
 * A state (via the controller / template / view properties) describes what the UI looks like and does at that place. 
+* 一个状态（通过控制器/模板/视图属性）描述的是UI在那个"位置"看上去是什么样的
 * States often have things in common, and the primary way of factoring out these commonalities in this model is via the state hierarchy, i.e. parent/child states aka nested states. 
+* 状态通常有用些常见的东西，在这个模型中，分解出这些共性的主要方式是通过状态等级，例如父子状态，又名嵌套状态
 
 ### The simplest form of state
+### 最简单的状态形式
 A state in its simplest form can be added like this (typically within `module.config`):
+最简单形式的状态可以按照下面的方式添加（通常在 `module.config`里）
+
 ```html
 <!-- in index.html -->
 <body ng-controller="MainCtrl">
