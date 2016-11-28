@@ -284,7 +284,7 @@ $stateProvider.state("contacts", {
 
 ### State Change Events
 
-**State change events seems to be deprecated, DISABLED and replaced by Transition Hooks as of version 1.0 [(details)](https://ui-router.github.io/guide/ng1/migrate-to-1_0#state-change-events)**
+**NOTE: State change events are deprecated, DISABLED and replaced by Transition Hooks as of version 1.0 ([details](https://ui-router.github.io/guide/ng1/migrate-to-1_0#state-change-events))**
 
 All these events are fired at the `$rootScope` level.
 
