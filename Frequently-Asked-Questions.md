@@ -196,6 +196,8 @@ When you have html5Mode enabled, the `#` character will no longer be used in you
 ```nginx
 server {
     server_name my-app;
+    
+    index index.html;
 
     root /path/to/app;
 
