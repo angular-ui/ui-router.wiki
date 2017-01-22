@@ -183,7 +183,7 @@ $stateProvider.state('parent', {
 
 **NOTE**: 
  - The `resolve` keyword MUST be relative to `state` not `views` (in case you use multiple views).
- - If you want a child resolve to wait for a parent resolve, you should injected the parent resolve keys into the child.  (This behavior is [different in ui-router 1.0](https://ui-router.github.io/guide/ng1/migrate-to-1_0#lazy-resolves)).
+ - If you want a child resolve to wait for a parent resolve, you should inject the parent resolve keys into the child.  (This behavior is [different in ui-router 1.0](https://ui-router.github.io/guide/ng1/migrate-to-1_0#lazy-resolves)).
 
 #### Inherited Custom Data
 Child states will inherit data properties from parent state(s), which they can overwrite. 
