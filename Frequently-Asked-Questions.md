@@ -274,6 +274,15 @@ In web.xml
 </web-app>
 ```
 
+**Play Framework**
+In routes file:
+```
+GET        /                                 controllers.Application.index(someRandomParameter = "real index")
+# All other routes should be here, in between
+GET        /*someRandomParameter             controllers.Application.index(someRandomParameter)
+```
+
+
 ## How to: Set up a default/index child state
 
 When I have several nested states, how do I set up one particular child state to be the index, or default, state of its parent?
