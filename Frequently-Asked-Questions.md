@@ -313,7 +313,7 @@ $stateProvider
     // ALSO url '/home', overriding its parent's activation
     .state('parent.index', {url: ''} )
 ```
-However, using this method will cause usage of `ui-sref` to the `parent` state to fail. Reference by `href` to `#/parent` is recommended.
+However, using this method will cause usage of `ui-sref` to the `parent` state to fail. Reference by `href` to `#/parent` is recommended. See this [SO post](http://stackoverflow.com/questions/24969441/angularjs-ui-router-default-child-state-and-ui-sref) for additional information.
 
 * Or if you want the `'parent.index'` url to be non-empty, then set up a redirect in your module.config using $urlRouterProvider:
 ```javascript
