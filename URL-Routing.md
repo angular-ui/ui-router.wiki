@@ -106,7 +106,7 @@ The link you create is
 ```
 <a ui-sref="contacts({param1: value1})">View Contacts</a>
 ```
-Or can you pass them to $state.go() too.
+Or you can pass them to $state.go() too.
 ```
 $state.go('contacts', {param1: value1})
 ```
