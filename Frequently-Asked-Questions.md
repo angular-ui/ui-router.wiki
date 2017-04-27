@@ -51,13 +51,13 @@ angular.module('main.page1', []).config(function($stateProvider) {
 
 How do I tell ui-router that I'd like a certain state to open a dialog or modal instead of swapping out ui-view templates?
 
-Here's an example of to do it using ui-bootstrap's [$modal](http://angular-ui.github.io/bootstrap/#modal) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the modal is shown, then when it's closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the modal closes.
+Here's an example of to do it using ui-bootstrap's [$uibModal](http://angular-ui.github.io/bootstrap/#modal) service. This example only specifies an onEnter function. There is no template, controller, etc. So essentially the modal is shown, then when it's closed it returns to the `items` state. You are still responsible for handling what state your app transitions to when the modal closes.
 
 ```javascript
 $stateProvider.state("items.add", {
     url: "/add",
-    onEnter: ['$stateParams', '$state', '$modal', '$resource', function($stateParams, $state, $modal, $resource) {
-        $modal.open({
+    onEnter: ['$stateParams', '$state', '$uibModal', '$resource', function($stateParams, $state, $uibModal, $resource) {
+        $uibModal.open({
             templateUrl: "items/add",
             resolve: {
               item: function() { new Item(123).get(); }
