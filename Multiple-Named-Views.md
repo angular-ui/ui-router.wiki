@@ -90,7 +90,7 @@ Absolute naming lets us do some powerful view targeting. [Remember! With power c
 <h1>Contacts Details</h1>		
 <div ui-view="info"></div>		
 ```		
-Let's look at the various views you could target from within the contacts.detail state. Remember that if an `@` is used hen the view path is considered absolute:		
+Let's look at the various views you could target from within the contacts.detail state. Remember that if an `@` is used then the view path is considered absolute:		
 ```javascript		
 $stateProvider		
   .state('contacts', {		
