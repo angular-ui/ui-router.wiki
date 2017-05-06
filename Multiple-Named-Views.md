@@ -66,7 +66,7 @@ For example, the previous example could also be written as:
     }		
   })		
 ```		
-Notice that the view names are now specified as absolute names, as opposed to the relative name. It is targeting the filters', 'tabledata', and 'graph' views located in the root unnamed template. Since it's unnamed, there is nothing ollowing the '@'. The root unnamed template is your index.html. 		
+Notice that the view names are now specified as absolute names, as opposed to the relative name. It is targeting the filters', 'tabledata', and 'graph' views located in the root unnamed template. Since it's unnamed, there is nothing allowing the '@'. The root unnamed template is your index.html. 		
 		
 Absolute naming lets us do some powerful view targeting. [Remember! With power comes responsibility]https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views#scope-inheritance-by-view-ierarchy-only). Let's assume we had several templates set up like this (this example is not realistic, it's just to llustrate view targeting): 		
 		
