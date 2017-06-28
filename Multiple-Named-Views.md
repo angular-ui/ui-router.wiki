@@ -31,7 +31,7 @@ $stateProvider
     }		
   })		
 ```		
-Then each view in `views` can set up its own templates (`template`, `templateUrl`, `templateProvider`), controllers (`controller`, `controllerProvider`) and `resolve`.		
+Then each view in `views` can set up its own templates (`template`, `templateUrl`, `templateProvider`) and controllers (`controller`, `controllerProvider`).		
 ```javascript		
 $stateProvider		
   .state('report',{		
