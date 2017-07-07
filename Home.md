@@ -269,7 +269,11 @@ There are also optional 'onEnter' and 'onExit' callbacks that get called when a 
 ```javascript
 $stateProvider.state("contacts", {
   template: '<h1>{{title}}</h1>',
-  resolve: { title: 'My Contacts' },
+  resolve: { 
+     title: function () { 
+       return 'My Contacts' 
+     } 
+  },
   controller: function($scope, title){
     $scope.title = title;
   },
