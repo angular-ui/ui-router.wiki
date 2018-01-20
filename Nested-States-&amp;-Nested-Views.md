@@ -1,0 +1,1 @@
+$stateProvider.state("home", {});
