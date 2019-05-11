@@ -1,4 +1,4 @@
-**In-Depth Guide**
+**- Guide**
 * [[State Manager|Home]]
 * [[Nested States and Nested Views]]
 * [[Multiple Named Views]]
