@@ -315,11 +315,11 @@ $stateProvider
 ```
 However, using this method will cause usage of `ui-sref` to the `parent` state to fail. Reference by `href` to `#/parent` is recommended. See this [SO post](http://stackoverflow.com/questions/24969441/angularjs-ui-router-default-child-state-and-ui-sref) for additional information.
 
-* Or if you want the `'parent.index'` url to be non-empty, then set up a redirect in your module.config using $urlRouterProvider:
+* Or if you want the `'parent.index'` url to be non-empty, then set up a redirect in your module.config using $urlRouterProvider and remove the `abstract` property from the parent state definition:
 ```javascript
 $urlRouterProvider.when('/home', '/home/index');
 $stateProvider
-    .state('parent', {url: '/home', abstract: true, template: '<ui-view/>'} )
+    .state('parent', {url: '/home', template: '<ui-view/>'} )
     // url '/home/index'
     .state('parent.index', {url: '/index'} )
 ```
