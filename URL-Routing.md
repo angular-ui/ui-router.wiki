@@ -153,8 +153,6 @@ So the routes would become:
 ### $stateParams Service
 As you saw previously the $stateParams service is an object that will have one key per url parameter. The $stateParams is a perfect way to provide your controllers or other services with the individual parts of the navigated url.
 
-**Note:** $stateParams service must be specified as a state controller, and it will be scoped so only the relevant parameters defined in _that_ state are available on the service object.
-
 ```
 // If you had a url on your state of:
 url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
@@ -170,47 +168,6 @@ url: '/users/:id/details/{type}/{repeat:[0-9]+}?from&to'
 
 // Your $stateParams object would be
 { id:'123', type:'default', repeat:'0', from:'there', to:'here' }
-```
-
-#### Important `$stateParams` Gotcha
-
-In state controllers, the `$stateParams` object will only contain the params that were registered with that state. So you will not see params registered on other states, including ancestors.
-```javascript
-$stateProvider.state('contacts.detail', {
-   url: '/contacts/:contactId',   
-   controller: function($stateParams){
-      $stateParams.contactId  //*** Exists! ***//
-   }
-}).state('contacts.detail.subitem', {
-   url: '/item/:itemId', 
-   controller: function($stateParams){
-      $stateParams.contactId //*** Watch Out! DOESN'T EXIST!! ***//
-      $stateParams.itemId //*** Exists! ***//  
-   }
-})
-```
-Instead, use a resolve statement in the parent route.
-
-```javascript
-$stateProvider.state('contacts.detail', {
-   url: '/contacts/:contactId',   
-   controller: function($stateParams){
-      $stateParams.contactId  //*** Exists! ***//
-   },
-   resolve:{
-      contactId: ['$stateParams', function($stateParams){
-          return $stateParams.contactId;
-      }]
-   }
-}).state('contacts.detail.subitem', {
-   url: '/item/:itemId', 
-   controller: function($stateParams, contactId){
-      contactId //*** Exists! ***//
-      $stateParams.itemId //*** Exists! ***//  
-   }
-})
-
-
 ```
 
 ### $urlRouterProvider
