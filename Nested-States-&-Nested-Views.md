@@ -11,7 +11,7 @@ States can be nested within each other. There are several ways of nesting states
 
 #### Dot Notation
 
-You can use dot syntax to infer your hierarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
+You can use dot syntax to imply your hierarchy to the $stateProvider. Below, `contacts.list` becomes a child of `contacts`. 
 ```javascript
 $stateProvider
   .state('contacts', {})
